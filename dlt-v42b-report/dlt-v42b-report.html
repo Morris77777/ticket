@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大乐透玄学预测 v42b 自测报告 · 仅供娱乐</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg2: #1a1d27;
+      --ink: #e4e7ee;
+      --muted: #8892a6;
+      --rule: #2a2e3a;
+      --accent: #e8b339;
+      --accent2: #4ec9f5;
+      --accent3: #a78bfa;
+      --font: -apple-system, 'Segoe UI', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+      --max: 1080px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 15px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      padding: 1.5rem 1rem;
+    }
+    body::before {
+      content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 20% 0%, rgba(232,179,57,0.06), transparent 50%),
+                  radial-gradient(ellipse at 80% 100%, rgba(78,201,245,0.06), transparent 50%);
+      pointer-events: none; z-index: -1;
+    }
+    article.page { max-width: var(--max); margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 2rem; padding: 1.5rem 0; }
+    header h1 { font-size: 1.8rem; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+    header .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    header .disclaimer {
+      display: inline-block; margin-top: 0.6rem; padding: 0.3rem 0.8rem;
+      background: rgba(232,179,57,0.1); border: 1px solid rgba(232,179,57,0.3);
+      border-radius: 4px; font-size: 0.8rem; color: var(--accent);
+    }
+
+    section { margin-bottom: 2.5rem; }
+    h2 { font-size: 1.25rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); }
+    h3 { font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 0.6rem; }
+
+    .card { background: rgba(26,29,39,0.7); backdrop-filter: blur(10px); border: 1px solid var(--rule); border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+    .stat-box { background: rgba(26,29,39,0.5); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem; text-align: center; }
+    .stat-box .num { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+    .stat-box .label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .stat-box.highlight .num { color: var(--accent2); }
+    .stat-box.highlight2 .num { color: var(--accent3); }
+
+    .chart-figure { margin: 1rem 0; }
+    .chart-figure figcaption { font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+    .chart-container { background: rgba(26,29,39,0.5); border: 1px solid var(--rule); border-radius: 6px; padding: 0.5rem; }
+    .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    @media (max-width: 768px) { .chart-row { grid-template-columns: 1fr; } }
+
+    .balls { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+    .ball { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 0.72rem; font-weight: 600; font-family: var(--font-mono); }
+    .ball.front-ball { background: rgba(232,179,57,0.15); border: 1px solid rgba(232,179,57,0.4); color: var(--accent); }
+    .ball.back-ball { background: rgba(78,201,245,0.15); border: 1px solid rgba(78,201,245,0.4); color: var(--accent2); }
+    .ball.front-ball.hit { background: var(--accent); color: #000; border-color: var(--accent); box-shadow: 0 0 6px rgba(232,179,57,0.6); }
+    .ball.back-ball.hit { background: var(--accent2); color: #000; border-color: var(--accent2); box-shadow: 0 0 6px rgba(78,201,245,0.6); }
+    .balls.small .ball { width: 22px; height: 22px; font-size: 0.68rem; }
+    .ball-sep { color: var(--muted); font-size: 0.7rem; margin: 0 2px; }
+
+    .filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .filter-btn { padding: 0.3rem 0.8rem; background: var(--bg2); border: 1px solid var(--rule); border-radius: 4px; color: var(--muted); cursor: pointer; font-size: 0.82rem; transition: all 0.2s; }
+    .filter-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+    .period-row { background: rgba(26,29,39,0.5); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem; margin-bottom: 0.6rem; }
+    .period-row.hit3 { border-color: rgba(232,179,57,0.5); background: rgba(232,179,57,0.05); }
+    .period-row.hit2 { border-color: rgba(78,201,245,0.3); }
+
+    .period-header { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .period-num { font-weight: 700; font-size: 0.9rem; color: var(--accent); font-family: var(--font-mono); }
+    .period-date { font-size: 0.78rem; color: var(--muted); }
+    .period-hex { font-size: 0.78rem; color: var(--accent2); }
+    .period-rel { font-size: 0.72rem; color: var(--muted); padding: 1px 5px; background: var(--bg2); border-radius: 3px; }
+    .period-wx { font-size: 0.72rem; color: var(--muted); }
+    .period-t15 { font-size: 0.72rem; color: var(--muted); font-family: var(--font-mono); }
+    .period-maxh { font-size: 0.78rem; font-weight: 600; margin-left: auto; color: var(--accent); }
+    .period-bh { font-size: 0.72rem; color: var(--accent2); font-family: var(--font-mono); }
+
+    .actual-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .actual-row .label { font-size: 0.75rem; color: var(--muted); }
+
+    .tickets { display: flex; flex-direction: column; gap: 0.3rem; }
+    .ticket { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.4rem; border-radius: 4px; background: rgba(0,0,0,0.15); }
+    .ticket.hit3 { background: rgba(232,179,57,0.08); }
+    .ticket.hit2 { background: rgba(78,201,245,0.05); }
+    .ticket-num { font-size: 0.72rem; color: var(--muted); min-width: 42px; }
+    .ticket-hits { font-size: 0.72rem; color: var(--muted); font-family: var(--font-mono); }
+    .prize-badge { font-size: 0.68rem; color: #000; padding: 1px 6px; border-radius: 3px; font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; }
+
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule); text-align: center; }
+    footer p { font-size: 0.78rem; color: var(--muted); }
+    mark.key { background: none; color: var(--accent); font-weight: 600; }
+    mark.key2 { background: none; color: var(--accent2); font-weight: 600; }
+
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .compare-table th { text-align: left; padding: 0.5rem; color: var(--muted); border-bottom: 1px solid var(--rule); }
+    .compare-table td { padding: 0.5rem; border-bottom: 1px solid rgba(42,46,58,0.5); }
+    .compare-table .num { font-family: var(--font-mono); color: var(--accent); }
+    .compare-table .improve { color: var(--accent2); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header>
+      <h1>大乐透玄学预测 v42b 自测报告</h1>
+      <div class="subtitle">梅花易数 + 滴天髓 · v41散射前区 + v42玄学后区(长生十二运/旺相休囚/河图配对) · 2025全年140期回测</div>
+      <div class="disclaimer">仅供娱乐 · 理性购彩 · 量力而行</div>
+    </header>
+
+    <main>
+      <!-- 核心指标 -->
+      <section>
+        <h2>核心指标</h2>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="num" id="stat-n">140</div><div class="label">回测期数</div></div>
+          <div class="stat-box"><div class="num" id="stat-g2">80</div><div class="label">≥2前区中(期)</div></div>
+          <div class="stat-box"><div class="num" id="stat-g3">11</div><div class="label">≥3前区中(期)</div></div>
+          <div class="stat-box highlight"><div class="num" id="stat-b1">98</div><div class="label">后区≥1中(期)</div></div>
+          <div class="stat-box highlight2"><div class="num" id="stat-prizes">47</div><div class="label">中奖注数</div></div>
+          <div class="stat-box"><div class="num" id="stat-t25">--</div><div class="label">Top25≥3中(期)</div></div>
+        </div>
+        <div class="card">
+          <p style="font-size:0.85rem; color:var(--muted); line-height:1.8;">
+            <strong style="color:var(--ink);">v42b核心改进:</strong>
+            <mark class="key2">① 后区玄学增强</mark> — Top4扩池至Top6, 引入<mark class="key">长生十二运</mark>(日干对号码的十二状态)、<mark class="key">旺相休囚死</mark>(月令五行强弱)、<mark class="key">河图配对</mark>(同五行组合优先). ≥1中率从56.4%提升至70.0%;
+            <mark class="key2">② 前区保持v41散射</mark> — v42自适应散射(混入overlap集中策略)反而退化, v42c融合(旺相乘法→加法)虽有更多≥3中但≥2中下降. 最终保持v41 fusion + 散射v2结构(57.1%≥2中);
+            <mark class="key2">③ 中奖提升</mark> — v41前区 + v42后区组合, 中奖注数从43注提升至47注(+9.3%).
+          </p>
+        </div>
+      </section>
+
+      <!-- 策略对比图 -->
+      <section>
+        <h2>策略对比</h2>
+        <div class="chart-row">
+          <figure class="chart-figure">
+            <figcaption>前区策略: v41fusion vs v42cfusion vs v42b旺相 — ≥2中/≥3中/平均</figcaption>
+            <div class="chart-container">
+              <div id="chart-strategy" style="width:100%;min-height:320px"></div>
+            </div>
+          </figure>
+          <figure class="chart-figure">
+            <figcaption>后区预测: v40多变pair(top4) vs v42玄学pair(top6)</figcaption>
+            <div class="chart-container">
+              <div id="chart-back" style="width:100%;min-height:320px"></div>
+            </div>
+          </figure>
+        </div>
+        <div class="chart-row">
+          <figure class="chart-figure">
+            <figcaption>Top15 vs Top20 vs Top25 命中数分布</figcaption>
+            <div class="chart-container">
+              <div id="chart-topdist" style="width:100%;min-height:300px"></div>
+            </div>
+          </figure>
+          <figure class="chart-figure">
+            <figcaption>v41fusion vs v42cfusion 每期最高命中走势</figcaption>
+            <div class="chart-container">
+              <div id="chart-hits-line" style="width:100%;min-height:300px"></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 中奖对比 -->
+      <section>
+        <h2>中奖注数对比</h2>
+        <div class="card">
+          <table class="compare-table">
+            <thead>
+              <tr><th>组合策略</th><th>前区≥2中</th><th>后区≥1中</th><th>中奖注数</th><th>提升</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>v41散射 + v40后区(旧)</td>
+                <td class="num">80期(57.1%)</td>
+                <td class="num">79期(56.4%)</td>
+                <td class="num">43注</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><mark class="key2">v41散射 + v42后区(推荐)</mark></td>
+                <td class="num">80期(57.1%)</td>
+                <td class="num">98期(70.0%)</td>
+                <td class="num">47注</td>
+                <td class="improve">+4注(+9.3%)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:0.8rem; line-height:1.7;">
+            后区从v40(频率+遗漏+卦象, Top4候选)升级到v42(频率+遗漏+<mark class="key">长生十二运</mark>+<mark class="key">旺相休囚死</mark>+<mark class="key">河图配对</mark>, Top6候选),
+            ≥1中率从56.4%提升到70.0%(+13.6个百分点). 搭配v41前区散射策略, 总中奖注数从43注提升到47注.
+          </p>
+        </div>
+      </section>
+
+      <!-- 优化分析 -->
+      <section>
+        <h2>v42玄学增强详解</h2>
+        <div class="card">
+          <h3>后区: 长生十二运 + 旺相休囚死 + 河图配对</h3>
+          <p style="font-size:0.85rem; color:var(--muted); line-height:1.8;">
+            <strong style="color:var(--ink);">长生十二运:</strong> 日干在十二地支中的生命循环状态(长生→沐浴→冠带→临官→帝旺→衰→病→死→墓→绝→胎→养).
+            <mark class="key">帝旺/临官/长生</mark>状态的号码得分最高(权重1.0/0.9/0.85), <mark class="key">死/墓/绝</mark>状态最低(0.02/0.05/0). 阳干顺行, 阴干逆行.<br>
+            <strong style="color:var(--ink);">旺相休囚死:</strong> 月令决定五行强弱. 同月令=旺(×1.2), 月令生我=相(×1.1), 我生月令=休(×0.8), 月令克我=囚(×0.6), 我克月令=死(×0.4).
+            例如寅月(木旺), 木号=旺, 火号=相, 水号=休, 金号=囚, 土号=死.<br>
+            <strong style="color:var(--ink);">河图配对:</strong> 河图数理(1-6水, 2-7火, 3-8木, 4-9金, 5-10土). 同五行配对(如1-6, 2-7)优先选择, 加分+2.0.
+            从Top6候选中选5个不同pair, 确保每号最多出现3次, 覆盖C(6,2)=15种组合中的5种.
+          </p>
+        </div>
+        <div class="card">
+          <h3>前区: v41散射v2保持最优</h3>
+          <p style="font-size:0.85rem; color:var(--muted); line-height:1.8;">
+            测试了三种前区策略: v41fusion(体用关系自适应)、v42cfusion(加长生+旺相加法)、v42b(v42cfusion+旺相微调第1注).
+            <strong style="color:var(--ink);">结论: v41fusion最优</strong> — ≥2中率57.1%最高. v42cfusion虽然≥3中从11提升到13, 但≥2中从80降到76(改善30期/退化32期, 净负).
+            原因: 长生十二运和旺相调整改变了号码排名, 虽然偶尔能选出更好的3中组合, 但更多时候把好频率号推到了后面.
+            v42b旺相微调(替换第1注排名靠后的非旺相号)与v42cfusion效果一致, 说明微调幅度太小不足以产生影响.
+          </p>
+        </div>
+        <div class="card">
+          <h3>后区Top6命中分布</h3>
+          <p style="font-size:0.85rem; color:var(--muted); line-height:1.8;">
+            v42后区扩展到Top6候选: <mark class="key">Top6中0个: 32期(22.9%)</mark>, <mark class="key">Top6中1个: 73期(52.1%)</mark>, <mark class="key">Top6中2个: 35期(25.0%)</mark>.
+            即77.1%的期次Top6至少包含1个实际后区号, 25%包含2个(全中). 5注不同pair从Top6中选取, 确保覆盖.
+          </p>
+        </div>
+      </section>
+
+      <!-- 每期详情 -->
+      <section>
+        <h2>每期开奖与五注预测</h2>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">全部 (140)</button>
+          <button class="filter-btn" data-filter="3">≥3中 (精彩)</button>
+          <button class="filter-btn" data-filter="2">≥2中 (中奖)</button>
+          <button class="filter-btn" data-filter="0"><2中 (未中奖)</button>
+        </div>
+        <div id="loading" style="text-align:center; color:var(--muted); padding:2rem;">正在加载140期数据...</div>
+        <div id="periods-table" class="table-wrap"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>本报告基于梅花易数+滴天髓玄学模型, 仅供娱乐参考. 彩票为随机事件, 任何预测方法都不能保证中奖. 请理性购彩, 量力而行.</p>
+      <p style="margin-top:0.3rem;">v42b · v41散射前区 + v42玄学后区(长生十二运/旺相休囚/河图配数) · 2025全年140期回测</p>
+    </footer>
+  </article>
+
+  <script src="./_shared/js/echarts.min.js"></script>
+  <script src="./assets/data.js"></script>
+  <script src="./assets/charts.js"></script>
+</body>
+</html>

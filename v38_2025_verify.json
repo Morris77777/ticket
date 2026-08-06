@@ -1,0 +1,2428 @@
+{
+  "n_periods": 140,
+  "v32": {
+    "avg": 2.093,
+    "g2_pct": 71.4,
+    "g3_pct": 31.4,
+    "g4_pct": 10.7,
+    "g5_pct": 1.4
+  },
+  "v37": {
+    "avg": 2.064,
+    "g2_pct": 71.4,
+    "g3_pct": 30.0,
+    "g4_pct": 9.3,
+    "g5_pct": 1.4
+  },
+  "v38": {
+    "avg": 2.093,
+    "g2_pct": 71.4,
+    "g3_pct": 31.4,
+    "g4_pct": 10.7,
+    "g5_pct": 1.4
+  },
+  "top20": {
+    "avg": 2.814,
+    "g2_pct": 90.0,
+    "g3_pct": 59.3,
+    "g4_pct": 23.6,
+    "g5_pct": 9.3
+  },
+  "random": {
+    "g2_pct": 72.8,
+    "g3_pct": 36.0
+  },
+  "v38_wildcard": {
+    "total": 0,
+    "helped": 0,
+    "hurt": 0,
+    "net": 0
+  },
+  "v38_vs_v32": {
+    "better": 0,
+    "worse": 0,
+    "same": 140
+  },
+  "results": [
+    {
+      "period": "25011",
+      "date": "2025-01-25",
+      "relation": "体生用",
+      "actual_front": [
+        3,
+        6,
+        7,
+        11,
+        27
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25012",
+      "date": "2025-02-08",
+      "relation": "用生体",
+      "actual_front": [
+        2,
+        18,
+        19,
+        21,
+        25
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25013",
+      "date": "2025-02-10",
+      "relation": "体克用",
+      "actual_front": [
+        14,
+        16,
+        18,
+        20,
+        35
+      ],
+      "v32_hits": 1,
+      "v37_hits": 2,
+      "v38_hits": 1,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25014",
+      "date": "2025-02-12",
+      "relation": "体生用",
+      "actual_front": [
+        5,
+        19,
+        22,
+        29,
+        35
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25015",
+      "date": "2025-02-15",
+      "relation": "体克用",
+      "actual_front": [
+        7,
+        10,
+        24,
+        31,
+        35
+      ],
+      "v32_hits": 2,
+      "v37_hits": 3,
+      "v38_hits": 2,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25016",
+      "date": "2025-02-17",
+      "relation": "体生用",
+      "actual_front": [
+        5,
+        7,
+        12,
+        20,
+        29
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25017",
+      "date": "2025-02-19",
+      "relation": "体克用",
+      "actual_front": [
+        10,
+        12,
+        26,
+        28,
+        31
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25018",
+      "date": "2025-02-22",
+      "relation": "用克体",
+      "actual_front": [
+        1,
+        7,
+        9,
+        20,
+        28
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25019",
+      "date": "2025-02-24",
+      "relation": "用生体",
+      "actual_front": [
+        7,
+        8,
+        11,
+        18,
+        23
+      ],
+      "v32_hits": 1,
+      "v37_hits": 2,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25020",
+      "date": "2025-02-26",
+      "relation": "用克体",
+      "actual_front": [
+        1,
+        9,
+        12,
+        22,
+        29
+      ],
+      "v32_hits": 4,
+      "v37_hits": 4,
+      "v38_hits": 4,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25021",
+      "date": "2025-03-01",
+      "relation": "用生体",
+      "actual_front": [
+        10,
+        18,
+        25,
+        30,
+        35
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25022",
+      "date": "2025-03-03",
+      "relation": "用克体",
+      "actual_front": [
+        1,
+        11,
+        13,
+        27,
+        29
+      ],
+      "v32_hits": 0,
+      "v37_hits": 0,
+      "v38_hits": 0,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25023",
+      "date": "2025-03-05",
+      "relation": "用生体",
+      "actual_front": [
+        10,
+        20,
+        22,
+        24,
+        25
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25024",
+      "date": "2025-03-08",
+      "relation": "用克体",
+      "actual_front": [
+        6,
+        12,
+        13,
+        16,
+        23
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25025",
+      "date": "2025-03-10",
+      "relation": "体生用",
+      "actual_front": [
+        3,
+        6,
+        8,
+        10,
+        25
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25026",
+      "date": "2025-03-12",
+      "relation": "用克体",
+      "actual_front": [
+        2,
+        3,
+        7,
+        17,
+        30
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25027",
+      "date": "2025-03-15",
+      "relation": "体克用",
+      "actual_front": [
+        3,
+        6,
+        11,
+        13,
+        20
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25028",
+      "date": "2025-03-17",
+      "relation": "体生用",
+      "actual_front": [
+        6,
+        8,
+        20,
+        25,
+        29
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25029",
+      "date": "2025-03-19",
+      "relation": "用克体",
+      "actual_front": [
+        5,
+        9,
+        26,
+        31,
+        33
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25030",
+      "date": "2025-03-22",
+      "relation": "用生体",
+      "actual_front": [
+        3,
+        9,
+        14,
+        24,
+        28
+      ],
+      "v32_hits": 2,
+      "v37_hits": 1,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25031",
+      "date": "2025-03-24",
+      "relation": "体克用",
+      "actual_front": [
+        14,
+        18,
+        20,
+        25,
+        35
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25032",
+      "date": "2025-03-26",
+      "relation": "用生体",
+      "actual_front": [
+        12,
+        22,
+        25,
+        27,
+        28
+      ],
+      "v32_hits": 4,
+      "v37_hits": 5,
+      "v38_hits": 4,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25033",
+      "date": "2025-03-29",
+      "relation": "用生体",
+      "actual_front": [
+        1,
+        2,
+        8,
+        10,
+        33
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25034",
+      "date": "2025-03-31",
+      "relation": "用克体",
+      "actual_front": [
+        4,
+        15,
+        22,
+        28,
+        33
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25035",
+      "date": "2025-04-02",
+      "relation": "用生体",
+      "actual_front": [
+        22,
+        25,
+        28,
+        29,
+        30
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25036",
+      "date": "2025-04-05",
+      "relation": "用克体",
+      "actual_front": [
+        4,
+        7,
+        13,
+        27,
+        30
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25037",
+      "date": "2025-04-07",
+      "relation": "体生用",
+      "actual_front": [
+        5,
+        20,
+        23,
+        27,
+        31
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25038",
+      "date": "2025-04-09",
+      "relation": "用克体",
+      "actual_front": [
+        7,
+        8,
+        20,
+        26,
+        34
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25039",
+      "date": "2025-04-12",
+      "relation": "体克用",
+      "actual_front": [
+        3,
+        7,
+        14,
+        15,
+        19
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25040",
+      "date": "2025-04-14",
+      "relation": "体生用",
+      "actual_front": [
+        2,
+        8,
+        16,
+        31,
+        32
+      ],
+      "v32_hits": 4,
+      "v37_hits": 4,
+      "v38_hits": 4,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25041",
+      "date": "2025-04-16",
+      "relation": "用克体",
+      "actual_front": [
+        3,
+        4,
+        21,
+        22,
+        27
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25042",
+      "date": "2025-04-19",
+      "relation": "用生体",
+      "actual_front": [
+        6,
+        8,
+        11,
+        18,
+        20
+      ],
+      "v32_hits": 3,
+      "v37_hits": 2,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25043",
+      "date": "2025-04-21",
+      "relation": "体克用",
+      "actual_front": [
+        3,
+        16,
+        20,
+        21,
+        27
+      ],
+      "v32_hits": 4,
+      "v37_hits": 3,
+      "v38_hits": 4,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25044",
+      "date": "2025-04-23",
+      "relation": "用生体",
+      "actual_front": [
+        15,
+        17,
+        21,
+        22,
+        26
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25045",
+      "date": "2025-04-26",
+      "relation": "用生体",
+      "actual_front": [
+        8,
+        11,
+        21,
+        23,
+        27
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25046",
+      "date": "2025-04-28",
+      "relation": "用生体",
+      "actual_front": [
+        4,
+        10,
+        15,
+        20,
+        34
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25047",
+      "date": "2025-04-30",
+      "relation": "用克体",
+      "actual_front": [
+        3,
+        10,
+        11,
+        12,
+        21
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25048",
+      "date": "2025-05-03",
+      "relation": "体克用",
+      "actual_front": [
+        2,
+        6,
+        17,
+        23,
+        35
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25049",
+      "date": "2025-05-05",
+      "relation": "用生体",
+      "actual_front": [
+        9,
+        20,
+        22,
+        29,
+        34
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25050",
+      "date": "2025-05-07",
+      "relation": "体克用",
+      "actual_front": [
+        15,
+        18,
+        20,
+        21,
+        34
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25051",
+      "date": "2025-05-10",
+      "relation": "体生用",
+      "actual_front": [
+        2,
+        4,
+        13,
+        29,
+        31
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25052",
+      "date": "2025-05-12",
+      "relation": "体克用",
+      "actual_front": [
+        2,
+        4,
+        11,
+        29,
+        30
+      ],
+      "v32_hits": 0,
+      "v37_hits": 0,
+      "v38_hits": 0,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25053",
+      "date": "2025-05-14",
+      "relation": "体生用",
+      "actual_front": [
+        14,
+        23,
+        29,
+        30,
+        33
+      ],
+      "v32_hits": 0,
+      "v37_hits": 0,
+      "v38_hits": 0,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25054",
+      "date": "2025-05-17",
+      "relation": "体生用",
+      "actual_front": [
+        3,
+        12,
+        16,
+        21,
+        29
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25055",
+      "date": "2025-05-19",
+      "relation": "用克体",
+      "actual_front": [
+        8,
+        10,
+        25,
+        29,
+        30
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25056",
+      "date": "2025-05-21",
+      "relation": "用生体",
+      "actual_front": [
+        12,
+        15,
+        28,
+        29,
+        32
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25057",
+      "date": "2025-05-24",
+      "relation": "用克体",
+      "actual_front": [
+        9,
+        10,
+        11,
+        12,
+        29
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25058",
+      "date": "2025-05-26",
+      "relation": "用生体",
+      "actual_front": [
+        6,
+        11,
+        15,
+        21,
+        23
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25059",
+      "date": "2025-05-28",
+      "relation": "用克体",
+      "actual_front": [
+        3,
+        9,
+        10,
+        11,
+        26
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25060",
+      "date": "2025-05-31",
+      "relation": "体克用",
+      "actual_front": [
+        12,
+        14,
+        19,
+        33,
+        34
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25061",
+      "date": "2025-06-02",
+      "relation": "用生体",
+      "actual_front": [
+        2,
+        11,
+        16,
+        23,
+        28
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25062",
+      "date": "2025-06-04",
+      "relation": "体克用",
+      "actual_front": [
+        14,
+        20,
+        27,
+        28,
+        29
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25063",
+      "date": "2025-06-07",
+      "relation": "体生用",
+      "actual_front": [
+        5,
+        18,
+        26,
+        29,
+        32
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25064",
+      "date": "2025-06-09",
+      "relation": "体克用",
+      "actual_front": [
+        5,
+        10,
+        18,
+        20,
+        34
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25065",
+      "date": "2025-06-11",
+      "relation": "体生用",
+      "actual_front": [
+        7,
+        25,
+        32,
+        33,
+        35
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25066",
+      "date": "2025-06-14",
+      "relation": "体生用",
+      "actual_front": [
+        15,
+        18,
+        27,
+        28,
+        34
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25067",
+      "date": "2025-06-16",
+      "relation": "用克体",
+      "actual_front": [
+        6,
+        10,
+        12,
+        21,
+        22
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25068",
+      "date": "2025-06-18",
+      "relation": "用生体",
+      "actual_front": [
+        1,
+        4,
+        17,
+        20,
+        22
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25069",
+      "date": "2025-06-21",
+      "relation": "用克体",
+      "actual_front": [
+        4,
+        6,
+        7,
+        33,
+        34
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25070",
+      "date": "2025-06-23",
+      "relation": "用生体",
+      "actual_front": [
+        8,
+        9,
+        15,
+        20,
+        22
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25071",
+      "date": "2025-06-25",
+      "relation": "用克体",
+      "actual_front": [
+        1,
+        8,
+        25,
+        31,
+        33
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25072",
+      "date": "2025-06-28",
+      "relation": "体克用",
+      "actual_front": [
+        4,
+        7,
+        15,
+        24,
+        29
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25073",
+      "date": "2025-06-30",
+      "relation": "用生体",
+      "actual_front": [
+        1,
+        4,
+        17,
+        33,
+        34
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25074",
+      "date": "2025-07-02",
+      "relation": "体克用",
+      "actual_front": [
+        2,
+        11,
+        15,
+        18,
+        21
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25075",
+      "date": "2025-07-05",
+      "relation": "体生用",
+      "actual_front": [
+        8,
+        12,
+        16,
+        19,
+        35
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25076",
+      "date": "2025-07-07",
+      "relation": "体克用",
+      "actual_front": [
+        11,
+        18,
+        22,
+        25,
+        29
+      ],
+      "v32_hits": 4,
+      "v37_hits": 4,
+      "v38_hits": 4,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25077",
+      "date": "2025-07-09",
+      "relation": "体生用",
+      "actual_front": [
+        12,
+        14,
+        16,
+        19,
+        28
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25078",
+      "date": "2025-07-12",
+      "relation": "体生用",
+      "actual_front": [
+        7,
+        10,
+        15,
+        21,
+        24
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25079",
+      "date": "2025-07-14",
+      "relation": "用克体",
+      "actual_front": [
+        2,
+        14,
+        32,
+        34,
+        35
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25080",
+      "date": "2025-07-16",
+      "relation": "用生体",
+      "actual_front": [
+        9,
+        10,
+        18,
+        22,
+        24
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25081",
+      "date": "2025-07-19",
+      "relation": "用克体",
+      "actual_front": [
+        1,
+        4,
+        6,
+        15,
+        18
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25082",
+      "date": "2025-07-21",
+      "relation": "用生体",
+      "actual_front": [
+        2,
+        3,
+        4,
+        12,
+        26
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25083",
+      "date": "2025-07-23",
+      "relation": "用克体",
+      "actual_front": [
+        12,
+        17,
+        18,
+        20,
+        34
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25084",
+      "date": "2025-07-26",
+      "relation": "用生体",
+      "actual_front": [
+        9,
+        11,
+        13,
+        18,
+        29
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25085",
+      "date": "2025-07-28",
+      "relation": "体克用",
+      "actual_front": [
+        2,
+        5,
+        9,
+        14,
+        33
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25086",
+      "date": "2025-07-30",
+      "relation": "用生体",
+      "actual_front": [
+        2,
+        6,
+        23,
+        24,
+        33
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25087",
+      "date": "2025-08-02",
+      "relation": "用克体",
+      "actual_front": [
+        5,
+        13,
+        14,
+        16,
+        20
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25088",
+      "date": "2025-08-04",
+      "relation": "体生用",
+      "actual_front": [
+        8,
+        9,
+        10,
+        11,
+        35
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25089",
+      "date": "2025-08-06",
+      "relation": "体克用",
+      "actual_front": [
+        2,
+        11,
+        12,
+        32,
+        34
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25090",
+      "date": "2025-08-09",
+      "relation": "用克体",
+      "actual_front": [
+        6,
+        14,
+        19,
+        22,
+        27
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25091",
+      "date": "2025-08-11",
+      "relation": "体生用",
+      "actual_front": [
+        1,
+        19,
+        22,
+        25,
+        27
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25092",
+      "date": "2025-08-13",
+      "relation": "用克体",
+      "actual_front": [
+        4,
+        10,
+        17,
+        25,
+        32
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25093",
+      "date": "2025-08-16",
+      "relation": "用生体",
+      "actual_front": [
+        1,
+        7,
+        9,
+        16,
+        30
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25094",
+      "date": "2025-08-18",
+      "relation": "用克体",
+      "actual_front": [
+        4,
+        9,
+        17,
+        30,
+        33
+      ],
+      "v32_hits": 0,
+      "v37_hits": 0,
+      "v38_hits": 0,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25095",
+      "date": "2025-08-20",
+      "relation": "用生体",
+      "actual_front": [
+        7,
+        13,
+        14,
+        19,
+        27
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25096",
+      "date": "2025-08-23",
+      "relation": "用生体",
+      "actual_front": [
+        2,
+        11,
+        17,
+        22,
+        24
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25097",
+      "date": "2025-08-25",
+      "relation": "体克用",
+      "actual_front": [
+        5,
+        24,
+        25,
+        32,
+        34
+      ],
+      "v32_hits": 3,
+      "v37_hits": 4,
+      "v38_hits": 3,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25098",
+      "date": "2025-08-27",
+      "relation": "用生体",
+      "actual_front": [
+        1,
+        7,
+        9,
+        10,
+        23
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25099",
+      "date": "2025-08-30",
+      "relation": "用克体",
+      "actual_front": [
+        6,
+        12,
+        20,
+        26,
+        31
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25100",
+      "date": "2025-09-01",
+      "relation": "体生用",
+      "actual_front": [
+        26,
+        28,
+        32,
+        34,
+        35
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25101",
+      "date": "2025-09-03",
+      "relation": "体克用",
+      "actual_front": [
+        5,
+        7,
+        19,
+        26,
+        32
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25102",
+      "date": "2025-09-06",
+      "relation": "用克体",
+      "actual_front": [
+        9,
+        10,
+        13,
+        26,
+        28
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25103",
+      "date": "2025-09-08",
+      "relation": "体生用",
+      "actual_front": [
+        5,
+        8,
+        19,
+        32,
+        34
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25104",
+      "date": "2025-09-10",
+      "relation": "用克体",
+      "actual_front": [
+        2,
+        6,
+        9,
+        22,
+        34
+      ],
+      "v32_hits": 4,
+      "v37_hits": 4,
+      "v38_hits": 4,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25105",
+      "date": "2025-09-13",
+      "relation": "用生体",
+      "actual_front": [
+        15,
+        16,
+        25,
+        28,
+        34
+      ],
+      "v32_hits": 4,
+      "v37_hits": 3,
+      "v38_hits": 4,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25106",
+      "date": "2025-09-15",
+      "relation": "用克体",
+      "actual_front": [
+        5,
+        6,
+        11,
+        26,
+        29
+      ],
+      "v32_hits": 4,
+      "v37_hits": 4,
+      "v38_hits": 4,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25107",
+      "date": "2025-09-17",
+      "relation": "用生体",
+      "actual_front": [
+        5,
+        7,
+        8,
+        15,
+        33
+      ],
+      "v32_hits": 4,
+      "v37_hits": 4,
+      "v38_hits": 4,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25108",
+      "date": "2025-09-20",
+      "relation": "用生体",
+      "actual_front": [
+        14,
+        18,
+        21,
+        24,
+        29
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25109",
+      "date": "2025-09-22",
+      "relation": "用生体",
+      "actual_front": [
+        4,
+        8,
+        10,
+        13,
+        26
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25110",
+      "date": "2025-09-24",
+      "relation": "用克体",
+      "actual_front": [
+        1,
+        15,
+        22,
+        30,
+        31
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25111",
+      "date": "2025-09-27",
+      "relation": "体克用",
+      "actual_front": [
+        2,
+        9,
+        14,
+        21,
+        26
+      ],
+      "v32_hits": 3,
+      "v37_hits": 2,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25112",
+      "date": "2025-09-29",
+      "relation": "体生用",
+      "actual_front": [
+        3,
+        4,
+        21,
+        23,
+        24
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25113",
+      "date": "2025-10-06",
+      "relation": "体克用",
+      "actual_front": [
+        1,
+        14,
+        18,
+        28,
+        35
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25114",
+      "date": "2025-10-08",
+      "relation": "用生体",
+      "actual_front": [
+        3,
+        8,
+        9,
+        12,
+        16
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25115",
+      "date": "2025-10-11",
+      "relation": "用生体",
+      "actual_front": [
+        3,
+        12,
+        14,
+        21,
+        35
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25116",
+      "date": "2025-10-13",
+      "relation": "用克体",
+      "actual_front": [
+        2,
+        6,
+        16,
+        22,
+        29
+      ],
+      "v32_hits": 4,
+      "v37_hits": 4,
+      "v38_hits": 4,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25117",
+      "date": "2025-10-15",
+      "relation": "用生体",
+      "actual_front": [
+        5,
+        10,
+        18,
+        21,
+        29
+      ],
+      "v32_hits": 4,
+      "v37_hits": 4,
+      "v38_hits": 4,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25118",
+      "date": "2025-10-18",
+      "relation": "用克体",
+      "actual_front": [
+        2,
+        8,
+        9,
+        12,
+        21
+      ],
+      "v32_hits": 5,
+      "v37_hits": 4,
+      "v38_hits": 5,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25119",
+      "date": "2025-10-20",
+      "relation": "体生用",
+      "actual_front": [
+        8,
+        15,
+        27,
+        29,
+        31
+      ],
+      "v32_hits": 3,
+      "v37_hits": 2,
+      "v38_hits": 3,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25120",
+      "date": "2025-10-22",
+      "relation": "用克体",
+      "actual_front": [
+        11,
+        13,
+        22,
+        26,
+        35
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25121",
+      "date": "2025-10-25",
+      "relation": "体克用",
+      "actual_front": [
+        2,
+        3,
+        8,
+        13,
+        21
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25122",
+      "date": "2025-10-27",
+      "relation": "体生用",
+      "actual_front": [
+        2,
+        3,
+        6,
+        16,
+        17
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25123",
+      "date": "2025-10-29",
+      "relation": "体克用",
+      "actual_front": [
+        8,
+        13,
+        24,
+        25,
+        31
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25124",
+      "date": "2025-11-01",
+      "relation": "体生用",
+      "actual_front": [
+        6,
+        9,
+        14,
+        26,
+        27
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25125",
+      "date": "2025-11-03",
+      "relation": "体克用",
+      "actual_front": [
+        10,
+        11,
+        13,
+        19,
+        35
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25126",
+      "date": "2025-11-05",
+      "relation": "用生体",
+      "actual_front": [
+        1,
+        8,
+        18,
+        27,
+        30
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25127",
+      "date": "2025-11-08",
+      "relation": "用生体",
+      "actual_front": [
+        4,
+        5,
+        19,
+        28,
+        29
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25128",
+      "date": "2025-11-10",
+      "relation": "用克体",
+      "actual_front": [
+        3,
+        6,
+        26,
+        30,
+        33
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25129",
+      "date": "2025-11-12",
+      "relation": "用生体",
+      "actual_front": [
+        3,
+        9,
+        14,
+        28,
+        35
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25130",
+      "date": "2025-11-15",
+      "relation": "用克体",
+      "actual_front": [
+        1,
+        13,
+        16,
+        27,
+        29
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25131",
+      "date": "2025-11-17",
+      "relation": "体生用",
+      "actual_front": [
+        3,
+        8,
+        25,
+        29,
+        32
+      ],
+      "v32_hits": 4,
+      "v37_hits": 4,
+      "v38_hits": 4,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25132",
+      "date": "2025-11-19",
+      "relation": "用克体",
+      "actual_front": [
+        3,
+        4,
+        21,
+        23,
+        24
+      ],
+      "v32_hits": 5,
+      "v37_hits": 5,
+      "v38_hits": 5,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25133",
+      "date": "2025-11-22",
+      "relation": "体生用",
+      "actual_front": [
+        4,
+        11,
+        23,
+        27,
+        35
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25134",
+      "date": "2025-11-24",
+      "relation": "用克体",
+      "actual_front": [
+        7,
+        12,
+        18,
+        27,
+        33
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25135",
+      "date": "2025-11-26",
+      "relation": "体生用",
+      "actual_front": [
+        2,
+        10,
+        16,
+        28,
+        32
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25136",
+      "date": "2025-11-29",
+      "relation": "体生用",
+      "actual_front": [
+        7,
+        11,
+        15,
+        16,
+        23
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25137",
+      "date": "2025-12-01",
+      "relation": "用克体",
+      "actual_front": [
+        7,
+        8,
+        9,
+        11,
+        22
+      ],
+      "v32_hits": 4,
+      "v37_hits": 3,
+      "v38_hits": 4,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25138",
+      "date": "2025-12-03",
+      "relation": "体生用",
+      "actual_front": [
+        1,
+        3,
+        19,
+        21,
+        23
+      ],
+      "v32_hits": 0,
+      "v37_hits": 0,
+      "v38_hits": 0,
+      "top20_hits": 1,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25139",
+      "date": "2025-12-06",
+      "relation": "体克用",
+      "actual_front": [
+        8,
+        18,
+        22,
+        30,
+        35
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25140",
+      "date": "2025-12-08",
+      "relation": "用生体",
+      "actual_front": [
+        4,
+        5,
+        13,
+        18,
+        34
+      ],
+      "v32_hits": 2,
+      "v37_hits": 1,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25141",
+      "date": "2025-12-10",
+      "relation": "用克体",
+      "actual_front": [
+        4,
+        9,
+        24,
+        28,
+        29
+      ],
+      "v32_hits": 0,
+      "v37_hits": 0,
+      "v38_hits": 0,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25142",
+      "date": "2025-12-13",
+      "relation": "体克用",
+      "actual_front": [
+        9,
+        10,
+        14,
+        27,
+        29
+      ],
+      "v32_hits": 1,
+      "v37_hits": 1,
+      "v38_hits": 1,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25143",
+      "date": "2025-12-15",
+      "relation": "用生体",
+      "actual_front": [
+        3,
+        4,
+        18,
+        24,
+        29
+      ],
+      "v32_hits": 3,
+      "v37_hits": 3,
+      "v38_hits": 3,
+      "top20_hits": 5,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25144",
+      "date": "2025-12-17",
+      "relation": "体克用",
+      "actual_front": [
+        2,
+        5,
+        13,
+        15,
+        28
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25145",
+      "date": "2025-12-20",
+      "relation": "用生体",
+      "actual_front": [
+        5,
+        7,
+        20,
+        22,
+        25
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25146",
+      "date": "2025-12-22",
+      "relation": "体克用",
+      "actual_front": [
+        6,
+        11,
+        13,
+        16,
+        22
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 4,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25147",
+      "date": "2025-12-24",
+      "relation": "体生用",
+      "actual_front": [
+        6,
+        16,
+        21,
+        25,
+        33
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25148",
+      "date": "2025-12-27",
+      "relation": "体克用",
+      "actual_front": [
+        3,
+        4,
+        14,
+        30,
+        32
+      ],
+      "v32_hits": 0,
+      "v37_hits": 0,
+      "v38_hits": 0,
+      "top20_hits": 3,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25149",
+      "date": "2025-12-29",
+      "relation": "体生用",
+      "actual_front": [
+        24,
+        26,
+        30,
+        31,
+        32
+      ],
+      "v32_hits": 0,
+      "v37_hits": 0,
+      "v38_hits": 0,
+      "top20_hits": 0,
+      "v38_wildcard": null
+    },
+    {
+      "period": "25150",
+      "date": "2025-12-31",
+      "relation": "体克用",
+      "actual_front": [
+        13,
+        14,
+        15,
+        28,
+        31
+      ],
+      "v32_hits": 2,
+      "v37_hits": 2,
+      "v38_hits": 2,
+      "top20_hits": 2,
+      "v38_wildcard": null
+    }
+  ]
+}

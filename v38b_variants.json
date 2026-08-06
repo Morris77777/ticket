@@ -1,0 +1,1118 @@
+{
+  "n_periods": 140,
+  "random": {
+    "g2_pct": 72.8,
+    "g3_pct": 36.0
+  },
+  "variants": {
+    "v32(无外卡)": {
+      "avg": 2.093,
+      "g2_pct": 71.4,
+      "g3_pct": 31.4,
+      "g4_pct": 10.7,
+      "g5_pct": 1.4,
+      "wildcard": {
+        "total": 0,
+        "helped": 0,
+        "hurt": 0
+      }
+    },
+    "v37(原始)": {
+      "avg": 2.064,
+      "g2_pct": 71.4,
+      "g3_pct": 30.0,
+      "g4_pct": 9.3,
+      "g5_pct": 1.4,
+      "wildcard": {
+        "total": 41,
+        "helped": 6,
+        "hurt": 10
+      }
+    },
+    "v38b-体克用+用神保护": {
+      "avg": 2.1,
+      "g2_pct": 72.1,
+      "g3_pct": 31.4,
+      "g4_pct": 10.7,
+      "g5_pct": 1.4,
+      "wildcard": {
+        "total": 10,
+        "helped": 4,
+        "hurt": 3
+      }
+    },
+    "v38b-体克用+无保护": {
+      "avg": 2.1,
+      "g2_pct": 72.1,
+      "g3_pct": 31.4,
+      "g4_pct": 10.7,
+      "g5_pct": 1.4,
+      "wildcard": {
+        "total": 10,
+        "helped": 4,
+        "hurt": 3
+      }
+    },
+    "v38b-全关系+用神保护": {
+      "avg": 2.093,
+      "g2_pct": 72.9,
+      "g3_pct": 30.0,
+      "g4_pct": 10.7,
+      "g5_pct": 1.4,
+      "wildcard": {
+        "total": 41,
+        "helped": 6,
+        "hurt": 6
+      }
+    },
+    "v38b-体克用用生体+用神保护": {
+      "avg": 2.107,
+      "g2_pct": 72.9,
+      "g3_pct": 30.7,
+      "g4_pct": 10.7,
+      "g5_pct": 2.1,
+      "wildcard": {
+        "total": 26,
+        "helped": 6,
+        "hurt": 4
+      }
+    }
+  },
+  "details": {
+    "v32(无外卡)": [],
+    "v37(原始)": [
+      {
+        "period": "25011",
+        "replaced": 13,
+        "replacement": 16,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25013",
+        "replaced": 31,
+        "replacement": 16,
+        "hits": 2,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25015",
+        "replaced": 22,
+        "replacement": 31,
+        "hits": 3,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25016",
+        "replaced": 28,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25019",
+        "replaced": 12,
+        "replacement": 8,
+        "hits": 2,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25021",
+        "replaced": 19,
+        "replacement": 32,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25030",
+        "replaced": 3,
+        "replacement": 32,
+        "hits": 1,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25032",
+        "replaced": 20,
+        "replacement": 27,
+        "hits": 5,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25034",
+        "replaced": 29,
+        "replacement": 21,
+        "hits": 1,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25036",
+        "replaced": 29,
+        "replacement": 3,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25037",
+        "replaced": 32,
+        "replacement": 10,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25042",
+        "replaced": 8,
+        "replacement": 24,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25043",
+        "replaced": 16,
+        "replacement": 1,
+        "hits": 3,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25044",
+        "replaced": 16,
+        "replacement": 30,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25045",
+        "replaced": 26,
+        "replacement": 2,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25047",
+        "replaced": 20,
+        "replacement": 28,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25050",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25056",
+        "replaced": 10,
+        "replacement": 7,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25062",
+        "replaced": 31,
+        "replacement": 5,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25068",
+        "replaced": 21,
+        "replacement": 8,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25070",
+        "replaced": 2,
+        "replacement": 3,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25074",
+        "replaced": 1,
+        "replacement": 5,
+        "hits": 1,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25077",
+        "replaced": 27,
+        "replacement": 5,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25088",
+        "replaced": 20,
+        "replacement": 31,
+        "hits": 1,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25096",
+        "replaced": 15,
+        "replacement": 8,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25097",
+        "replaced": 30,
+        "replacement": 34,
+        "hits": 4,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25104",
+        "replaced": 20,
+        "replacement": 11,
+        "hits": 4,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25105",
+        "replaced": 34,
+        "replacement": 29,
+        "hits": 3,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25111",
+        "replaced": 9,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25115",
+        "replaced": 34,
+        "replacement": 11,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25118",
+        "replaced": 9,
+        "replacement": 11,
+        "hits": 4,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25119",
+        "replaced": 8,
+        "replacement": 20,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25121",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25122",
+        "replaced": 29,
+        "replacement": 34,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25126",
+        "replaced": 17,
+        "replacement": 12,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25129",
+        "replaced": 15,
+        "replacement": 12,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25135",
+        "replaced": 8,
+        "replacement": 31,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25137",
+        "replaced": 11,
+        "replacement": 3,
+        "hits": 3,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25140",
+        "replaced": 13,
+        "replacement": 17,
+        "hits": 1,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25146",
+        "replaced": 11,
+        "replacement": 6,
+        "hits": 2,
+        "helped": true,
+        "hurt": true
+      },
+      {
+        "period": "25147",
+        "replaced": 1,
+        "replacement": 3,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      }
+    ],
+    "v38b-体克用+用神保护": [
+      {
+        "period": "25013",
+        "replaced": 31,
+        "replacement": 16,
+        "hits": 2,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25015",
+        "replaced": 25,
+        "replacement": 31,
+        "hits": 3,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25043",
+        "replaced": 16,
+        "replacement": 1,
+        "hits": 3,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25050",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25062",
+        "replaced": 31,
+        "replacement": 5,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25074",
+        "replaced": 1,
+        "replacement": 5,
+        "hits": 1,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25097",
+        "replaced": 30,
+        "replacement": 34,
+        "hits": 4,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25111",
+        "replaced": 9,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25121",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25146",
+        "replaced": 11,
+        "replacement": 6,
+        "hits": 2,
+        "helped": true,
+        "hurt": true
+      }
+    ],
+    "v38b-体克用+无保护": [
+      {
+        "period": "25013",
+        "replaced": 31,
+        "replacement": 16,
+        "hits": 2,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25015",
+        "replaced": 22,
+        "replacement": 31,
+        "hits": 3,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25043",
+        "replaced": 16,
+        "replacement": 1,
+        "hits": 3,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25050",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25062",
+        "replaced": 31,
+        "replacement": 5,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25074",
+        "replaced": 1,
+        "replacement": 5,
+        "hits": 1,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25097",
+        "replaced": 30,
+        "replacement": 34,
+        "hits": 4,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25111",
+        "replaced": 9,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25121",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25146",
+        "replaced": 11,
+        "replacement": 6,
+        "hits": 2,
+        "helped": true,
+        "hurt": true
+      }
+    ],
+    "v38b-全关系+用神保护": [
+      {
+        "period": "25011",
+        "replaced": 13,
+        "replacement": 16,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25013",
+        "replaced": 31,
+        "replacement": 16,
+        "hits": 2,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25015",
+        "replaced": 25,
+        "replacement": 31,
+        "hits": 3,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25016",
+        "replaced": 28,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25019",
+        "replaced": 12,
+        "replacement": 8,
+        "hits": 2,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25021",
+        "replaced": 19,
+        "replacement": 32,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25030",
+        "replaced": 7,
+        "replacement": 32,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25032",
+        "replaced": 20,
+        "replacement": 27,
+        "hits": 5,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25034",
+        "replaced": 29,
+        "replacement": 21,
+        "hits": 1,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25036",
+        "replaced": 29,
+        "replacement": 3,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25037",
+        "replaced": 32,
+        "replacement": 10,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25042",
+        "replaced": 8,
+        "replacement": 24,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25043",
+        "replaced": 16,
+        "replacement": 1,
+        "hits": 3,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25044",
+        "replaced": 16,
+        "replacement": 30,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25045",
+        "replaced": 26,
+        "replacement": 2,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25047",
+        "replaced": 20,
+        "replacement": 28,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25050",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25056",
+        "replaced": 10,
+        "replacement": 7,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25062",
+        "replaced": 31,
+        "replacement": 5,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25068",
+        "replaced": 21,
+        "replacement": 8,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25070",
+        "replaced": 2,
+        "replacement": 3,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25074",
+        "replaced": 1,
+        "replacement": 5,
+        "hits": 1,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25077",
+        "replaced": 27,
+        "replacement": 5,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25088",
+        "replaced": 20,
+        "replacement": 31,
+        "hits": 1,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25096",
+        "replaced": 15,
+        "replacement": 8,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25097",
+        "replaced": 30,
+        "replacement": 34,
+        "hits": 4,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25104",
+        "replaced": 20,
+        "replacement": 11,
+        "hits": 4,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25105",
+        "replaced": 26,
+        "replacement": 29,
+        "hits": 4,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25111",
+        "replaced": 9,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25115",
+        "replaced": 34,
+        "replacement": 11,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25118",
+        "replaced": 9,
+        "replacement": 11,
+        "hits": 4,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25119",
+        "replaced": 8,
+        "replacement": 20,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25121",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25122",
+        "replaced": 18,
+        "replacement": 34,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25126",
+        "replaced": 17,
+        "replacement": 12,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25129",
+        "replaced": 15,
+        "replacement": 12,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25135",
+        "replaced": 8,
+        "replacement": 31,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25137",
+        "replaced": 27,
+        "replacement": 3,
+        "hits": 4,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25140",
+        "replaced": 6,
+        "replacement": 17,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25146",
+        "replaced": 11,
+        "replacement": 6,
+        "hits": 2,
+        "helped": true,
+        "hurt": true
+      },
+      {
+        "period": "25147",
+        "replaced": 1,
+        "replacement": 3,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      }
+    ],
+    "v38b-体克用用生体+用神保护": [
+      {
+        "period": "25013",
+        "replaced": 31,
+        "replacement": 16,
+        "hits": 2,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25015",
+        "replaced": 25,
+        "replacement": 31,
+        "hits": 3,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25019",
+        "replaced": 12,
+        "replacement": 8,
+        "hits": 2,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25021",
+        "replaced": 19,
+        "replacement": 32,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25030",
+        "replaced": 7,
+        "replacement": 32,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25032",
+        "replaced": 20,
+        "replacement": 27,
+        "hits": 5,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25042",
+        "replaced": 8,
+        "replacement": 24,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25043",
+        "replaced": 16,
+        "replacement": 1,
+        "hits": 3,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25044",
+        "replaced": 16,
+        "replacement": 30,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25045",
+        "replaced": 26,
+        "replacement": 2,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25050",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25056",
+        "replaced": 10,
+        "replacement": 7,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25062",
+        "replaced": 31,
+        "replacement": 5,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25068",
+        "replaced": 21,
+        "replacement": 8,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25070",
+        "replaced": 2,
+        "replacement": 3,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25074",
+        "replaced": 1,
+        "replacement": 5,
+        "hits": 1,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25096",
+        "replaced": 15,
+        "replacement": 8,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25097",
+        "replaced": 30,
+        "replacement": 34,
+        "hits": 4,
+        "helped": true,
+        "hurt": false
+      },
+      {
+        "period": "25105",
+        "replaced": 26,
+        "replacement": 29,
+        "hits": 4,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25111",
+        "replaced": 9,
+        "replacement": 25,
+        "hits": 2,
+        "helped": false,
+        "hurt": true
+      },
+      {
+        "period": "25115",
+        "replaced": 34,
+        "replacement": 11,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25121",
+        "replaced": 31,
+        "replacement": 25,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25126",
+        "replaced": 17,
+        "replacement": 12,
+        "hits": 3,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25129",
+        "replaced": 15,
+        "replacement": 12,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25140",
+        "replaced": 6,
+        "replacement": 17,
+        "hits": 2,
+        "helped": false,
+        "hurt": false
+      },
+      {
+        "period": "25146",
+        "replaced": 11,
+        "replacement": 6,
+        "hits": 2,
+        "helped": true,
+        "hurt": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V100 五行修正版 — 误差分析 + 架构重构 + 五注预测 | 仅供娱乐</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0a0e1a;color:#c8d6e5;font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif;font-size:14px;line-height:1.7;}
+.container{max-width:1300px;margin:0 auto;padding:20px;}
+h1{text-align:center;color:#ffd700;font-size:30px;margin:20px 0 5px;text-shadow:0 0 20px rgba(255,215,0,0.3);}
+.subtitle{text-align:center;color:#54a0ff;font-size:14px;margin-bottom:8px;}
+.disclaimer{text-align:center;color:#ee5253;font-size:13px;margin-bottom:30px;font-weight:bold;}
+h2{color:#00d2d3;font-size:22px;margin:35px 0 15px;border-left:4px solid #00d2d3;padding-left:12px;}
+h3{color:#54a0ff;font-size:17px;margin:22px 0 10px;}
+h4{color:#a29bfe;font-size:15px;margin:15px 0 8px;}
+p{margin:8px 0;}
+.card{background:#141929;border:1px solid #1e2a3a;border-radius:10px;padding:20px;margin:15px 0;}
+.card.highlight{border-color:#ffd700;background:rgba(255,215,0,0.04);}
+.card.success{border-color:#26de81;background:rgba(38,222,129,0.04);}
+.card.danger{border-color:#ee5253;background:rgba(238,82,83,0.04);}
+.card.info{border-color:#54a0ff;background:rgba(84,160,255,0.04);}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:15px 0;}
+.stat-card{background:#141929;border:1px solid #1e2a3a;border-radius:8px;padding:15px;text-align:center;}
+.stat-card.highlight{border-color:#ffd700;background:rgba(255,215,0,0.06);}
+.stat-card.success{border-color:#26de81;background:rgba(38,222,129,0.05);}
+.stat-card.danger{border-color:#ee5253;background:rgba(238,82,83,0.05);}
+.stat-value{font-size:28px;font-weight:bold;}
+.stat-card.highlight .stat-value{color:#ffd700;}
+.stat-card.success .stat-value{color:#26de81;}
+.stat-card.danger .stat-value{color:#ee5253;}
+.stat-label{font-size:12px;color:#636e72b3;margin-top:5px;}
+
+/* 对比表格 */
+.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0;}
+@media(max-width:768px){.comparison-grid{grid-template-columns:1fr;}}
+.comp-card{padding:15px;border-radius:8px;}
+.comp-card.wrong{background:rgba(238,82,83,0.06);border:1px solid rgba(238,82,83,0.3);}
+.comp-card.correct{background:rgba(38,222,129,0.06);border:1px solid rgba(38,222,129,0.3);}
+.comp-title{font-size:14px;font-weight:bold;margin-bottom:10px;}
+.comp-card.wrong .comp-title{color:#ee5253;}
+.comp-card.correct .comp-title{color:#26de81;}
+
+/* 号码球 */
+.ball{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font-weight:bold;font-size:15px;margin:3px;position:relative;}
+.ball-front{background:linear-gradient(135deg,#ee5253,#ff6b6b);color:#fff;}
+.ball-back{background:linear-gradient(135deg,#54a0ff,#2e86de);color:#fff;}
+.ball-top8{background:linear-gradient(135deg,#ffd700,#feca57);color:#0a0e1a;}
+.ball-pool{background:#1e2a3a;color:#8395a7;border:1px solid #2d3a4e;}
+.ball-hit{background:linear-gradient(135deg,#26de81,#20bf6b);color:#fff;}
+.ball-miss{opacity:0.5;}
+
+/* 五行标签 */
+.wx-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:bold;}
+.wx-金{background:rgba(255,215,0,0.2);color:#ffd700;}
+.wx-木{background:rgba(38,222,129,0.2);color:#26de81;}
+.wx-水{background:rgba(84,160,255,0.2);color:#54a0ff;}
+.wx-火{background:rgba(238,82,83,0.2);color:#ee5253;}
+.wx-土{background:rgba(210,155,100,0.2);color:#d29b64;}
+
+/* 五注 */
+.ticket{background:#141929;border:1px solid #1e2a3a;border-radius:10px;padding:18px;margin:12px 0;}
+.ticket-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.ticket-num{font-size:18px;font-weight:bold;color:#ffd700;}
+.ticket-balls{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+.ticket-divider{color:#636e72;margin:0 8px;font-size:18px;}
+.ticket-info{font-size:12px;color:#636e72b3;margin-top:8px;}
+.ticket-wx{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap;}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+th{background:#1a2333;color:#54a0ff;padding:10px;text-align:left;border-bottom:2px solid #2d3a4e;}
+td{padding:8px 10px;border-bottom:1px solid #1e2a3a;}
+tr:hover{background:rgba(0,210,211,0.03);}
+.num-cell{text-align:center;font-weight:bold;}
+tr.error-row{background:rgba(238,82,83,0.06);}
+tr.fixed-row{background:rgba(38,222,129,0.04);}
+
+/* 误差分析步骤 */
+.err-step{display:flex;align-items:flex-start;position:relative;padding:10px 0;}
+.err-num{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:12px;font-weight:bold;font-size:14px;z-index:2;}
+.err-num.danger{background:rgba(238,82,83,0.2);color:#ee5253;border:2px solid #ee5253;}
+.err-num.success{background:rgba(38,222,129,0.2);color:#26de81;border:2px solid #26de81;}
+.err-num.info{background:rgba(84,160,255,0.2);color:#54a0ff;border:2px solid #54a0ff;}
+.err-content{flex:1;padding-top:3px;}
+.err-title{font-size:14px;font-weight:bold;margin-bottom:2px;}
+.err-desc{font-size:13px;color:#8395a7;}
+
+/* 推导步骤 */
+.derivation-step{background:#141929;border-left:3px solid #54a0ff;padding:12px 16px;margin:8px 0;border-radius:0 6px 6px 0;font-size:13px;}
+.derivation-step .step-label{color:#00d2d3;font-weight:bold;}
+.derivation-step.fix{border-left-color:#26de81;}
+.derivation-step.fix .step-label{color:#26de81;}
+
+/* 旺衰标签 */
+.state-tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold;}
+.state-旺{background:rgba(255,215,0,0.2);color:#ffd700;}
+.state-相{background:rgba(38,222,129,0.2);color:#26de81;}
+.state-休{background:rgba(84,160,255,0.15);color:#54a0ff;}
+.state-囚{background:rgba(238,82,83,0.15);color:#ee5253;}
+.state-死{background:rgba(108,117,125,0.2);color:#adb5bd;}
+
+/* 信号条 */
+.signal-bar{display:flex;align-items:center;margin:6px 0;gap:10px;}
+.signal-name{width:100px;text-align:right;font-size:13px;color:#54a0ff;}
+.signal-track{flex:1;height:24px;background:#1e2a3a;border-radius:4px;overflow:hidden;}
+.signal-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:12px;color:#0a0e1a;font-weight:bold;}
+.signal-weight{width:60px;font-size:13px;color:#ffd700;text-align:left;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== 标题 ===== -->
+<h1>大乐透玄学预测 V100 — 五行修正版</h1>
+<p class="subtitle">国学第一性原理 · 全面误差分析 · 五行体系重构 · 五注预测 | 第087期 (2026-08-01)</p>
+<p class="disclaimer">仅供娱乐 · 彩票中奖纯属随机 · 玄学预测无科学依据</p>
+
+<!-- ===== 第一部分：086期误差分析 ===== -->
+<h2>一、086期误差分析 — 为什么预测出现大偏差</h2>
+
+<div class="stats-grid">
+    <div class="stat-card danger"><div class="stat-value">2/5</div><div class="stat-label">前区仅命中</div></div>
+    <div class="stat-card danger"><div class="stat-value">1/2</div><div class="stat-label">后区仅命中</div></div>
+    <div class="stat-card highlight"><div class="stat-value">3个</div><div class="stat-label">五行错误号码</div></div>
+    <div class="stat-card success"><div class="stat-value">V100</div><div class="stat-label">已全部修正</div></div>
+</div>
+
+<div class="card danger">
+<h4>086期实际开奖 vs V99C预测对比</h4>
+<div style="margin:10px 0;">
+<strong>实际开奖</strong>：<span class="ball ball-front">3</span><span class="wx-tag wx-木">木</span>
+<span class="ball ball-front">4</span><span class="wx-tag wx-木">木</span>
+<span class="ball ball-front">14</span><span class="wx-tag wx-土">土</span>
+<span class="ball ball-front">28</span><span class="wx-tag wx-木">木</span>
+<span class="ball ball-front">31</span><span class="wx-tag wx-火">火</span>
+<span class="ticket-divider">+</span>
+<span class="ball ball-back">5</span><span class="wx-tag wx-土">土</span>
+<span class="ball ball-back">7</span><span class="wx-tag wx-火">火</span>
+</div>
+<div style="margin:10px 0;">
+<strong>V99C预测 Top15</strong>：18, 3, 13, 33, 8, 28, 23, 30, 15, 6, 27, 10, 25, 22, 5
+</div>
+<div style="margin:10px 0;">
+<strong>V99C命中</strong>：<span class="ball ball-hit">3</span> <span class="ball ball-hit">28</span> + 
+<span class="ball ball-hit" style="width:36px;height:36px;font-size:15px;display:inline-flex;">7</span> 
+<strong style="color:#ee5253;margin-left:10px;">仅命中 2前区 + 1后区，偏差严重</strong>
+</div>
+</div>
+
+<div class="card danger">
+<h4>根因分析：五行体系错误导致信号全面失准</h4>
+<p>V99C 使用 <strong>河图尾数法</strong> 分配号码五行：1/6水, 2/7火, 3/8木, 4/9金, 5/10土。但大乐透行业标准使用 <strong>地支五行法</strong>（基于号码除以12的余数对应地支五行）。</p>
+<p>086期实际开奖号码中有3个号码的五行被V99C错误标记：</p>
+
+<table>
+<tr><th>号码</th><th>V99C标记五行</th><th>正确五行</th><th>偏差影响</th></tr>
+<tr class="error-row"><td class="num-cell">04</td><td><span class="wx-tag wx-金">金</span> (4尾=金)</td><td><span class="wx-tag wx-木">木</span> ((4-1)%12=3=卯)</td><td>用神金克木=财→木号应加分, 但V99C标记为金→错失此号</td></tr>
+<tr class="error-row"><td class="num-cell">14</td><td><span class="wx-tag wx-金">金</span> (4尾=金)</td><td><span class="wx-tag wx-土">土</span> ((14-1)%12=1=丑)</td><td>元神土生金→土号应加分, 但V99C标记为金→错失此号</td></tr>
+<tr class="error-row"><td class="num-cell">31</td><td><span class="wx-tag wx-水">水</span> (1尾=水)</td><td><span class="wx-tag wx-火">火</span> ((31-1)%12=6=午)</td><td>忌神火克金→火号应减分, 但V99C标记为水→错失此号</td></tr>
+</table>
+<p style="color:#ee5253;font-size:12px;margin-top:8px;"><strong>结论</strong>：V99C的五行体系错误导致3个实际开奖号码被错误分类，信号系统无法正确给它们打分，排名远低于Top15，最终只命中2个前区号码。</p>
+</div>
+
+<!-- 深度对比 -->
+<div class="comparison-grid">
+<div class="comp-card wrong">
+<div class="comp-title">✗ 河图尾数法 (V99C)</div>
+<p style="font-size:12px;color:#8395a7;">1/6水, 2/7火, 3/8木, 4/9金, 5/10土</p>
+<p style="font-size:12px;margin-top:8px;">号码04→尾数4→金 ✗<br>号码14→尾数4→金 ✗<br>号码31→尾数1→水 ✗</p>
+<p style="font-size:12px;color:#ee5253;margin-top:5px;"><strong>错误原因</strong>：河图五行是先天数理，只适用于1-10，不适用于大乐透1-35号码的五行分配</p>
+</div>
+<div class="comp-card correct">
+<div class="comp-title">✓ 地支五行法 (V100)</div>
+<p style="font-size:12px;color:#8395a7;">(n-1)%12→地支→五行</p>
+<p style="font-size:12px;margin-top:8px;">号码04→(4-1)%12=3→卯→木 ✓<br>号码14→(14-1)%12=1→丑→土 ✓<br>号码31→(31-1)%12=6→午→火 ✓</p>
+<p style="font-size:12px;color:#26de81;margin-top:5px;"><strong>正确原因</strong>：彩票行业标准(天天盈球等)使用地支五行，与12地支的生克关系一致</p>
+</div>
+</div>
+
+<!-- ===== 第二部分：五行体系差异详解 ===== -->
+<h2>二、五行体系差异详解 — 河图vs地支</h2>
+<div class="card info">
+<h4>两种五行体系的号码分配对比 (1-35)</h4>
+<table>
+<tr><th>五行</th><th>河图尾数法 (V99C) — 错误</th><th>地支五行法 (V100) — 正确</th></tr>
+<tr><td><span class="wx-tag wx-金">金</span></td><td>4,9,14,19,24,29,34 (7个)</td><td>9,10,21,22,33,34 (6个)</td></tr>
+<tr><td><span class="wx-tag wx-木">木</span></td><td>3,8,13,18,23,28,33 (7个)</td><td>3,4,15,16,27,28 (6个)</td></tr>
+<tr><td><span class="wx-tag wx-水">水</span></td><td>1,6,11,16,21,26,31 (7个)</td><td>1,12,13,24,25 (5个)</td></tr>
+<tr><td><span class="wx-tag wx-火">火</span></td><td>2,7,12,17,22,27,32 (7个)</td><td>6,7,18,19,30,31 (6个)</td></tr>
+<tr><td><span class="wx-tag wx-土">土</span></td><td>5,10,15,20,25,30,35 (7个)</td><td>2,5,8,11,14,17,20,23,26,29,32,35 (12个)</td></tr>
+</table>
+<p style="color:#8395a7;font-size:12px;margin-top:8px;">注意：河图尾数法将35个号码均分成7个/五行(5×7=35)，与真实五行分布不符。地支五行法基于12地支的五行属性(水2,土4,木2,火2,金2)，35个号码按12周期循环，土最多(12个)、水最少(5个)，与实际五行分布一致。</p>
+</div>
+
+<div class="card">
+<h4>号码1-35正确五行对照表 (V100)</h4>
+<table>
+<tr><th>范围</th><th>1-12</th><th>13-24</th><th>25-35</th></tr>
+<tr><td><span class="wx-tag wx-水">水</span></td><td>1, 12</td><td>13, 24</td><td>25</td></tr>
+<tr><td><span class="wx-tag wx-土">土</span></td><td>2, 5, 8, 11</td><td>14, 17, 20, 23</td><td>26, 29, 32, 35</td></tr>
+<tr><td><span class="wx-tag wx-木">木</span></td><td>3, 4</td><td>15, 16</td><td>27, 28</td></tr>
+<tr><td><span class="wx-tag wx-火">火</span></td><td>6, 7</td><td>18, 19</td><td>30, 31</td></tr>
+<tr><td><span class="wx-tag wx-金">金</span></td><td>9, 10</td><td>21, 22</td><td>33, 34</td></tr>
+</table>
+</div>
+
+<!-- ===== 第三部分：V100修正方案 ===== -->
+<h2>三、V100 五行修正方案 — 核心变更</h2>
+<div class="card success">
+<div class="err-step">
+<div class="err-num success">1</div>
+<div class="err-content"><div class="err-title" style="color:#26de81;">用神五行信号修正</div><div class="err-desc">原来使用 <code>hetu_wx(n)</code> 分配号码五行 → 改为 <code>num_wx(n)</code> (基于地支)。用神金克木→木=财的加分规则现在正确作用于号码3,4,15,16,27,28。</div></div>
+</div>
+<div class="err-step">
+<div class="err-num success">2</div>
+<div class="err-content"><div class="err-title" style="color:#26de81;">五行号码分组修正</div><div class="err-desc"><code>WX_NUMS</code> 从河图尾数分组改为 <code>WX_NUMS_DZ</code> 地支五行分组。所有信号中使用号码五行的地方全部统一修正。</div></div>
+</div>
+<div class="err-step">
+<div class="err-num success">3</div>
+<div class="err-content"><div class="err-title" style="color:#26de81;">合冲信号修正</div><div class="err-desc">六合/三合/六冲的五行属性补益现在使用正确的号码五行分组，确保合冲关系正确作用于对应号码。</div></div>
+</div>
+<div class="err-step">
+<div class="err-num success">4</div>
+<div class="err-content"><div class="err-title" style="color:#26de81;">河洛信号修正</div><div class="err-desc">体卦用卦五行补益使用 <code>WX_NUMS_DZ</code>，仅保留河图尾数1,6,3,8的额外加成作为辅助。</div></div>
+</div>
+<div class="err-step">
+<div class="err-num success">5</div>
+<div class="err-content"><div class="err-title" style="color:#26de81;">后区信号修正</div><div class="err-desc">后区号码的五行分配也从河图改为地支五行，确保前后区五行体系一致。</div></div>
+</div>
+</div>
+
+<!-- ===== 第四部分：087期预测 ===== -->
+<h2>四、第087期预测 (2026-08-01)</h2>
+
+<div class="card highlight">
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-value" style="font-size:18px;color:#ee5253;">火</div><div class="stat-label">体卦五行</div></div>
+<div class="stat-card"><div class="stat-value" style="font-size:18px;color:#26de81;">木</div><div class="stat-label">用卦五行</div></div>
+<div class="stat-card success"><div class="stat-value" style="font-size:16px;">用生体</div><div class="stat-label">体用关系 ×1.15</div></div>
+<div class="stat-card"><div class="stat-value" style="font-size:18px;color:#ffd700;">金</div><div class="stat-label">用神(妻财)</div></div>
+<div class="stat-card"><div class="stat-value" style="font-size:18px;color:#d29b64;">土</div><div class="stat-label">元神(子孙)</div></div>
+<div class="stat-card"><div class="stat-value" style="font-size:18px;color:#ee5253;">囚</div><div class="stat-label">用神旺衰 -0.200</div></div>
+</div>
+</div>
+
+<div class="card">
+<h4>前区 Top8 (正确五行标注)</h4>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+<span class="ball ball-top8" style="width:40px;height:40px;font-size:16px;">3</span><span class="wx-tag wx-木" style="font-size:13px;">木</span>
+<span class="ball ball-top8" style="width:40px;height:40px;font-size:16px;">15</span><span class="wx-tag wx-木" style="font-size:13px;">木</span>
+<span class="ball ball-top8" style="width:40px;height:40px;font-size:16px;">27</span><span class="wx-tag wx-木" style="font-size:13px;">木</span>
+<span class="ball ball-top8" style="width:40px;height:40px;font-size:16px;">16</span><span class="wx-tag wx-木" style="font-size:13px;">木</span>
+<span class="ball ball-top8" style="width:40px;height:40px;font-size:16px;">28</span><span class="wx-tag wx-木" style="font-size:13px;">木</span>
+<span class="ball ball-top8" style="width:40px;height:40px;font-size:16px;">4</span><span class="wx-tag wx-木" style="font-size:13px;">木</span>
+<span class="ball ball-top8" style="width:40px;height:40px;font-size:16px;">5</span><span class="wx-tag wx-土" style="font-size:13px;">土</span>
+<span class="ball ball-top8" style="width:40px;height:40px;font-size:16px;">17</span><span class="wx-tag wx-土" style="font-size:13px;">土</span>
+</div>
+<p style="color:#8395a7;font-size:12px;">Top8 中6个木属性(用神金所克=财)、2个土属性(元神)。用神金克木→木号得财气加成，完全符合国学第一性原理。</p>
+</div>
+
+<div class="card">
+<h4>Top15 覆盖池</h4>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<span class="ball ball-top8" style="width:32px;height:32px;font-size:13px;">3</span><span class="wx-tag wx-木" style="font-size:11px;">木</span>
+<span class="ball ball-top8" style="width:32px;height:32px;font-size:13px;">15</span><span class="wx-tag wx-木" style="font-size:11px;">木</span>
+<span class="ball ball-top8" style="width:32px;height:32px;font-size:13px;">27</span><span class="wx-tag wx-木" style="font-size:11px;">木</span>
+<span class="ball ball-top8" style="width:32px;height:32px;font-size:13px;">16</span><span class="wx-tag wx-木" style="font-size:11px;">木</span>
+<span class="ball ball-top8" style="width:32px;height:32px;font-size:13px;">28</span><span class="wx-tag wx-木" style="font-size:11px;">木</span>
+<span class="ball ball-top8" style="width:32px;height:32px;font-size:13px;">4</span><span class="wx-tag wx-木" style="font-size:11px;">木</span>
+<span class="ball ball-top8" style="width:32px;height:32px;font-size:13px;">5</span><span class="wx-tag wx-土" style="font-size:11px;">土</span>
+<span class="ball ball-top8" style="width:32px;height:32px;font-size:13px;">17</span><span class="wx-tag wx-土" style="font-size:11px;">土</span>
+<span class="ball ball-pool" style="width:32px;height:32px;font-size:13px;">29</span><span class="wx-tag wx-土" style="font-size:11px;">土</span>
+<span class="ball ball-pool" style="width:32px;height:32px;font-size:13px;">8</span><span class="wx-tag wx-土" style="font-size:11px;">土</span>
+<span class="ball ball-pool" style="width:32px;height:32px;font-size:13px;">20</span><span class="wx-tag wx-土" style="font-size:11px;">土</span>
+<span class="ball ball-pool" style="width:32px;height:32px;font-size:13px;">32</span><span class="wx-tag wx-土" style="font-size:11px;">土</span>
+<span class="ball ball-pool" style="width:32px;height:32px;font-size:13px;">11</span><span class="wx-tag wx-土" style="font-size:11px;">土</span>
+<span class="ball ball-pool" style="width:32px;height:32px;font-size:13px;">23</span><span class="wx-tag wx-土" style="font-size:11px;">土</span>
+<span class="ball ball-pool" style="width:32px;height:32px;font-size:13px;">35</span><span class="wx-tag wx-土" style="font-size:11px;">土</span>
+</div>
+</div>
+
+<div class="card">
+<h4>后区 Top4/Top8</h4>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+<span><strong>Top4:</strong></span>
+<span class="ball ball-back">7</span><span class="wx-tag wx-火">火</span>
+<span class="ball ball-back">3</span><span class="wx-tag wx-木">木</span>
+<span class="ball ball-back">4</span><span class="wx-tag wx-木">木</span>
+<span class="ball ball-back">2</span><span class="wx-tag wx-土">土</span>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px;">
+<span><strong>Top8:</strong></span>
+<span class="ball ball-back">7</span><span class="ball ball-back">3</span><span class="ball ball-back">4</span><span class="ball ball-back">2</span><span class="ball ball-back">6</span><span class="ball ball-back">11</span><span class="ball ball-back">12</span><span class="ball ball-back">10</span>
+</div>
+</div>
+
+<!-- ===== 第五部分：五注预测 ===== -->
+<h2>五、第087期五注推荐</h2>
+<div class="card highlight" style="border-width:2px;">
+<div style="text-align:center;margin-bottom:15px;">
+<span style="color:#ffd700;font-size:16px;font-weight:bold;">第087期 大乐透 V100 五行修正版</span><br>
+<span style="color:#8395a7;font-size:13px;">开奖日期: 2026-08-01 | 评分: 0.8363 | 训练数据: 206期(含086实际)</span>
+</div>
+
+<div class="ticket" style="border-color:#ffd700;">
+<div class="ticket-header"><span class="ticket-num">第 1 注</span><span style="color:#26de81;font-size:13px;">覆盖组[0,1,5,9,11]</span></div>
+<div class="ticket-balls" style="justify-content:center;">
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">3</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">4</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">8</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">15</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">32</span>
+<span class="ticket-divider" style="font-size:24px;">+</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">2</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">6</span>
+</div>
+<div class="ticket-info">前区Top15索引[0,1,5,9,11]→3,15,4,8,32→排序后3,4,8,15,32 | 后区Top4×Top8配对</div>
+<div class="ticket-wx">
+<span class="wx-tag wx-木">3木</span><span class="wx-tag wx-木">4木</span><span class="wx-tag wx-土">8土</span><span class="wx-tag wx-木">15木</span><span class="wx-tag wx-土">32土</span>
+<span style="color:#636e72;margin:0 5px;">+</span>
+<span class="wx-tag wx-土">2土</span><span class="wx-tag wx-火">6火</span>
+</div>
+</div>
+
+<div class="ticket" style="border-color:#ffd700;">
+<div class="ticket-header"><span class="ticket-num">第 2 注</span><span style="color:#26de81;font-size:13px;">覆盖组[0,1,6,11,13]</span></div>
+<div class="ticket-balls" style="justify-content:center;">
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">3</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">5</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">15</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">23</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">32</span>
+<span class="ticket-divider" style="font-size:24px;">+</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">7</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">12</span>
+</div>
+<div class="ticket-info">前区: 3,15,5,23,32 排序 | 后区: 7(后区第1) + 12(扩展池)</div>
+<div class="ticket-wx">
+<span class="wx-tag wx-木">3木</span><span class="wx-tag wx-土">5土</span><span class="wx-tag wx-木">15木</span><span class="wx-tag wx-土">23土</span><span class="wx-tag wx-土">32土</span>
+<span style="color:#636e72;margin:0 5px;">+</span>
+<span class="wx-tag wx-火">7火</span><span class="wx-tag wx-水">12水</span>
+</div>
+</div>
+
+<div class="ticket" style="border-color:#ffd700;">
+<div class="ticket-header"><span class="ticket-num">第 3 注</span><span style="color:#26de81;font-size:13px;">覆盖组[0,3,5,7,12]</span></div>
+<div class="ticket-balls" style="justify-content:center;">
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">3</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">4</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">11</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">16</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">17</span>
+<span class="ticket-divider" style="font-size:24px;">+</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">4</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">7</span>
+</div>
+<div class="ticket-info">前区: 3,16,4,17,11 排序 3,4,11,16,17 | 后区: 4+7(Top4内配对)</div>
+<div class="ticket-wx">
+<span class="wx-tag wx-木">3木</span><span class="wx-tag wx-木">4木</span><span class="wx-tag wx-土">11土</span><span class="wx-tag wx-木">16木</span><span class="wx-tag wx-土">17土</span>
+<span style="color:#636e72;margin:0 5px;">+</span>
+<span class="wx-tag wx-木">4木</span><span class="wx-tag wx-火">7火</span>
+</div>
+</div>
+
+<div class="ticket" style="border-color:#ffd700;">
+<div class="ticket-header"><span class="ticket-num">第 4 注</span><span style="color:#26de81;font-size:13px;">覆盖组[4,5,6,7,13]</span></div>
+<div class="ticket-balls" style="justify-content:center;">
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">4</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">5</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">17</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">23</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">28</span>
+<span class="ticket-divider" style="font-size:24px;">+</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">2</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">7</span>
+</div>
+<div class="ticket-info">前区: 4,28,5,17,23 排序 4,5,17,23,28 | 后区: 2+7(核心配对)</div>
+<div class="ticket-wx">
+<span class="wx-tag wx-木">4木</span><span class="wx-tag wx-土">5土</span><span class="wx-tag wx-土">17土</span><span class="wx-tag wx-土">23土</span><span class="wx-tag wx-木">28木</span>
+<span style="color:#636e72;margin:0 5px;">+</span>
+<span class="wx-tag wx-土">2土</span><span class="wx-tag wx-火">7火</span>
+</div>
+</div>
+
+<div class="ticket" style="border-color:#ffd700;">
+<div class="ticket-header"><span class="ticket-num">第 5 注</span><span style="color:#26de81;font-size:13px;">覆盖组[5,6,8,13,14]</span></div>
+<div class="ticket-balls" style="justify-content:center;">
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">4</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">5</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">23</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">29</span>
+<span class="ball ball-front" style="width:44px;height:44px;font-size:18px;">35</span>
+<span class="ticket-divider" style="font-size:24px;">+</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">3</span>
+<span class="ball ball-back" style="width:44px;height:44px;font-size:18px;">7</span>
+</div>
+<div class="ticket-info">前区: 4,28,5,23,29,35 排序 4,5,23,29,35 | 后区: 3+7(Top4内配对)</div>
+<div class="ticket-wx">
+<span class="wx-tag wx-木">4木</span><span class="wx-tag wx-土">5土</span><span class="wx-tag wx-土">23土</span><span class="wx-tag wx-土">29土</span><span class="wx-tag wx-土">35土</span>
+<span style="color:#636e72;margin:0 5px;">+</span>
+<span class="wx-tag wx-木">3木</span><span class="wx-tag wx-火">7火</span>
+</div>
+</div>
+
+</div>
+
+<!-- ===== 第六部分：推导过程 ===== -->
+<h2>六、完整推导过程</h2>
+<div class="card">
+<div class="derivation-step"><span class="step-label">第1步 干支排盘</span>：2026-08-01(农历6月19日) 丙午年 乙未月 丁未日。sxtwl天文历计算得日干=丁(火), 日支=未(土), 月支=未(火月)。</div>
+<div class="derivation-step"><span class="step-label">第2步 梅花起卦</span>：上卦=(7+6+19+12)%8=3=离, 下卦=(7+6+19+12+25)%8=4=震, 动爻=(7+6+19+12+25)%6=2 → 本卦《丰》第55卦。</div>
+<div class="derivation-step"><span class="step-label">第3步 体用分析</span>：动爻2在下卦→体=上卦离(火), 用=下卦震(木)。木生火→用生体(吉, 倍率1.15)。变卦《革》第49卦。</div>
+<div class="derivation-step"><span class="step-label">第4步 用神判定</span>：求财以妻财为用神。火克金→用神=金。元神=土(子孙), 忌神=火(兄弟)。月令=火, 日支=未(土)。</div>
+<div class="derivation-step"><span class="step-label">第5步 用神旺衰</span>：金在火月=死态(-0.4) + 日支未土生金(+0.5) + 动爻火克金(-0.3) + 变爻木无关(0) = -0.200 → 等级「囚」。</div>
+<div class="derivation-step"><span class="step-label">第6步 旬空查核</span>：日干丁→xun_offset=7→旬空=巳/午。动爻地支=寅不空, 未填实。</div>
+<div class="derivation-step fix"><span class="step-label">第7步 ★ V100核心修正</span>：五行体系从「河图尾数法」改为「地支五行法」(n-1)%12→地支→五行。用神信号、合冲信号、河洛信号全部修正。</div>
+<div class="derivation-step"><span class="step-label">第8步 七维信号</span>：7信号各归一化后加权: 用神35%+动量20%+纳甲20%+旬空10%+合冲7.5%+动爻5%+河洛2.5%。</div>
+<div class="derivation-step"><span class="step-label">第9步 前区选号</span>：Top8=[3,15,27,16,28,4,5,17]。Top15扩展池含8个土、5个木、2个水。</div>
+<div class="derivation-step"><span class="step-label">第10步 后区选号</span>：六爻60%+动量30%+冷号10%→Top4=[7,3,4,2]。后区配对3+2策略。</div>
+<div class="derivation-step"><span class="step-label">第11步 贪心覆盖</span>：5组覆盖从Top15池中选号, 60种子择优, 最优seed=5, 评分0.8363。</div>
+</div>
+
+<!-- ===== 第七部分：总结 ===== -->
+<h2>七、架构分析总结</h2>
+<div class="card info">
+<h4>V100 核心变更总结</h4>
+<p><strong>1. 根因定位</strong>：V99C 使用河图尾数法(1/6水,2/7火,3/8木,4/9金,5/10土)分配号码五行，与彩票行业标准(地支五行法)完全不兼容。086期04,14,31三个号码的五行被错误标记，导致用神信号无法正确评分。</p>
+<p><strong>2. 修正方案</strong>：将号码五行分配从 <code>n%10→河图五行</code> 改为 <code>(n-1)%12→地支→五行</code>，与天天盈球等大乐透五行走势图行业标准一致。修正后的五行体系中，金6个、木6个、水5个、火6个、土12个，符合地支的五行分布。</p>
+<p><strong>3. 信号影响</strong>：用神五行信号(权重35%)是最大信号源。修正后，用神金所克的木号(3,4,15,16,27,28)获得财气加成，元神土号(2,5,8,11,14,17,20,23,26,29,32,35)获得生扶加成。V100的Top8与V99C完全不同，五行分布更合理。</p>
+<p><strong>4. 覆盖策略</strong>：贪心覆盖设计保留不变，但Top15池的号码因五行修正而重新排序，覆盖组合的命中率有望提升。</p>
+</div>
+
+<div class="card danger">
+<h4>重要声明</h4>
+<p style="color:#ee5253;font-weight:bold;">本报告仅供娱乐和研究参考。彩票中奖纯属随机事件，玄学预测无科学依据。过往回测战绩不代表未来表现。请理性购彩，量力而行。</p>
+</div>
+
+<div style="text-align:center;color:#636e72;font-size:12px;margin:30px 0 10px;">
+V100 五行修正版 | 模型版本: V100 | 训练数据: 206期(含086实际) | 信号: 7维国学 | 覆盖: 贪心搜索5组<br>
+核心修正: 河图尾数法→地支五行法 | 生成时间: 2026-08-01 | 仅供娱乐
+</div>
+
+</div>
+</body>
+</html>

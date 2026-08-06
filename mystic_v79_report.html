@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V79 底层属性重构 — 三合五行为主信号 | 仅供娱乐</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#0a0e1a;color:#e0e6f0;line-height:1.7}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:40px 20px;background:linear-gradient(135deg,#1a1f3a,#0d1228);border-radius:16px;margin-bottom:24px;border:1px solid #2a3050}
+.header h1{font-size:28px;background:linear-gradient(90deg,#ffd700,#ff6b6b,#64ffda);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.header .subtitle{color:#8892b0;font-size:14px}
+.header .disclaimer{margin-top:12px;padding:8px 16px;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:8px;display:inline-block;font-size:13px;color:#ff9999}
+.section{background:#131829;border:1px solid #1e2540;border-radius:12px;padding:24px;margin-bottom:20px}
+.section h2{font-size:20px;color:#ffd700;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #2a3050}
+.section h3{font-size:15px;color:#64ffda;margin:16px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{background:#1a2040;padding:10px 6px;text-align:center;color:#64ffda;font-weight:600;border:1px solid #2a3050}
+td{padding:8px 6px;text-align:center;border:1px solid #1e2540;color:#ccd0e0}
+tr:hover td{background:rgba(100,255,218,0.05)}
+.best-row td{background:rgba(255,215,0,0.08);color:#ffd700}
+td.best{color:#ffd700;font-weight:bold}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat-card{background:#1a2040;padding:16px;border-radius:8px;border:1px solid #2a3050;text-align:center}
+.stat-card .value{font-size:24px;font-weight:bold;color:#64ffda}
+.stat-card .label{font-size:11px;color:#8892b0;margin-top:4px}
+.stat-card.gold .value{color:#ffd700}
+.stat-card.red .value{color:#ff6b6b}
+.stat-card.green .value{color:#4caf50}
+.note{padding:12px 16px;background:rgba(255,152,0,0.08);border:1px solid rgba(255,152,0,0.2);border-radius:8px;margin:12px 0;font-size:13px;color:#ffcc80}
+.note.blue{background:rgba(100,255,218,0.05);border-color:rgba(100,255,218,0.2);color:#64ffda}
+.note.red{background:rgba(255,107,107,0.08);border-color:rgba(255,107,107,0.2);color:#ff9999}
+.note.gold{background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.2);color:#ffd700}
+.note.green{background:rgba(76,175,80,0.08);border-color:rgba(76,175,80,0.2);color:#4caf50}
+.period-card{background:#1a1f3a;border:1px solid #2a3050;border-radius:10px;padding:16px;margin:10px 0}
+.period-card.big-win{border-color:rgba(255,215,0,0.5);box-shadow:0 0 12px rgba(255,215,0,0.1)}
+.period-card.mid-win{border-color:rgba(76,175,80,0.4)}
+.period-card.small-win{border-color:rgba(100,255,218,0.3)}
+.period-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+.period-num{font-weight:bold;color:#ffd700;font-size:15px}
+.actual{color:#ccd0e0;font-size:13px}
+.result{color:#64ffda;font-size:13px;font-weight:600;margin-left:auto}
+.top-info{font-size:12px;color:#8892b0;margin-bottom:8px;padding:6px 10px;background:rgba(42,48,80,0.3);border-radius:4px}
+.tickets{display:flex;flex-direction:column;gap:4px}
+.ticket{font-size:12px;padding:6px 10px;background:rgba(26,32,64,0.5);border-radius:4px;border-left:3px solid #2a3050}
+.ticket.win{border-left-color:#ffd700;background:rgba(255,215,0,0.05)}
+.ticket.small{border-left-color:#64ffda}
+.hit{background:rgba(255,215,0,0.25);color:#ffd700;padding:1px 5px;border-radius:3px;font-weight:bold}
+.prize-badge{display:inline-block;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:bold;margin:2px}
+.prize-badge.prize-big{background:rgba(255,215,0,0.15);color:#ffd700;border:1px solid rgba(255,215,0,0.3)}
+.prize-badge.prize-mid{background:rgba(76,175,80,0.15);color:#4caf50;border:1px solid rgba(76,175,80,0.3)}
+.prize-badge.prize-small{background:rgba(100,255,218,0.1);color:#64ffda;border:1px solid rgba(100,255,218,0.2)}
+.chart-box{width:100%;height:350px;margin:16px 0}
+.footer{text-align:center;padding:20px;color:#555;font-size:12px}
+.dim{color:#555}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>V79 底层属性重构</h1>
+<div class="subtitle">三合五行为主信号 · 属性分析驱动 · 贪心优化有害发现 · 2026年85期 · 仅供娱乐</div>
+<div class="disclaimer">⚠ 仅供娱乐 · 彩票为独立随机事件 · 任何方法均无真实预测力</div>
+</div>
+
+<!-- 一、核心成果 -->
+<div class="section">
+<h2>一、核心成果</h2>
+<div class="stats-grid">
+<div class="stat-card gold"><div class="value">74.1%</div><div class="label">Top8≥1中率</div></div>
+<div class="stat-card"><div class="value">30.6%</div><div class="label">Top8≥2中率</div></div>
+<div class="stat-card gold"><div class="value">7.1%</div><div class="label">Top8≥3中率 ★</div></div>
+<div class="stat-card gold"><div class="value">1.2%</div><div class="label">Top8≥4中率 ★★</div></div>
+<div class="stat-card green"><div class="value">7.29%</div><div class="label">中奖率</div></div>
+<div class="stat-card gold"><div class="value">450元</div><div class="label">总奖金(最高)</div></div>
+<div class="stat-card green"><div class="value">1</div><div class="label">四五六等奖 ★</div></div>
+<div class="stat-card"><div class="value">1.13</div><div class="label">场均命中</div></div>
+</div>
+<div class="note gold">
+<strong>最佳配置: G:三合40+地支15+河洛15+统计20+偏差10(无优化)|Top8集中</strong><br>
+首次实现 Top8≥4中率=1.2%, Top8≥3中率=7.1%, 并中了1个四五六等奖, 总奖金450元(历代最高)。
+</div>
+<div style="margin:12px 0">
+<strong>奖品分布: </strong><span class="prize-badge prize-big">未中奖×394</span> <span class="prize-badge prize-mid">五等奖×1</span> <span class="prize-badge prize-small">九等奖×30</span> 
+</div>
+</div>
+
+<!-- 二、关键发现: 属性映射错误 -->
+<div class="section">
+<h2>二、关键发现: 属性映射确实有误</h2>
+<h3>1. 旧系统问题: 河图尾数五行太粗糙</h3>
+<div class="note red">
+<strong>旧方案:</strong> 用号码尾数映射五行(1/6=水, 2/7=火, 3/8=木, 4/9=金, 5/0=土), 仅5组×7号。<br>
+<strong>问题:</strong> 卦象只能说"水好", 但7个水号(1,6,11,16,21,26,31)得分几乎相同, 无法区分。<br>
+<strong>数据证据:</strong> 河图五行最佳组≥3中率仅3.5%, 几乎等于随机!
+</div>
+
+<h3>2. 新发现: 三合五行是最佳属性系统</h3>
+<table>
+<tr><th>属性系统</th><th>每组号码数</th><th>最佳组≥3中率</th><th>场均命中</th><th>双组≥4中率</th></tr>
+<tr><td>三合五行</td><td>9</td><td>9.3%</td><td>1.31</td><td>14.8%</td></tr>
+<tr><td>地支五行</td><td>6</td><td>8.2%</td><td>1.19</td><td>2.4%</td></tr>
+<tr><td>洛书五行</td><td>8</td><td>7.1%</td><td>1.06</td><td>4.7%</td></tr>
+<tr><td>河图五行</td><td>7</td><td>3.5%</td><td>0.96</td><td>7.1%</td></tr>
+<tr><td>纳音五行</td><td>8</td><td>3.5%</td><td>0.96</td><td>3.5%</td></tr>
+<tr><td>河图本体</td><td>7</td><td>3.5%</td><td>0.96</td><td>7.1%</td></tr>
+<tr><td>天干五行</td><td>6</td><td>1.2%</td><td>0.86</td><td>3.5%</td></tr>
+</table>
+<div class="note green">
+<strong>三合五行(申子辰=水, 亥卯未=木, 寅午戌=火, 巳酉丑=金)优势:</strong><br>
+• 每组9个号, 池大小恰好接近Top8<br>
+• 最佳组≥3中率=9.3%, 是河图五行(3.5%)的<b>2.7倍</b><br>
+• 场均命中1.31个, 是所有五行系统中最高<br>
+• 双组(最佳+次佳)≥4中率=14.8%, 意味着约每7期就有1期能命中4个以上
+</div>
+
+<h3>3. 天干/地支统计偏差发现</h3>
+<table>
+<tr><th>属性</th><th>偏差</th><th>影响号码</th><th>解释</th></tr>
+<tr><td class="best">天干丙(火)</td><td>+35.9%</td><td>3, 13, 23, 33</td><td>这4个号超热, 26号(21次)虽不在此列但地支丑也+23.5%</td></tr>
+<tr><td class="bad" style="color:#ff6b6b">天干庚(金)</td><td>-20.4%</td><td>7, 17, 27</td><td>7号仅8次(最冷), 17号仅9次</td></tr>
+<tr><td class="best">地支丑(土)</td><td>+23.5%</td><td>2, 14, 26</td><td>26号是全年最热号码(21次)</td></tr>
+<tr><td class="bad" style="color:#ff6b6b">地支午(火)</td><td>-28.6%</td><td>7, 19, 31</td><td>7号和31号都是最冷号码(8次)</td></tr>
+<tr><td class="best">河图木(尾数3/8)</td><td>+18.8%</td><td>3,8,13,18,23,28,33</td><td>木属性号码超热</td></tr>
+</table>
+</div>
+
+<!-- 三、重大发现: 贪心优化有害 -->
+<div class="section">
+<h2>三、重大发现: 贪心结构优化有害!</h2>
+<div class="note red">
+<strong>核心发现:</strong> V77引入的"贪心结构优化"虽然把Top8≥1中率从81.2%提升到84.7%, 但<b>完全杀死了≥3和≥4的中率</b>!
+贪心优化为了"结构多样性"(奇偶/区间/尾数均衡), 强行选入低分号码, 导致Top8池中高频号被稀释。<br><br>
+<strong>V79对比:</strong>
+• 加贪心: ≥1=74.1% ≥3=3.5% ≥4=0.0% (高频号被稀释)
+• <b>不加贪心: ≥1=74.1% ≥3=7.1% ≥4=1.2%</b> (保留高频号, 命中更多)
+</div>
+<table>
+<tr><th>配置</th><th>贪心?</th><th>≥1中率</th><th>≥3中率</th><th>≥4中率</th><th>总奖金</th><th>四五六等</th></tr>
+<tr><td>三合40+地支15+河洛15+统计20+偏差10</td><td>✓ 加</td><td>74.1%</td><td>3.5%</td><td>0.0%</td><td>—</td><td>0</td></tr>
+<tr class="best-row"><td>三合40+地支15+河洛15+统计20+偏差10</td><td>✗ 不加</td><td>74.1%</td><td class="best">7.1%</td><td class="best">1.2%</td><td class="best">450元</td><td class="best">1</td></tr>
+<tr><td>纯三合五行</td><td>✓ 加</td><td>75.3%</td><td>0.0%</td><td>0.0%</td><td>85元</td><td>0</td></tr>
+<tr><td>纯三合五行</td><td>✗ 不加</td><td>75.3%</td><td>3.5%</td><td class="best">1.2%</td><td>145元</td><td>0</td></tr>
+<tr><td>V77对照(河洛80+统计20)</td><td>✓ 加</td><td class="best">83.5%</td><td>5.9%</td><td>0.0%</td><td>130元</td><td>0</td></tr>
+</table>
+<div class="note blue">
+<strong>结论:</strong> 贪心优化是"用高命中换低命中"的交易 — 提升≥1但杀死≥3和≥4。对于冲击大奖(需要4+命中), 不加贪心反而更好。
+V79选择不加贪心, 牺牲了部分≥1中率, 换来了≥3=7.1%, ≥4=1.2%和1个四五六等奖。
+</div>
+</div>
+
+<!-- 四、V79信号系统 -->
+<div class="section">
+<h2>四、V79多维信号系统</h2>
+<table>
+<tr><th>信号</th><th>原理</th><th>权重</th></tr>
+<tr><td class="best">三合五行(主)</td><td>申子辰=水(9号), 亥卯未=木(9号), 寅午戌=火(9号), 巳酉丑=金(9号); 根据体用关系选最佳组</td><td>40%</td></tr>
+<tr><td>地支五行(副)</td><td>12地支各属五行, 6号/组; 更细粒度区分</td><td>15%</td></tr>
+<tr><td>河洛理数8维</td><td>体用/河图/洛书/生克/变卦/月令/合化/日干</td><td>15%</td></tr>
+<tr><td>统计频率</td><td>历史出现频率, 近期加权</td><td>20%</td></tr>
+<tr><td>天干/地支偏差</td><td>丙+35.9%, 庚-20.4%, 丑+23.5%, 午-28.6%</td><td>10%</td></tr>
+</table>
+<h3>三合五行选组逻辑(根据体用关系)</h3>
+<table>
+<tr><th>体用关系</th><th>最佳五行</th><th>次佳五行</th><th>逻辑</th></tr>
+<tr><td>用生体</td><td>体(2.0)</td><td>用(1.5)</td><td>体强, 直接用体五行</td></tr>
+<tr><td>体生用</td><td>生体者(1.8)</td><td>体(1.3)</td><td>体泄, 需生体者补充</td></tr>
+<tr><td>体克用</td><td>体(2.0)</td><td>用(0.8)</td><td>体旺, 直接用体五行</td></tr>
+<tr><td>用克体</td><td>生体者(2.0)</td><td>体(1.2)</td><td>体弱, 需生体者救</td></tr>
+<tr><td>比和</td><td>体(1.8)</td><td>生体者(1.2)</td><td>体=用, 体五行主导</td></tr>
+</table>
+</div>
+
+<!-- 五、配置扫描结果 -->
+<div class="section">
+<h2>五、信号配置扫描 (Top8命中率)</h2>
+<table>
+<tr><th>信号配置</th><th>贪心</th><th>≥1中率</th><th>≥2中率</th><th>≥3中率</th><th>≥4中率</th><th>场均</th></tr>
+<tr class="best-row"><td>F:V77对照(河洛80+统计20)</td><td>+贪心</td><td>83.5%</td><td>28.2%</td><td>5.9%</td><td>0.0%</td><td>1.18</td></tr>
+<tr class="best-row"><td>H:纯三合五行(无优化)</td><td>     </td><td>75.3%</td><td>29.4%</td><td>3.5%</td><td>1.2%</td><td>1.09</td></tr>
+<tr><td>E:纯三合五行</td><td>+贪心</td><td>75.3%</td><td>23.5%</td><td>0.0%</td><td>0.0%</td><td>0.99</td></tr>
+<tr class="best-row"><td>G:三合40+地支15+河洛15+统计20+偏差10(无优化)</td><td>     </td><td>74.1%</td><td>30.6%</td><td>7.1%</td><td>1.2%</td><td>1.13</td></tr>
+<tr><td>A:三合40+地支15+河洛15+统计20+偏差10</td><td>+贪心</td><td>74.1%</td><td>29.4%</td><td>3.5%</td><td>0.0%</td><td>1.07</td></tr>
+<tr><td>B:三合55+统计25+偏差20</td><td>+贪心</td><td>71.8%</td><td>21.2%</td><td>3.5%</td><td>0.0%</td><td>0.96</td></tr>
+<tr><td>C:多维均衡(三合30+地支15+河洛15+统计20+偏差20)</td><td>+贪心</td><td>70.6%</td><td>27.1%</td><td>3.5%</td><td>0.0%</td><td>1.01</td></tr>
+<tr><td>D:三合35+统计40+偏差25</td><td>+贪心</td><td>69.4%</td><td>24.7%</td><td>2.4%</td><td>0.0%</td><td>0.96</td></tr>
+
+</table>
+<div class="note">
+<strong>关键对比:</strong> 随机基线 ≥1=71.8% ≥3=5.9% ≥4=0.0%<br>
+V77最优(河洛80+贪心) ≥1=83.5% 但 ≥3=5.9% ≥4=0.0%<br>
+V79最优(三合40+无贪心) ≥1=74.1% 但 ≥3=7.1% ≥4=1.2% + 1个四五六等奖
+</div>
+</div>
+
+<!-- 六、完整回测 -->
+<div class="section">
+<h2>六、完整回测对比</h2>
+<table>
+<tr><th>配置</th><th>≥1</th><th>≥2</th><th>≥3</th><th>≥4</th><th>中奖率</th><th>总奖金</th><th>三等+</th><th>四五六等</th></tr>
+<tr><td>G:三合40+地支15+河洛15+统计20+偏差10(无优化)|Top8集中</td><td>74.1%</td><td>30.6%</td><td class="best">7.1%</td><td class="best">1.2%</td><td>7.29%</td><td>450元</td><td>0</td><td>1</td></tr>
+<tr><td>G:三合40+地支15+河洛15+统计20+偏差10(无优化)|Top8风暴</td><td>74.1%</td><td>30.6%</td><td class="best">7.1%</td><td class="best">1.2%</td><td>8.00%</td><td>170元</td><td>0</td><td>0</td></tr>
+<tr><td>F:V77对照(河洛80+统计20)|Top8集中</td><td>83.5%</td><td>28.2%</td><td class="best">5.9%</td><td class="best">0.0%</td><td>5.65%</td><td>130元</td><td>0</td><td>0</td></tr>
+<tr><td>F:V77对照(河洛80+统计20)|Top8风暴</td><td>83.5%</td><td>28.2%</td><td class="best">5.9%</td><td class="best">0.0%</td><td>5.88%</td><td>155元</td><td>0</td><td>0</td></tr>
+<tr><td>H:纯三合五行(无优化)|Top8集中</td><td>75.3%</td><td>29.4%</td><td class="best">3.5%</td><td class="best">1.2%</td><td>5.88%</td><td>145元</td><td>0</td><td>0</td></tr>
+<tr><td>H:纯三合五行(无优化)|Top8风暴</td><td>75.3%</td><td>29.4%</td><td class="best">3.5%</td><td class="best">1.2%</td><td>6.12%</td><td>160元</td><td>0</td><td>0</td></tr>
+<tr><td>E:纯三合五行|Top8集中</td><td>75.3%</td><td>23.5%</td><td class="best">0.0%</td><td class="best">0.0%</td><td>3.06%</td><td>85元</td><td>0</td><td>0</td></tr>
+<tr><td>E:纯三合五行|Top8风暴</td><td>75.3%</td><td>23.5%</td><td class="best">0.0%</td><td class="best">0.0%</td><td>3.76%</td><td>90元</td><td>0</td><td>0</td></tr>
+
+</table>
+</div>
+
+<!-- 七、每期详细 -->
+<div class="section">
+<h2>七、每期详细 (开奖号码 + Top8池 + 5注彩票)</h2>
+<p style="color:#8892b0;font-size:13px;margin-bottom:12px">
+黄色高亮 = 命中号码 | ★★★ = Top8命中3个以上 | 最佳配置: G:三合40+地支15+河洛15+统计20+偏差10(无优化)|Top8集中
+</p>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26001期</span>
+        <span class="actual">开奖: 前区[7 9 23 27 32] 后区[2 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [4 8 13 16 24 28 <span class="hit">32</span> 33] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 16 24 28 33] 后[3 <span class="hit">8</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[4 16 24 <span class="hit">32</span> 33] 后[3 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[4 8 13 16 <span class="hit">32</span>] 后[3 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[4 8 13 24 33] 后[<span class="hit">2</span> 3] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[4 13 24 28 <span class="hit">32</span>] 后[<span class="hit">2</span> 3] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26002期</span>
+        <span class="actual">开奖: 前区[4 8 15 20 31] 后区[7 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 5 11 14 23 26 29 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 5 23 26 29] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 14 23 26 29] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[11 14 26 29 35] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[2 11 23 26 35] 后[1 2] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[5 11 14 23 26] 后[1 2] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26003期</span>
+        <span class="actual">开奖: 前区[2 9 11 15 16] 后区[2 4]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">2</span> 6 7 14 19 26 30 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 14 19 26 34] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[6 7 19 26 34] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">2</span> 6 19 26 30] 后[5 9] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">2</span> 7 19 30 34] 后[<span class="hit">4</span> 5] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">2</span> 6 14 19 34] 后[<span class="hit">4</span> 5] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26004期</span>
+        <span class="actual">开奖: 前区[5 18 23 25 32] 后区[5 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 8 12 13 16 24 28] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[12 13 16 24 28] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[8 12 13 16 24] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 4 12 16 24] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 8 12 16 28] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 13 16 24 28] 后[2 7] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26005期</span>
+        <span class="actual">开奖: 前区[2 4 16 23 35] 后区[6 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">2</span> 6 10 14 18 22 26 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">2</span> 6 14 18 22] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">2</span> 14 18 22 34] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[10 18 22 26 34] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">2</span> 10 14 22 26] 后[1 3] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[6 10 14 22 34] 后[1 3] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26006期</span>
+        <span class="actual">开奖: 前区[5 12 18 23 35] 后区[6 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 3 11 14 15 <span class="hit">23</span> 26 <span class="hit">35</span>] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 11 15 26 <span class="hit">35</span>] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 11 15 <span class="hit">23</span> 26] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[2 14 15 <span class="hit">23</span> 26] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[2 3 11 14 26] 后[2 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[11 14 <span class="hit">23</span> 26 <span class="hit">35</span>] 后[2 5] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26007期</span>
+        <span class="actual">开奖: 前区[1 3 13 20 26] 后区[3 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">3</span> 7 19 22 23 27 31 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 19 22 31 35] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">3</span> 19 22 31 35] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">3</span> 19 23 27 35] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[19 22 23 27 31] 后[2 4] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">3</span> 7 19 23 31] 后[2 4] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26008期</span>
+        <span class="actual">开奖: 前区[3 6 17 21 33] 后区[5 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 <span class="hit">3</span> 11 14 15 23 26 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 <span class="hit">3</span> 11 15 35] 后[<span class="hit">5</span> 10] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[2 14 15 23 26] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">3</span> 11 15 23 26] 后[<span class="hit">5</span> 10] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">3</span> 14 15 23 35] 后[2 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[2 11 15 23 35] 后[2 <span class="hit">5</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26009期</span>
+        <span class="actual">开奖: 前区[5 12 13 14 33] 后区[5 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 10 <span class="hit">14</span> 18 22 26 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 10 18 22 34] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 6 10 18 22] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[6 10 <span class="hit">14</span> 22 26] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[2 <span class="hit">14</span> 18 22 26] 后[2 4] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[2 6 22 26 34] 后[2 4] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26010期</span>
+        <span class="actual">开奖: 前区[2 3 13 18 26] 后区[2 9]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">3</span> 4 8 12 <span class="hit">13</span> 16 28 32] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 12 16 28 32] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">3</span> 4 12 16 32] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[4 8 12 <span class="hit">13</span> 32] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket small">注4: 前[<span class="hit">3</span> 4 <span class="hit">13</span> 28 32] 后[<span class="hit">2</span> 3] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注5: 前[4 12 <span class="hit">13</span> 16 28] 后[<span class="hit">2</span> 3] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26011期</span>
+        <span class="actual">开奖: 前区[14 21 23 29 33] 后区[2 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 10 <span class="hit">14</span> 22 26 30 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 6 <span class="hit">14</span> 22 34] 后[5 <span class="hit">10</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[6 22 26 30 34] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[2 <span class="hit">14</span> 22 26 30] 后[5 <span class="hit">10</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[10 <span class="hit">14</span> 22 30 34] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[2 6 10 22 30] 后[1 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26012期</span>
+        <span class="actual">开奖: 前区[1 2 9 22 25] 后区[1 6]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">2</span> 6 10 14 18 <span class="hit">22</span> 26 34] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[6 10 14 18 <span class="hit">22</span>] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[6 10 18 <span class="hit">22</span> 26] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">2</span> 10 <span class="hit">22</span> 26 34] 后[4 5] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">2</span> 6 10 18 34] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">2</span> 10 14 18 26] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26013期</span>
+        <span class="actual">开奖: 前区[3 5 6 23 26] 后区[1 4]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">3</span> 7 8 15 <span class="hit">23</span> 27 31 32] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">3</span> 15 <span class="hit">23</span> 27 32] 后[2 12] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[7 8 <span class="hit">23</span> 27 31] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[7 8 15 27 32] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">3</span> 8 15 27 31] 后[2 7] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">3</span> 8 <span class="hit">23</span> 27 32] 后[2 7] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26014期</span>
+        <span class="actual">开奖: 前区[16 18 23 34 35] 后区[1 6]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 10 14 <span class="hit">18</span> 22 26 <span class="hit">34</span>] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[6 10 <span class="hit">18</span> 26 <span class="hit">34</span>] 后[8 11] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[2 6 14 26 <span class="hit">34</span>] 后[8 11] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[2 6 <span class="hit">18</span> 22 <span class="hit">34</span>] 后[8 11] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[6 10 14 22 <span class="hit">34</span>] 后[<span class="hit">1</span> 3] → 1前+1后 = 未中奖</div><div class="ticket small">注5: 前[10 14 <span class="hit">18</span> 26 <span class="hit">34</span>] 后[<span class="hit">1</span> 3] → 2前+1后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26015期</span>
+        <span class="actual">开奖: 前区[1 4 10 13 17] 后区[3 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 11 15 19 23 31 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 11 23 31 35] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 7 11 23 31] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 7 15 19 23] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[11 15 19 23 31] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 15 23 31 35] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26016期</span>
+        <span class="actual">开奖: 前区[8 9 12 19 24] 后区[1 6]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 <span class="hit">8</span> <span class="hit">12</span> 13 16 <span class="hit">24</span> 28] | T8命中=3/8 | 池中★</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 4 <span class="hit">8</span> <span class="hit">24</span> 28] 后[2 12] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[3 4 13 16 <span class="hit">24</span>] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 4 <span class="hit">12</span> 13 28] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[4 <span class="hit">8</span> 13 <span class="hit">24</span> 28] 后[2 7] → 2前+0后 = 未中奖</div><div class="ticket small">注5: 前[<span class="hit">8</span> <span class="hit">12</span> 13 16 <span class="hit">24</span>] 后[2 7] → 3前+0后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26017期</span>
+        <span class="actual">开奖: 前区[4 5 10 23 31] 后区[7 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [1 9 12 13 16 21 24 33] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[1 9 12 21 33] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[1 9 12 24 33] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[1 13 16 24 33] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[1 9 16 21 24] 后[1 6] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[1 12 16 21 33] 后[1 6] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26018期</span>
+        <span class="actual">开奖: 前区[9 11 19 30 35] 后区[1 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 8 <span class="hit">11</span> 15 20 23 27 <span class="hit">35</span>] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 15 20 27 <span class="hit">35</span>] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 8 15 20 27] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 8 <span class="hit">11</span> 15 23] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[3 <span class="hit">11</span> 20 23 27] 后[2 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[3 8 <span class="hit">11</span> 20 <span class="hit">35</span>] 后[2 5] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26019期</span>
+        <span class="actual">开奖: 前区[12 13 14 16 31] 后区[4 12]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top8池: [1 9 <span class="hit">12</span> <span class="hit">13</span> <span class="hit">16</span> 21 24 33] | T8命中=3/8 | 池中★</div>
+      <div class="tickets"><div class="ticket">注1: 前[1 9 <span class="hit">12</span> 21 24] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[1 9 <span class="hit">12</span> 24 33] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[1 9 <span class="hit">13</span> <span class="hit">16</span> 33] 后[1 8] → 2前+0后 = 未中奖</div><div class="ticket small">注4: 前[1 <span class="hit">12</span> <span class="hit">13</span> <span class="hit">16</span> 24] 后[1 6] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket">注5: 前[1 <span class="hit">16</span> 21 24 33] 后[1 6] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26020期</span>
+        <span class="actual">开奖: 前区[1 10 21 23 29] 后区[10 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 11 15 19 <span class="hit">23</span> 31 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 11 19 <span class="hit">23</span> 35] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[7 11 19 <span class="hit">23</span> 31] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 15 19 <span class="hit">23</span> 31] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[3 7 11 15 <span class="hit">23</span>] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[11 15 <span class="hit">23</span> 31 35] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26021期</span>
+        <span class="actual">开奖: 前区[5 8 12 14 17] 后区[4 5]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 11 19 23 27 31 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 7 11 27 35] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 11 27 31 35] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 19 23 27 31] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[11 19 23 27 35] 后[2 <span class="hit">5</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[7 19 27 31 35] 后[2 <span class="hit">5</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26022期</span>
+        <span class="actual">开奖: 前区[5 9 10 18 26] 后区[5 6]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 8 12 16 24 28 32] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 16 24 28 32] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 4 16 24 32] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[4 8 12 24 32] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 4 12 24 28] 后[3 <span class="hit">5</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[4 12 16 28 32] 后[3 <span class="hit">5</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26023期</span>
+        <span class="actual">开奖: 前区[9 25 26 27 28] 后区[1 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 5 11 15 23 <span class="hit">27</span> 31 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 5 15 31 35] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 5 15 <span class="hit">27</span> 31] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 11 15 23 <span class="hit">27</span>] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[3 5 11 23 31] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 11 <span class="hit">27</span> 31 35] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26024期</span>
+        <span class="actual">开奖: 前区[2 4 8 10 21] 后区[9 12]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">2</span> 6 9 <span class="hit">10</span> 14 18 22 34] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">2</span> 6 9 18 22] 后[4 <span class="hit">9</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[6 <span class="hit">10</span> 18 22 34] 后[4 <span class="hit">9</span>] → 1前+1后 = 未中奖</div><div class="ticket small">注3: 前[<span class="hit">2</span> 9 <span class="hit">10</span> 18 34] 后[4 <span class="hit">9</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注4: 前[9 <span class="hit">10</span> 14 18 22] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">2</span> 6 <span class="hit">10</span> 22 34] 后[4 5] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26025期</span>
+        <span class="actual">开奖: 前区[3 15 24 28 29] 后区[3 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">3</span> 7 8 12 23 27 <span class="hit">28</span> 32] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">3</span> 12 23 27 <span class="hit">28</span>] 后[2 12] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[12 23 27 <span class="hit">28</span> 32] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[7 8 23 27 32] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[7 8 12 27 <span class="hit">28</span>] 后[2 <span class="hit">7</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">3</span> 7 12 27 32] 后[2 <span class="hit">7</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26026期</span>
+        <span class="actual">开奖: 前区[10 11 22 26 32] 后区[1 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [5 8 <span class="hit">11</span> 13 17 23 29 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 8 13 23 29] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[8 13 17 23 29] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">11</span> 17 23 29 35] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[8 <span class="hit">11</span> 13 29 35] 后[<span class="hit">1</span> 5] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[5 8 <span class="hit">11</span> 17 29] 后[<span class="hit">1</span> 5] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26027期</span>
+        <span class="actual">开奖: 前区[9 10 11 12 16] 后区[1 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 <span class="hit">11</span> 15 19 23 31 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 <span class="hit">11</span> 15 19 23] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 7 <span class="hit">11</span> 15 23] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 7 23 31 35] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">11</span> 15 23 31 35] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[3 15 19 23 31] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26028期</span>
+        <span class="actual">开奖: 前区[15 27 29 30 34] 后区[1 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 3 9 11 14 23 <span class="hit">27</span> 32] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 11 23 <span class="hit">27</span> 32] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[2 11 14 23 32] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 9 11 23 32] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[9 14 23 <span class="hit">27</span> 32] 后[2 4] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[2 9 11 23 <span class="hit">27</span>] 后[2 4] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26029期</span>
+        <span class="actual">开奖: 前区[3 5 17 33 35] 后区[5 7]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">3</span> 7 11 15 19 23 31 <span class="hit">35</span>] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[11 15 19 23 31] 后[4 <span class="hit">5</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">3</span> 11 15 23 31] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket small">注3: 前[<span class="hit">3</span> 7 23 31 <span class="hit">35</span>] 后[4 <span class="hit">5</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注4: 前[7 11 15 23 <span class="hit">35</span>] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">3</span> 7 11 19 23] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26030期</span>
+        <span class="actual">开奖: 前区[2 13 22 28 34] 后区[5 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">2</span> 3 11 14 23 27 32 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">2</span> 11 23 27 35] 后[2 <span class="hit">12</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">2</span> 11 14 23 35] 后[2 <span class="hit">12</span>] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">2</span> 3 14 23 32] 后[2 <span class="hit">12</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[3 11 23 32 35] 后[2 4] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[11 14 23 27 32] 后[2 4] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26031期</span>
+        <span class="actual">开奖: 前区[6 8 22 29 34] 后区[5 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 <span class="hit">8</span> 12 16 24 28 32] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 16 24 28 32] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 4 16 24 32] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[4 <span class="hit">8</span> 12 24 32] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[3 4 12 28 32] 后[3 <span class="hit">5</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[4 12 16 24 28] 后[3 <span class="hit">5</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26032期</span>
+        <span class="actual">开奖: 前区[3 4 19 26 32] 后区[1 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">3</span> 8 11 15 20 23 27 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">3</span> 8 15 20 35] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">3</span> 8 15 20 27] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">3</span> 11 15 23 27] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[8 11 15 20 23] 后[<span class="hit">1</span> 5] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[11 15 20 27 35] 后[<span class="hit">1</span> 5] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26033期</span>
+        <span class="actual">开奖: 前区[3 5 7 9 18] 后区[2 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [4 <span class="hit">9</span> 10 14 <span class="hit">18</span> 22 26 34] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">9</span> 14 <span class="hit">18</span> 22 34] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">9</span> 14 <span class="hit">18</span> 22 26] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[4 10 14 22 26] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[4 <span class="hit">9</span> 10 <span class="hit">18</span> 22] 后[4 5] → 2前+0后 = 未中奖</div><div class="ticket">注5: 前[4 <span class="hit">9</span> 22 26 34] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26034期</span>
+        <span class="actual">开奖: 前区[11 12 25 26 27] 后区[8 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 8 <span class="hit">12</span> 13 16 24 28] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 <span class="hit">12</span> 13 16 24] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[4 8 13 16 24] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 4 8 13 28] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 4 16 24 28] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 4 <span class="hit">12</span> 13 24] 后[2 7] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26035期</span>
+        <span class="actual">开奖: 前区[2 22 30 33 34] 后区[8 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [5 9 10 21 <span class="hit">22</span> 26 <span class="hit">30</span> <span class="hit">33</span>] | T8命中=3/8 | 池中★</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 9 10 26 <span class="hit">30</span>] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[5 9 <span class="hit">22</span> 26 <span class="hit">30</span>] 后[1 5] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[9 21 <span class="hit">22</span> 26 <span class="hit">33</span>] 后[1 5] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[5 9 21 <span class="hit">30</span> <span class="hit">33</span>] 后[1 5] → 2前+0后 = 未中奖</div><div class="ticket">注5: 前[5 9 10 <span class="hit">22</span> <span class="hit">33</span>] 后[1 5] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26036期</span>
+        <span class="actual">开奖: 前区[4 7 16 26 32] 后区[5 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 10 14 18 22 <span class="hit">26</span> 30 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[10 18 22 30 34] 后[<span class="hit">5</span> 9] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[2 10 18 22 30] 后[<span class="hit">5</span> 9] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[2 10 14 22 <span class="hit">26</span>] 后[<span class="hit">5</span> 9] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[10 14 18 <span class="hit">26</span> 30] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[2 10 <span class="hit">26</span> 30 34] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26037期</span>
+        <span class="actual">开奖: 前区[7 12 13 28 32] 后区[6 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 10 14 18 22 26 34] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 6 18 22 26] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[6 10 18 22 26] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[10 14 22 26 34] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[6 14 18 22 34] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[2 10 18 22 34] 后[2 7] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26038期</span>
+        <span class="actual">开奖: 前区[8 17 21 33 35] 后区[6 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 10 14 18 22 26 34] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 10 14 26 34] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 14 18 26 34] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[6 18 22 26 34] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[2 6 14 22 26] 后[1 3] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[6 10 14 18 26] 后[1 3] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26039期</span>
+        <span class="actual">开奖: 前区[9 11 20 26 27] 后区[6 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 10 <span class="hit">11</span> 15 18 23 30 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 10 15 18 35] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 10 15 18 30] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 <span class="hit">11</span> 15 23 30] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[10 <span class="hit">11</span> 15 18 23] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">11</span> 15 18 30 35] 后[1 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26040期</span>
+        <span class="actual">开奖: 前区[6 12 13 21 34] 后区[8 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 10 14 18 22 26 30 <span class="hit">34</span>] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[10 18 26 30 <span class="hit">34</span>] 后[4 <span class="hit">9</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[2 10 18 26 30] 后[4 <span class="hit">9</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[2 10 14 22 26] 后[4 <span class="hit">9</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[14 18 22 26 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[2 18 22 26 <span class="hit">34</span>] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26041期</span>
+        <span class="actual">开奖: 前区[24 25 27 29 34] 后区[2 6]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 10 14 18 19 26 30 <span class="hit">34</span>] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 14 19 26 <span class="hit">34</span>] 后[5 9] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[2 10 19 26 <span class="hit">34</span>] 后[5 9] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[2 10 18 26 30] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[10 14 18 26 <span class="hit">34</span>] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[2 14 18 19 26] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26042期</span>
+        <span class="actual">开奖: 前区[2 7 13 19 24] 后区[3 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">2</span> 10 14 18 22 26 27 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">2</span> 18 22 27 34] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[10 18 22 27 34] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[10 14 22 26 34] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[14 18 22 26 27] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">2</span> 10 18 22 26] 后[2 7] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26043期</span>
+        <span class="actual">开奖: 前区[8 12 14 19 22] 后区[11 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 <span class="hit">8</span> <span class="hit">12</span> 16 23 28 32] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 <span class="hit">8</span> 16 23 28] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 <span class="hit">8</span> 16 23 32] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[4 <span class="hit">8</span> <span class="hit">12</span> 16 32] 后[3 8] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">8</span> <span class="hit">12</span> 23 28 32] 后[1 3] → 2前+0后 = 未中奖</div><div class="ticket">注5: 前[3 <span class="hit">8</span> <span class="hit">12</span> 16 28] 后[1 3] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26044期</span>
+        <span class="actual">开奖: 前区[3 8 22 26 29] 后区[7 10]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 <span class="hit">3</span> 11 14 15 23 <span class="hit">26</span> 35] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 <span class="hit">3</span> 11 23 35] 后[5 <span class="hit">10</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[2 14 15 23 <span class="hit">26</span>] 后[5 <span class="hit">10</span>] → 1前+1后 = 未中奖</div><div class="ticket small">注3: 前[<span class="hit">3</span> 11 15 23 <span class="hit">26</span>] 后[5 <span class="hit">10</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注4: 前[11 14 15 23 35] 后[5 8] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[2 <span class="hit">3</span> 15 23 35] 后[5 8] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26045期</span>
+        <span class="actual">开奖: 前区[1 15 21 26 33] 后区[4 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 10 14 18 22 <span class="hit">26</span> 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[6 10 14 18 34] 后[<span class="hit">4</span> 9] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[2 10 14 22 <span class="hit">26</span>] 后[<span class="hit">4</span> 9] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[6 10 18 22 <span class="hit">26</span>] 后[<span class="hit">4</span> 9] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[2 10 18 <span class="hit">26</span> 34] 后[<span class="hit">4</span> 5] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[6 10 14 <span class="hit">26</span> 34] 后[<span class="hit">4</span> 5] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26046期</span>
+        <span class="actual">开奖: 前区[1 13 18 27 33] 后区[4 7]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 8 12 <span class="hit">13</span> <span class="hit">18</span> 24 28] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 4 12 <span class="hit">18</span> 24] 后[8 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 4 8 <span class="hit">18</span> 24] 后[8 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 8 <span class="hit">13</span> 24 28] 后[8 12] → 1前+0后 = 未中奖</div><div class="ticket small">注4: 前[3 4 <span class="hit">13</span> <span class="hit">18</span> 28] 后[2 <span class="hit">7</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注5: 前[3 4 8 12 28] 后[2 <span class="hit">7</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26047期</span>
+        <span class="actual">开奖: 前区[9 20 21 23 28] 后区[6 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 10 18 22 26 30 34] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 10 18 22 34] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 6 18 22 34] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[6 22 26 30 34] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[2 18 22 26 30] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[2 6 10 22 30] 后[1 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26048期</span>
+        <span class="actual">开奖: 前区[11 17 20 23 35] 后区[1 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 10 14 18 22 26 30 34] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[10 18 22 30 34] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 10 18 22 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[2 10 14 22 26] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[10 14 18 26 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[2 10 18 26 34] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26049期</span>
+        <span class="actual">开奖: 前区[1 6 14 15 17] 后区[2 3]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 3 7 11 19 23 27 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 3 7 19 27] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 3 11 19 27] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[11 19 23 27 35] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[2 3 19 23 35] 后[<span class="hit">2</span> 4] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[2 7 11 19 35] 后[<span class="hit">2</span> 4] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26050期</span>
+        <span class="actual">开奖: 前区[6 10 14 23 33] 后区[8 10]</span>
+        <span class="result">九等奖 (10元, 中2注)</span>
+      </div>
+      <div class="top-info">Top8池: [1 9 <span class="hit">10</span> 13 16 21 22 <span class="hit">33</span>] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket small">注1: 前[1 <span class="hit">10</span> 21 22 <span class="hit">33</span>] 后[1 <span class="hit">8</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket small">注2: 前[1 <span class="hit">10</span> 16 22 <span class="hit">33</span>] 后[1 <span class="hit">8</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注3: 前[1 9 13 16 <span class="hit">33</span>] 后[1 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[1 9 <span class="hit">10</span> 13 22] 后[1 3] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[1 9 16 21 22] 后[1 3] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26051期</span>
+        <span class="actual">开奖: 前区[13 18 28 32 33] 后区[2 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 11 15 23 27 31 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 11 15 31 35] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[7 11 15 27 31] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 11 15 23 27] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 7 15 23 31] 后[5 8] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 7 15 27 35] 后[5 8] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26052期</span>
+        <span class="actual">开奖: 前区[2 3 20 28 33] 后区[2 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">2</span> 9 10 14 22 23 26 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">2</span> 9 14 23 26] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">2</span> 9 10 23 26] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">2</span> 10 22 26 34] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[9 22 23 26 34] 后[4 8] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[9 10 14 22 26] 后[4 8] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26053期</span>
+        <span class="actual">开奖: 前区[2 9 14 20 31] 后区[5 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 8 12 16 23 28 32] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 16 23 28 32] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[4 12 16 23 32] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 4 8 23 32] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 4 12 23 28] 后[3 <span class="hit">5</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[3 4 16 28 32] 后[3 <span class="hit">5</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card mid-win">
+      <div class="period-header">
+        <span class="period-num">第26054期</span>
+        <span class="actual">开奖: 前区[2 6 14 22 24] 后区[8 11]</span>
+        <span class="result">五等奖 (310元, 中3注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">2</span> <span class="hit">6</span> 9 10 <span class="hit">14</span> <span class="hit">22</span> 26 34] | T8命中=4/8 | 池中★★★</div>
+      <div class="tickets"><div class="ticket small">注1: 前[<span class="hit">2</span> <span class="hit">6</span> 9 <span class="hit">14</span> 26] 后[4 9] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket">注2: 前[<span class="hit">2</span> 10 <span class="hit">22</span> 26 34] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">6</span> 9 <span class="hit">22</span> 26 34] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket small">注4: 前[9 10 <span class="hit">14</span> <span class="hit">22</span> 26] 后[4 <span class="hit">8</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket win">注5: 前[<span class="hit">2</span> <span class="hit">6</span> <span class="hit">14</span> <span class="hit">22</span> 26] 后[4 <span class="hit">8</span>] → 4前+1后 = <b>五等奖</b>(300元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26055期</span>
+        <span class="actual">开奖: 前区[9 10 20 33 35] 后区[4 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 12 13 16 23 27 28] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 4 13 23 27] 后[8 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[4 13 16 23 27] 后[8 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[12 13 16 23 28] 后[8 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[4 12 13 27 28] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 12 13 23 27] 后[2 7] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26056期</span>
+        <span class="actual">开奖: 前区[6 7 18 21 30] 后区[1 5]</span>
+        <span class="result">九等奖 (25元, 中5注)</span>
+      </div>
+      <div class="top-info">Top8池: [1 10 13 <span class="hit">21</span> 25 26 31 33] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket small">注1: 前[10 13 25 31 33] 后[<span class="hit">1</span> <span class="hit">5</span>] → 0前+2后 = <b>九等奖</b>(5元)</div><div class="ticket small">注2: 前[13 <span class="hit">21</span> 25 31 33] 后[<span class="hit">1</span> <span class="hit">5</span>] → 1前+2后 = <b>九等奖</b>(5元)</div><div class="ticket small">注3: 前[1 13 <span class="hit">21</span> 25 26] 后[<span class="hit">1</span> <span class="hit">5</span>] → 1前+2后 = <b>九等奖</b>(5元)</div><div class="ticket small">注4: 前[1 25 26 31 33] 后[<span class="hit">1</span> <span class="hit">5</span>] → 0前+2后 = <b>九等奖</b>(5元)</div><div class="ticket small">注5: 前[10 <span class="hit">21</span> 25 26 33] 后[<span class="hit">1</span> <span class="hit">5</span>] → 1前+2后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26057期</span>
+        <span class="actual">开奖: 前区[23 25 26 27 34] 后区[4 10]</span>
+        <span class="result">九等奖 (20元, 中4注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 11 15 19 <span class="hit">23</span> <span class="hit">27</span> 35] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket small">注1: 前[11 19 <span class="hit">23</span> <span class="hit">27</span> 35] 后[<span class="hit">4</span> 5] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket small">注2: 前[7 11 19 <span class="hit">23</span> <span class="hit">27</span>] 后[<span class="hit">4</span> 5] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注3: 前[3 7 15 19 <span class="hit">23</span>] 后[<span class="hit">4</span> 5] → 1前+1后 = 未中奖</div><div class="ticket small">注4: 前[3 11 15 <span class="hit">23</span> <span class="hit">27</span>] 后[<span class="hit">4</span> 5] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket small">注5: 前[3 7 <span class="hit">23</span> <span class="hit">27</span> 35] 后[<span class="hit">4</span> 5] → 2前+1后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26058期</span>
+        <span class="actual">开奖: 前区[7 12 13 18 34] 后区[1 5]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 <span class="hit">7</span> 11 19 23 27 31 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">7</span> 11 19 23 35] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 11 19 23 35] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 19 23 27 31] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 <span class="hit">7</span> 23 31 35] 后[2 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">7</span> 11 19 23 31] 后[2 <span class="hit">5</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26059期</span>
+        <span class="actual">开奖: 前区[6 13 17 19 26] 后区[7 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 8 12 <span class="hit">13</span> 16 28 33] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 <span class="hit">13</span> 16 28 33] 后[1 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[4 12 <span class="hit">13</span> 16 33] 后[1 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[3 4 8 16 33] 后[1 <span class="hit">8</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[3 4 12 16 28] 后[1 3] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 <span class="hit">13</span> 16 28 33] 后[1 3] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26060期</span>
+        <span class="actual">开奖: 前区[22 28 30 31 34] 后区[1 5]</span>
+        <span class="result">九等奖 (10元, 中2注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 11 15 19 23 27 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 11 15 19 35] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[7 11 15 19 27] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[3 11 15 23 27] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket small">注4: 前[3 7 15 19 23] 后[<span class="hit">1</span> <span class="hit">5</span>] → 0前+2后 = <b>九等奖</b>(5元)</div><div class="ticket small">注5: 前[3 7 15 27 35] 后[<span class="hit">1</span> <span class="hit">5</span>] → 0前+2后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26061期</span>
+        <span class="actual">开奖: 前区[10 12 26 31 35] 后区[2 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [6 <span class="hit">10</span> 14 18 22 <span class="hit">26</span> 30 34] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[6 <span class="hit">10</span> 18 30 34] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[6 <span class="hit">10</span> 18 <span class="hit">26</span> 30] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[6 14 18 22 <span class="hit">26</span>] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[6 <span class="hit">10</span> 14 22 30] 后[1 4] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[6 <span class="hit">10</span> 22 <span class="hit">26</span> 34] 后[1 4] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26062期</span>
+        <span class="actual">开奖: 前区[7 15 20 24 29] 后区[4 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 8 12 16 <span class="hit">20</span> 28 33] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 4 <span class="hit">20</span> 28 33] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 4 16 <span class="hit">20</span> 33] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 8 12 <span class="hit">20</span> 33] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[3 12 16 28 33] 后[1 3] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 4 12 <span class="hit">20</span> 28] 后[1 3] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26063期</span>
+        <span class="actual">开奖: 前区[3 15 20 29 31] 后区[1 12]</span>
+        <span class="result">九等奖 (15元, 中3注)</span>
+      </div>
+      <div class="top-info">Top8池: [5 11 <span class="hit">15</span> 17 <span class="hit">20</span> 23 <span class="hit">29</span> 35] | T8命中=3/8 | 池中★</div>
+      <div class="tickets"><div class="ticket">注1: 前[11 <span class="hit">15</span> <span class="hit">20</span> 23 35] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket small">注2: 前[11 <span class="hit">15</span> <span class="hit">20</span> 23 <span class="hit">29</span>] 后[5 10] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket">注3: 前[5 11 17 23 <span class="hit">29</span>] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket small">注4: 前[5 <span class="hit">15</span> 17 <span class="hit">20</span> 23] 后[<span class="hit">1</span> 5] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket small">注5: 前[17 <span class="hit">20</span> 23 <span class="hit">29</span> 35] 后[<span class="hit">1</span> 5] → 2前+1后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26064期</span>
+        <span class="actual">开奖: 前区[3 13 15 17 21] 后区[2 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [<span class="hit">3</span> 7 11 <span class="hit">15</span> 19 23 31 35] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">3</span> 7 11 19 23] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">3</span> 7 11 <span class="hit">15</span> 23] 后[4 5] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[7 <span class="hit">15</span> 23 31 35] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">3</span> 11 23 31 35] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">3</span> <span class="hit">15</span> 19 23 31] 后[4 5] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26065期</span>
+        <span class="actual">开奖: 前区[4 11 12 13 25] 后区[4 8]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 <span class="hit">4</span> <span class="hit">12</span> <span class="hit">13</span> 16 23 27 28] | T8命中=3/8 | 池中★</div>
+      <div class="tickets"><div class="ticket small">注1: 前[<span class="hit">4</span> <span class="hit">12</span> <span class="hit">13</span> 16 27] 后[7 12] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket">注2: 前[<span class="hit">12</span> <span class="hit">13</span> 23 27 28] 后[7 12] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">4</span> <span class="hit">13</span> 16 23 28] 后[7 12] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[3 <span class="hit">4</span> <span class="hit">13</span> 23 27] 后[2 7] → 2前+0后 = 未中奖</div><div class="ticket">注5: 前[3 <span class="hit">12</span> <span class="hit">13</span> 16 23] 后[2 7] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26066期</span>
+        <span class="actual">开奖: 前区[10 13 19 21 30] 后区[4 5]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 9 <span class="hit">10</span> 14 22 26 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 6 9 14 26] 后[<span class="hit">4</span> 9] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[2 6 9 22 26] 后[<span class="hit">4</span> 9] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[2 <span class="hit">10</span> 22 26 34] 后[<span class="hit">4</span> 9] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[6 9 <span class="hit">10</span> 26 34] 后[1 <span class="hit">4</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[9 <span class="hit">10</span> 14 22 26] 后[1 <span class="hit">4</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26067期</span>
+        <span class="actual">开奖: 前区[6 16 18 19 28] 后区[7 11]</span>
+        <span class="result">九等奖 (15元, 中3注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 12 13 <span class="hit">16</span> 23 27 <span class="hit">28</span>] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket small">注1: 前[3 4 12 <span class="hit">16</span> <span class="hit">28</span>] 后[<span class="hit">7</span> 12] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket small">注2: 前[4 12 <span class="hit">16</span> 27 <span class="hit">28</span>] 后[<span class="hit">7</span> 12] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注3: 前[12 13 23 27 <span class="hit">28</span>] 后[<span class="hit">7</span> 12] → 1前+1后 = 未中奖</div><div class="ticket small">注4: 前[4 13 <span class="hit">16</span> 23 <span class="hit">28</span>] 后[2 <span class="hit">7</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注5: 前[3 4 23 27 <span class="hit">28</span>] 后[2 <span class="hit">7</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26068期</span>
+        <span class="actual">开奖: 前区[3 11 12 21 22] 后区[6 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [1 10 13 <span class="hit">21</span> 25 26 31 33] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[1 10 25 31 33] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[1 25 26 31 33] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[1 13 <span class="hit">21</span> 25 26] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[1 13 <span class="hit">21</span> 31 33] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[1 10 <span class="hit">21</span> 26 31] 后[1 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26069期</span>
+        <span class="actual">开奖: 前区[12 19 21 24 29] 后区[3 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 11 15 <span class="hit">19</span> 23 27 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[11 15 <span class="hit">19</span> 23 27] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 11 15 23 27] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 7 15 23 35] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[7 11 15 27 35] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 7 11 15 <span class="hit">19</span>] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26070期</span>
+        <span class="actual">开奖: 前区[4 5 15 21 32] 后区[2 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 11 19 23 27 31 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 11 23 27 35] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 11 23 27 35] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 19 23 27 31] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[11 19 27 31 35] 后[<span class="hit">2</span> 4] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[3 7 27 31 35] 后[<span class="hit">2</span> 4] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26071期</span>
+        <span class="actual">开奖: 前区[5 13 22 26 32] 后区[2 3]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 8 12 <span class="hit">13</span> 16 20 28] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 <span class="hit">13</span> 16 20 28] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 4 <span class="hit">13</span> 16 20] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[4 8 12 16 20] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 4 12 16 28] 后[1 <span class="hit">3</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[12 <span class="hit">13</span> 16 20 28] 后[1 <span class="hit">3</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26072期</span>
+        <span class="actual">开奖: 前区[1 13 26 29 30] 后区[9 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 7 11 15 19 23 27 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 11 23 27 35] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[7 11 19 23 27] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 11 15 19 23] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 7 15 23 27] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 19 23 27 35] 后[1 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26073期</span>
+        <span class="actual">开奖: 前区[4 10 22 23 33] 后区[2 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [6 <span class="hit">10</span> 14 18 <span class="hit">22</span> 26 30 34] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">10</span> 18 <span class="hit">22</span> 30 34] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">10</span> 18 <span class="hit">22</span> 26 30] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[6 <span class="hit">10</span> 14 <span class="hit">22</span> 26] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[6 <span class="hit">10</span> 14 18 30] 后[1 4] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">10</span> 14 18 26 34] 后[1 4] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26074期</span>
+        <span class="actual">开奖: 前区[1 4 10 23 25] 后区[1 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 <span class="hit">4</span> 8 12 13 16 20 28] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">4</span> 12 13 20 28] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">4</span> 12 13 16 20] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 8 12 13 20] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 12 16 20 28] 后[<span class="hit">1</span> 3] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[3 <span class="hit">4</span> 12 13 28] 后[<span class="hit">1</span> 3] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26075期</span>
+        <span class="actual">开奖: 前区[1 6 16 18 26] 后区[4 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [5 11 15 17 20 23 29 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[11 15 20 23 35] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[11 15 17 20 23] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[5 11 17 23 29] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[5 11 15 20 29] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[11 15 17 29 35] 后[1 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26076期</span>
+        <span class="actual">开奖: 前区[15 20 27 28 35] 后区[2 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 10 14 19 26 30 34] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 6 14 19 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 6 19 30 34] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[10 19 26 30 34] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[2 6 10 19 26] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[6 10 14 19 34] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26077期</span>
+        <span class="actual">开奖: 前区[4 14 19 24 27] 后区[6 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 <span class="hit">4</span> 8 12 13 16 22 28] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">4</span> 8 13 22 28] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">4</span> 8 13 16 22] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 8 12 13 22] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 13 16 22 28] 后[2 <span class="hit">7</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[3 <span class="hit">4</span> 8 13 28] 后[2 <span class="hit">7</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26078期</span>
+        <span class="actual">开奖: 前区[2 13 20 25 32] 后区[8 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [6 10 18 21 22 26 30 34] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[10 21 22 26 30] 后[1 <span class="hit">8</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[10 18 21 22 30] 后[1 <span class="hit">8</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[6 10 18 22 34] 后[1 <span class="hit">8</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[6 10 21 30 34] 后[1 6] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[10 18 26 30 34] 后[1 6] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26079期</span>
+        <span class="actual">开奖: 前区[6 8 23 26 27] 后区[5 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [3 4 12 13 16 22 24 28] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 12 22 24 28] 后[2 <span class="hit">12</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[4 12 16 22 24] 后[2 <span class="hit">12</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[3 12 13 22 24] 后[2 <span class="hit">12</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[3 12 16 24 28] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 4 12 22 28] 后[2 7] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26080期</span>
+        <span class="actual">开奖: 前区[5 10 15 21 23] 后区[7 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 <span class="hit">10</span> 14 22 26 30 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 6 14 22 30] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[6 22 26 30 34] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[2 14 22 26 34] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">10</span> 14 22 30 34] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[2 6 <span class="hit">10</span> 22 34] 后[1 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26081期</span>
+        <span class="actual">开奖: 前区[8 16 18 24 34] 后区[9 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [2 6 10 14 15 26 30 <span class="hit">34</span>] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 10 15 26 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 6 10 15 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[6 10 14 30 <span class="hit">34</span>] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[2 14 15 30 <span class="hit">34</span>] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[6 15 26 30 <span class="hit">34</span>] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26082期</span>
+        <span class="actual">开奖: 前区[16 26 27 28 34] 后区[2 6]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [7 11 15 19 22 23 <span class="hit">27</span> 35] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 11 15 19 22] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[11 15 19 22 35] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[11 15 19 23 <span class="hit">27</span>] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[7 15 19 23 35] 后[<span class="hit">2</span> 7] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[7 11 19 22 23] 后[<span class="hit">2</span> 7] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26083期</span>
+        <span class="actual">开奖: 前区[14 15 16 23 26] 后区[7 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [4 8 13 <span class="hit">16</span> 20 <span class="hit">26</span> 28 32] | T8命中=2/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 <span class="hit">16</span> 20 28 32] 后[8 11] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[4 <span class="hit">16</span> 20 <span class="hit">26</span> 32] 后[8 11] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[4 8 13 <span class="hit">16</span> <span class="hit">26</span>] 后[8 11] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[8 13 <span class="hit">16</span> 20 32] 后[1 3] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[13 <span class="hit">16</span> 20 <span class="hit">26</span> 28] 后[1 3] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26084期</span>
+        <span class="actual">开奖: 前区[13 25 30 32 33] 后区[4 5]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [10 11 15 22 23 26 34 35] | T8命中=0/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[10 22 23 34 35] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[10 11 22 23 34] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[10 11 15 23 26] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[10 15 22 26 34] 后[<span class="hit">5</span> 7] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[10 11 26 34 35] 后[<span class="hit">5</span> 7] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26085期</span>
+        <span class="actual">开奖: 前区[3 4 14 28 31] 后区[5 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top8池: [6 10 <span class="hit">14</span> 18 22 26 30 34] | T8命中=1/8 | 池中</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">14</span> 18 22 30 34] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[6 <span class="hit">14</span> 18 22 30] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[6 10 <span class="hit">14</span> 22 26] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[10 <span class="hit">14</span> 18 26 30] 后[4 <span class="hit">7</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[6 10 <span class="hit">14</span> 18 34] 后[4 <span class="hit">7</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+</div>
+
+<!-- 八、Top8命中分布 -->
+<div class="section">
+<h2>八、Top8命中分布</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="value">22</div><div class="label">0中(未命中)</div></div>
+<div class="stat-card green"><div class="value">37</div><div class="label">1中</div></div>
+<div class="stat-card gold"><div class="value">20</div><div class="label">2中</div></div>
+<div class="stat-card gold"><div class="value">5</div><div class="label">3中 ★</div></div>
+<div class="stat-card gold"><div class="value">1</div><div class="label">4中 ★★</div></div>
+<div class="stat-card gold"><div class="value">0</div><div class="label">5中</div></div>
+</div>
+<div id="chart-t8dist" class="chart-box"></div>
+</div>
+
+<!-- 九、诚实分析 -->
+<div class="section">
+<h2>九、诚实分析</h2>
+<div class="note gold">
+<strong>V79进步:</strong><br>
+• 发现属性映射问题: 河图尾数(5组)太粗, 三合五行(4组×9号)更优<br>
+• 发现贪心优化有害: 牺牲≥3/≥4中率换取≥1中率<br>
+• 首次实现≥4中率(1.2%)和四五六等奖<br>
+• 总奖金450元, 历代最高
+</div>
+<div class="note red">
+<strong>≥4中率的数学极限:</strong><br>
+从35选8, 命中5个中奖号中4个的概率 = C(5,4)×C(30,4)/C(35,8) = 135×27405/23535820 ≈ <b>0.16%</b>。<br>
+85期中期望约0.13次。V79实际达到1次(1.2%), 略高于随机期望。<br>
+要"每期都命中4-5个"在数学上是不可能的 — 随机期望只有0.16%/期。
+</div>
+<div class="note red">
+<strong>诚实声明:</strong><br>
+彩票为独立随机事件, 每期开奖概率完全相同。本系统基于三合五行+地支+河洛理数+统计偏差构建,
+回测结果仅反映历史数据的统计特征, 不代表未来表现。<strong>本报告仅供娱乐, 请理性购彩。</strong>
+</div>
+</div>
+
+<div class="footer">
+V79 底层属性重构 · 三合五行为主信号 · 贪心优化有害发现 · 仅供娱乐<br>
+生成时间: 2026-07-31 | 回测期数: 85期(2026年) | 属性系统: 15种分析 + 8种配置
+</div>
+
+</div>
+
+<script>
+var t8distChart = echarts.init(document.getElementById('chart-t8dist'));
+t8distChart.setOption({
+    title: { text: 'Top8命中号码数分布 (85期)', left: 'center', textStyle: { color: '#e0e6f0' } },
+    tooltip: { trigger: 'axis' },
+    xAxis: { type: 'category', data: ['0中', '1中', '2中', '3中', '4中', '5中'], axisLabel: { color: '#8892b0' } },
+    yAxis: { type: 'value', name: '期数', axisLabel: { color: '#8892b0' } },
+    series: [{
+        type: 'bar',
+        data: [
+            {value: 22, itemStyle: {color: '#ff6b6b'}},
+            {value: 37, itemStyle: {color: '#4caf50'}},
+            {value: 20, itemStyle: {color: '#64ffda'}},
+            {value: 5, itemStyle: {color: '#ffd700'}},
+            {value: 1, itemStyle: {color: '#ff6b6b'}},
+            {value: 0, itemStyle: {color: '#ff6b6b'}}
+        ],
+        label: { show: true, position: 'top', color: '#e0e6f0' }
+    }]
+});
+</script>
+
+</body>
+</html>

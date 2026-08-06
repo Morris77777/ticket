@@ -1,0 +1,38 @@
+{
+  "period": "26086",
+  "date": "2026-08-01",
+  "model": "V189 (最佳模型)",
+  "hexagram": "火山旅",
+  "changing_hexagram": "火地晋",
+  "ti_yong_rel": "生",
+  "yong_shen": "土",
+  "yuan_shen": "火",
+  "ji_shen": "木",
+  "predictions": [
+    {
+      "front": [3, 4, 5, 17, 34],
+      "back": [3, 7],
+      "strategy": "V189-A1 · 后区共现驱动"
+    },
+    {
+      "front": [5, 8, 19, 21, 24],
+      "back": [2, 3],
+      "strategy": "V189-A14 · 后区共现驱动"
+    },
+    {
+      "front": [10, 16, 23, 25, 35],
+      "back": [3, 7],
+      "strategy": "V189-B1 · 体用生克聚焦"
+    },
+    {
+      "front": [10, 15, 16, 23, 25],
+      "back": [7, 9],
+      "strategy": "V189-B6 · 体用生克聚焦"
+    },
+    {
+      "front": [11, 15, 17, 18, 19],
+      "back": [5, 10],
+      "strategy": "V189-C4 · 反直觉冷热平衡"
+    }
+  ]
+}

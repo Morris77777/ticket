@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V81老师傅复盘报告 — 六爻用神体系</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#0a0e1a;color:#e0e6f0;line-height:1.7}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:40px 20px;background:linear-gradient(135deg,#1a1f3a,#0d1228);border-radius:16px;margin-bottom:24px;border:1px solid #2a3050}
+.header h1{font-size:26px;background:linear-gradient(90deg,#ffd700,#ff6b6b,#64ffda);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.header .subtitle{color:#8892b0;font-size:14px}
+.header .disclaimer{margin-top:12px;padding:8px 16px;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:8px;display:inline-block;font-size:13px;color:#ff9999}
+.section{background:#131829;border:1px solid #1e2540;border-radius:12px;padding:24px;margin-bottom:20px}
+.section h2{font-size:20px;color:#ffd700;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #2a3050}
+.section h3{font-size:15px;color:#64ffda;margin:16px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{background:#1a2040;padding:10px 6px;text-align:center;color:#64ffda;font-weight:600;border:1px solid #2a3050}
+td{padding:8px 6px;text-align:center;border:1px solid #1e2540;color:#ccd0e0}
+tr:hover td{background:rgba(100,255,218,0.05)}
+.best{color:#ffd700;font-weight:bold}
+.good{color:#4caf50}
+.bad{color:#ff6b6b}
+.chart-box{width:100%;height:350px;margin:16px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.stat-card{background:#1a2040;padding:16px;border-radius:8px;border:1px solid #2a3050;text-align:center}
+.stat-card .value{font-size:22px;font-weight:bold;color:#64ffda}
+.stat-card .label{font-size:11px;color:#8892b0;margin-top:4px}
+.stat-card.gold .value{color:#ffd700}
+.stat-card.red .value{color:#ff6b6b}
+.stat-card.green .value{color:#4caf50}
+.note{padding:12px 16px;background:rgba(255,152,0,0.08);border:1px solid rgba(255,152,0,0.2);border-radius:8px;margin:12px 0;font-size:13px;color:#ffcc80}
+.note.blue{background:rgba(100,255,218,0.05);border-color:rgba(100,255,218,0.2);color:#64ffda}
+.note.red{background:rgba(255,107,107,0.08);border-color:rgba(255,107,107,0.2);color:#ff9999}
+.note.gold{background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.2);color:#ffd700}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold}
+.badge.gold{background:rgba(255,215,0,0.15);color:#ffd700;border:1px solid rgba(255,215,0,0.3)}
+.badge.green{background:rgba(76,175,80,0.15);color:#4caf50;border:1px solid rgba(76,175,80,0.3)}
+.badge.red{background:rgba(255,107,107,0.15);color:#ff6b6b;border:1px solid rgba(255,107,107,0.3)}
+.badge.gray{background:rgba(136,146,176,0.1);color:#8892b0;border:1px solid rgba(136,146,176,0.2)}
+.win-period{margin:12px 0;padding:16px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,107,107,0.05));border-radius:10px;border:2px solid rgba(255,215,0,0.3)}
+.win-period h4{font-size:16px;color:#ffd700;margin-bottom:8px}
+.win-period .detail{font-size:13px;color:#ccd0e0;margin:4px 0}
+.win-period .ticket-line{font-size:13px;color:#4caf50;margin:4px 0;padding:6px 10px;background:rgba(76,175,80,0.1);border-radius:4px}
+.vs-box{display:flex;gap:16px;margin:16px 0;flex-wrap:wrap}
+.vs-card{flex:1;min-width:280px;padding:16px;border-radius:10px;border:1px solid #2a3050}
+.vs-card.v79{background:linear-gradient(135deg,rgba(100,255,218,0.05),rgba(68,136,255,0.05))}
+.vs-card.v80{background:linear-gradient(135deg,rgba(255,107,107,0.05),rgba(255,152,0,0.05))}
+.vs-card.v81{background:linear-gradient(135deg,rgba(255,215,0,0.05),rgba(255,107,107,0.05))}
+.vs-card h4{font-size:16px;margin-bottom:10px}
+.vs-card.v79 h4{color:#64ffda}
+.vs-card.v80 h4{color:#ff9999}
+.vs-card.v81 h4{color:#ffd700}
+.vs-row{display:flex;justify-content:space-between;font-size:13px;margin:4px 0;padding:4px 0;border-bottom:1px solid rgba(42,48,80,0.5)}
+.vs-row .label{color:#8892b0}
+.vs-row .val{font-weight:bold}
+.diagnosis{padding:16px;background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.2);border-radius:8px;margin:12px 0}
+.diagnosis .master{color:#ffd700;font-weight:bold;font-size:14px;margin-bottom:8px}
+.diagnosis .symptom{color:#ff9999;margin:4px 0;padding-left:16px}
+.diagnosis .cure{color:#4caf50;margin:4px 0;padding-left:16px}
+.liuqin-table{width:100%;font-size:12px}
+.liuqin-table th{background:#1a2040;color:#ffd700}
+.period-table{font-size:12px}
+.period-table .hit4{background:rgba(255,215,0,0.1)}
+.period-table .hit3{background:rgba(76,175,80,0.08)}
+.period-table .hit0{color:#555}
+.footer{text-align:center;padding:20px;color:#555;font-size:12px}
+.flow-diagram{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0}
+.flow-box{padding:10px 16px;border-radius:8px;font-size:13px;text-align:center;min-width:120px}
+.flow-arrow{color:#64ffda;font-size:20px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>V81 老师傅复盘报告</h1>
+<div class="subtitle">六爻用神体系 · V79/V80/V81三版对比 · 2026年85期 · 仅供娱乐</div>
+<div class="disclaimer">⚠ 仅供娱乐 · 彩票为独立随机事件 · 任何方法均无真实预测力</div>
+</div>
+
+<!-- 一、老师傅诊断 -->
+<div class="section">
+<h2>一、老师傅诊断：V80为什么不行</h2>
+<div class="diagnosis">
+<div class="master">🔍 望闻问切 — V80五行反垄断复盘</div>
+<div class="symptom">❌ <strong>症状1：反垄断矫枉过正</strong> — V80强制每五行1-3个，把V79靠"7金集中"命中4个的打法彻底废掉。如同老中医开药，不分寒热虚实，一律平补平泻，结果谁也治不好。</div>
+<div class="symptom">❌ <strong>症状2：用神不明</strong> — 测财不以妻财为用神，却以体卦五行为主。好比问财运却不看财星，看的是日主自己，方向完全错了。</div>
+<div class="symptom">❌ <strong>症状3：动爻无主</strong> — 动爻是六爻预测的核心，"神兆机于动"，但V80只给动爻0.3的加成。等于拿到了密电码却不解读。</div>
+<div class="cure">✅ <strong>处方：六爻用神体系</strong> — 测彩票=测财，以妻财为用神。月建日建动爻定旺衰，用神旺则集中火力取该五行，用神弱则分散避险。软反垄断替代硬反垄断，允许用神五行占4个但确保3个五行有代表。</div>
+</div>
+
+<div class="flow-diagram">
+<div class="flow-box" style="background:rgba(100,255,218,0.1);border:1px solid rgba(100,255,218,0.3);color:#64ffda">体卦五行</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box" style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);color:#ffd700">我克=妻财<br>(用神)</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box" style="background:rgba(255,152,0,0.1);border:1px solid rgba(255,152,0,0.3);color:#ffcc80">月日动爻<br>定旺衰</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box" style="background:rgba(76,175,80,0.1);border:1px solid rgba(76,175,80,0.3);color:#4caf50">旺则集中<br>弱则分散</div>
+</div>
+</div>
+
+<!-- 二、核心指标对比 -->
+<div class="section">
+<h2>二、V79 / V80 / V81 三版核心对比</h2>
+<div class="stats-grid">
+<div class="stat-card gold"><div class="value">2.4%</div><div class="label">V81 Top8≥4命中 ★翻倍</div></div>
+<div class="stat-card green"><div class="value">15.29%</div><div class="label">V81中奖率 ★翻倍</div></div>
+<div class="stat-card"><div class="value">4.7%</div><div class="label">V81 Top8≥3命中</div></div>
+<div class="stat-card"><div class="value">72.9%</div><div class="label">V81 Top8≥1命中</div></div>
+<div class="stat-card red"><div class="value">205元</div><div class="label">V81总奖金</div></div>
+<div class="stat-card gold"><div class="value">100元</div><div class="label">V81七等奖(4+0)</div></div>
+</div>
+
+<table>
+<thead>
+<tr><th>指标</th><th>V79(三合主导)</th><th>V80(五行反垄断)</th><th>V81(六爻用神) ★</th><th>改进</th></tr>
+</thead>
+<tbody>
+<tr><td>Top8≥1命中</td><td>74.1%</td><td class="best">82.4%</td><td>72.9%</td><td class="bad">-9.5%</td></tr>
+<tr><td>Top8≥2命中</td><td>24.7%</td><td class="best">40.0%</td><td>32.9%</td><td class="good">+8.2%</td></tr>
+<tr><td>Top8≥3命中</td><td class="best">7.1%</td><td>4.7%</td><td>4.7%</td><td class="bad">-2.4%</td></tr>
+<tr><td class="best">Top8≥4命中</td><td>1.2%</td><td>0.0%</td><td class="best">2.4%</td><td class="good">+1.2% ★</td></tr>
+<tr><td>中奖率</td><td>~8%</td><td>8.0%</td><td class="best">15.29%</td><td class="good">+7.3% ★</td></tr>
+<tr><td>总奖金</td><td class="best">450元</td><td>190元</td><td>205元</td><td class="bad">-245元</td></tr>
+<tr><td>最高奖项</td><td>五等奖(300元)</td><td>九等奖(5元)</td><td>七等奖(100元)</td><td>-</td></tr>
+<tr><td>4命中期数</td><td>1期</td><td>0期</td><td class="best">2期</td><td class="good">+1期 ★</td></tr>
+</tbody>
+</table>
+
+<div class="note gold">
+<strong>老师傅点评：</strong>V81在≥4命中率上翻倍(2.4%)，中奖率也翻倍(15.29%)，这是六爻用神体系的方向性胜利。
+但≥1命中率和总奖金下降，说明用神方向虽准但覆盖面不够 — "用神旺则取"的集中策略，在用神判断错误时损失更大。
+后续需在"用神判断准确度"上继续精进。
+</div>
+</div>
+
+<!-- 三、六爻用神体系详解 -->
+<div class="section">
+<h2>三、六爻用神体系架构</h2>
+<h3>六亲关系（以体卦五行为"我"）</h3>
+<table class="liuqin-table">
+<thead>
+<tr><th>六亲</th><th>关系</th><th>五行</th><th>角色</th><th>选号权重</th></tr>
+</thead>
+<tbody>
+<tr><td class="best">妻财（用神）</td><td>我克者</td><td>KE[体卦]</td><td>主选方向</td><td>旺时3.0，弱时0.3</td></tr>
+<tr><td class="good">子孙（原神）</td><td>我生者</td><td>SHENG[体卦]</td><td>辅助(生用神)</td><td>旺时1.5，弱时1.2</td></tr>
+<tr><td class="bad">兄弟（忌神）</td><td>同我者</td><td>体卦本身</td><td>规避(克用神)</td><td>旺时0.1，弱时0.8</td></tr>
+<tr><td>父母（仇神）</td><td>生我者</td><td>SHENG_BY[体卦]</td><td>间接忌(生忌神)</td><td>0.3-1.0</td></tr>
+<tr><td>官鬼</td><td>克我者</td><td>KE_BY[体卦]</td><td>次要</td><td>0.8-1.5</td></tr>
+</tbody>
+</table>
+
+<h3>用神旺衰评分公式</h3>
+<table class="liuqin-table">
+<thead>
+<tr><th>影响因素</th><th>条件</th><th>分值</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td rowspan="4">月建（提纲）</td><td>月建同用神</td><td class="good">+2.0</td><td>当令者旺</td></tr>
+<tr><td>月建生用神</td><td class="good">+1.5</td><td>令生者相</td></tr>
+<tr><td>月建克用神</td><td class="bad">-1.5</td><td>令克者死</td></tr>
+<tr><td>用神生月建</td><td class="bad">-0.5</td><td>生令者休</td></tr>
+<tr><td rowspan="3">日建（主宰）</td><td>日支同用神</td><td class="good">+1.5</td><td>日建扶持</td></tr>
+<tr><td>日支生用神</td><td class="good">+1.0</td><td>日建相生</td></tr>
+<tr><td>日支克用神</td><td class="bad">-1.0</td><td>日建相克</td></tr>
+<tr><td rowspan="3">动爻</td><td>动爻临用神</td><td class="good">+1.0</td><td>神兆机于动</td></tr>
+<tr><td>动爻生用神(原神动)</td><td class="good">+0.8</td><td>原神发动生用</td></tr>
+<tr><td>动爻临忌神</td><td class="bad">-0.8</td><td>忌神发动克财</td></tr>
+<tr><td>旬空</td><td>用神旬空</td><td class="bad">-0.5</td><td>用神落空亡</td></tr>
+<tr><td>体用关系</td><td>用生体/体克用</td><td class="good">+0.2~0.3</td><td>体旺能制财</td></tr>
+</tbody>
+</table>
+
+<h3>动态选号策略</h3>
+<table class="liuqin-table">
+<thead>
+<tr><th>用神旺衰</th><th>分值范围</th><th>策略</th><th>用神</th><th>原神</th><th>忌神</th><th>其他</th></tr>
+</thead>
+<tbody>
+<tr><td class="good">旺</td><td>>2.0</td><td class="best">集中火力</td><td>4个</td><td>2个</td><td>0个</td><td>各1个</td></tr>
+<tr><td>中</td><td>0.5~2.0</td><td>均衡出击</td><td>3个</td><td>2个</td><td>1个</td><td>各1个</td></tr>
+<tr><td>弱</td><td>-1.0~0.5</td><td>分散避险</td><td>2个</td><td>2个</td><td>1个</td><td>各1-2个</td></tr>
+<tr><td class="bad">极弱</td><td><-1.0</td><td>全面分散</td><td>1个</td><td>2个</td><td>1个</td><td>各2个</td></tr>
+</tbody>
+</table>
+<div class="note blue">
+<strong>软反垄断 vs 硬反垄断：</strong>V80的硬反垄断强制每五行1-3个(不允许集中)，V81的软反垄断允许用神五行占4个但确保至少3个五行有代表。如同打仗：精锐部队(用神)可以集中冲锋，但后勤(原神)、侦察(官鬼)不能缺位。
+</div>
+</div>
+
+<!-- 四、Top8命中分布对比 -->
+<div class="section">
+<h2>四、Top8命中分布三版对比</h2>
+<div id="chart-hitdist" class="chart-box"></div>
+
+<table>
+<thead>
+<tr><th>命中数</th><th>V79</th><th>V80</th><th>V81 ★</th></tr>
+</thead>
+<tbody>
+<tr><td>0个</td><td class="bad">22期(25.9%)</td><td>15期(17.6%)</td><td>23期(27.1%)</td></tr>
+<tr><td>1个</td><td>37期(43.5%)</td><td>36期(42.4%)</td><td>34期(40.0%)</td></tr>
+<tr><td>2个</td><td>20期(23.5%)</td><td class="best">30期(35.3%)</td><td>24期(28.2%)</td></tr>
+<tr><td>3个</td><td class="best">5期(5.9%)</td><td>4期(4.7%)</td><td>2期(2.4%)</td></tr>
+<tr><td class="best">4个</td><td>1期(1.2%)</td><td class="bad">0期(0%)</td><td class="best">2期(2.4%)</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<strong>关键发现：</strong>V81在4命中上翻倍(2期)，但0中也增加了(27.1%)。这符合用神体系的特点 — "用神旺则集中"在判断正确时收获更大(4命中)，但判断错误时损失也更重(0中)。这就是"富贵险中求"的玄学逻辑。
+</div>
+</div>
+
+<!-- 五、4命中期详情 -->
+<div class="section">
+<h2>五、★ Top8四命中期详解</h2>
+
+<div class="win-period">
+<h4>期26034（2026-04-01）— Top8命中4个 ★</h4>
+<div class="detail">📅 开奖日期：2026年4月1日</div>
+<div class="detail">🎯 开奖号码：前区 [11, 12, 25, 26, 27] 后区 [2, 9]</div>
+<div class="detail">🔮 卦象：火雷噬嗑 | 体:木 用:火 | 体生用 | 动爻:6</div>
+<div class="detail">📊 用神：土(妻财) 旺衰:-0.2(弱) → 分散策略</div>
+<div class="detail">✅ Top8命中：[11, 12, 25, 27] (4个) | 漏号：[26]</div>
+<div class="ticket-line">最佳注：[3, 12, 13, 24, 25]+[2, 12] → 2+0 未中奖</div>
+<div class="detail" style="margin-top:8px;color:#ffcc80">💡 分析：用神土(弱)采取分散策略，Top8涵盖水/火/土/木四个五行。开奖号11(火)12(水)25(水)27(火)分散在多五行中，分散策略正好覆盖。但5注选号未能将4个命中号集中到同一注，错失大奖机会。</div>
+</div>
+
+<div class="win-period">
+<h4>期26048（2026-05-04）— Top8命中4个 ★ 七等奖100元</h4>
+<div class="detail">📅 开奖日期：2026年5月4日</div>
+<div class="detail">🎯 开奖号码：前区 [11, 17, 20, 23, 35] 后区 [1, 11]</div>
+<div class="detail">🔮 卦象：坤乾 | 体:金 用:土 | 用生体 | 动爻:5</div>
+<div class="detail">📊 用神：木(妻财) 旺衰:1.3(中) → 均衡策略</div>
+<div class="detail">✅ Top8命中：[11, 17, 23, 35] (4个) | 漏号：[20]</div>
+<div class="ticket-line">✅ 中奖注：[5, 11, 17, 23, 35]+[4, 9] → 命中4前+0后 = 七等奖(100元)</div>
+<div class="detail" style="margin-top:8px;color:#ffcc80">💡 分析：用神木(中)采取均衡策略，体卦金得用卦土相生(用生体)，体旺有力。动爻5在外卦(用卦土)，土生金助体。5注中第1注成功将4个命中号集中，达成4+0=七等奖100元！这是V81的最佳表现。</div>
+</div>
+</div>
+
+<!-- 六、3命中期详情 -->
+<div class="section">
+<h2>六、Top8三命中期详情</h2>
+
+<div class="win-period">
+<h4>期26011（2026-01-26）— Top8命中3个</h4>
+<div class="detail">🎯 开奖号码：[14, 21, 23, 29, 33]</div>
+<div class="detail">🔮 水山蹇 | 体:水 用:土 | 用克体 | 动:3</div>
+<div class="detail">📊 用神：火(妻财) 旺衰:-3.3(极弱) → 全面分散</div>
+<div class="detail">✅ 命中：[21, 29, 33] | 漏：[14, 23]</div>
+<div class="detail" style="color:#ffcc80">💡 用神极弱(用克体+月日克用神)，采取全面分散策略。开奖号分散在4个五行中，分散策略恰好命中3个。</div>
+</div>
+
+<div class="win-period">
+<h4>期26065（2026-06-13）— Top8命中3个</h4>
+<div class="detail">🎯 开奖号码：[4, 11, 12, 13, 25]</div>
+<div class="detail">🔮 火雷噬嗑 | 体:木 用:火 | 体生用 | 动:4</div>
+<div class="detail">📊 用神：土(妻财) 旺衰:3.1(旺) → 集中火力</div>
+<div class="detail">✅ 命中：[4, 13, 25] | 漏：[11, 12]</div>
+<div class="detail" style="color:#ffcc80">💡 用神土旺(月建同用神+2.0)，集中策略选了4个土五行号。开奖号中25(土)命中，但11(火)12(水)因集中策略被挤出。集中策略的代价：对则大胜，错则大败。</div>
+</div>
+</div>
+
+<!-- 七、中奖率对比图 -->
+<div class="section">
+<h2>七、中奖率与Top8命中率对比</h2>
+<div id="chart-compare" class="chart-box"></div>
+</div>
+
+<!-- 八、逐期详细 -->
+<div class="section">
+<h2>八、逐期详细记录（85期）</h2>
+<table class="period-table">
+<thead>
+<tr><th>期号</th><th>日期</th><th>卦象</th><th>体用</th><th>Top8池</th><th>实际开奖</th><th>命中</th><th>最佳注</th><th>奖项</th><th>奖金</th></tr>
+</thead>
+<tbody id="period-tbody">
+<tr class=""><td>26001</td><td>2026-01-03</td><td>雷风恒</td><td>木/木<br>比和</td><td style="font-size:11px">3,13,21,1,29,9,15,27</td><td style="font-size:11px;color:#ffd700">7,9,23,27,32 + 2,8</td><td><strong>2</strong></td><td style="font-size:11px">[1,9,15,21,27]+[3,8]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class="hit0"><td>26002</td><td>2026-01-05</td><td>水山蹇</td><td>土/水<br>体克用</td><td style="font-size:11px">29,19,35,11,23,5,13,7</td><td style="font-size:11px;color:#ffd700">4,8,15,20,31 + 7,8</td><td><strong>0</strong></td><td style="font-size:11px">[7,11,13,29,35]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26003</td><td>2026-01-07</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">20,25,14,29,8,32,13,6</td><td style="font-size:11px;color:#ffd700">2,9,11,15,16 + 2,4</td><td><strong>0</strong></td><td style="font-size:11px">[6,13,14,20,29]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26004</td><td>2026-01-10</td><td>火雷噬嗑</td><td>木/火<br>体生用</td><td style="font-size:11px">25,15,10,35,7,13,4,31</td><td style="font-size:11px;color:#ffd700">5,18,23,25,32 + 5,9</td><td><strong>1</strong></td><td style="font-size:11px">[4,10,25,31,35]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26005</td><td>2026-01-12</td><td>风水涣</td><td>水/木<br>体生用</td><td style="font-size:11px">25,10,13,9,3,4,12,1</td><td style="font-size:11px;color:#ffd700">2,4,16,23,35 + 6,11</td><td><strong>1</strong></td><td style="font-size:11px">[3,9,12,13,25]+[1,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26006</td><td>2026-01-14</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">14,20,19,35,2,8,7,26</td><td style="font-size:11px;color:#ffd700">5,12,18,23,35 + 6,12</td><td><strong>1</strong></td><td style="font-size:11px">[7,14,19,26,35]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26007</td><td>2026-01-17</td><td>泽火革</td><td>火/金<br>体克用</td><td style="font-size:11px">4,34,14,29,20,16,32,8</td><td style="font-size:11px;color:#ffd700">1,3,13,20,26 + 3,10</td><td><strong>1</strong></td><td style="font-size:11px">[4,8,14,29,32]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26008</td><td>2026-01-19</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">14,20,19,35,2,8,7,26</td><td style="font-size:11px;color:#ffd700">3,6,17,21,33 + 5,11</td><td><strong>0</strong></td><td style="font-size:11px">[7,14,19,26,35]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26009</td><td>2026-01-21</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">10,34,24,20,22,12,16,8</td><td style="font-size:11px;color:#ffd700">5,12,13,14,33 + 5,8</td><td><strong>1</strong></td><td style="font-size:11px">[8,10,16,20,24]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26010</td><td>2026-01-24</td><td>雷风恒</td><td>木/木<br>比和</td><td style="font-size:11px">25,15,35,5,13,1,12,4</td><td style="font-size:11px;color:#ffd700">2,3,13,18,26 + 2,9</td><td><strong>1</strong></td><td style="font-size:11px">[4,5,12,25,35]+[3,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit3"><td>26011</td><td>2026-01-26</td><td>水山蹇</td><td>水/土<br>用克体</td><td style="font-size:11px">15,9,25,21,33,3,29,27</td><td style="font-size:11px;color:#ffd700">14,21,23,29,33 + 2,10</td><td><strong>3</strong></td><td style="font-size:11px">[15,21,25,27,29]+[5,10]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class="hit0"><td>26012</td><td>2026-01-28</td><td>坤乾</td><td>金/土<br>用生体</td><td style="font-size:11px">23,33,35,5,3,29,11,17</td><td style="font-size:11px;color:#ffd700">1,2,9,22,25 + 1,6</td><td><strong>0</strong></td><td style="font-size:11px">[5,11,17,23,35]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26013</td><td>2026-01-31</td><td>火雷噬嗑</td><td>火/木<br>用生体</td><td style="font-size:11px">15,20,14,2,4,3,27,26</td><td style="font-size:11px;color:#ffd700">3,5,6,23,26 + 1,4</td><td><strong>2</strong></td><td style="font-size:11px">[2,14,15,26,27]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26014</td><td>2026-02-02</td><td>风水涣</td><td>水/木<br>体生用</td><td style="font-size:11px">22,10,33,25,12,2,9,21</td><td style="font-size:11px;color:#ffd700">16,18,23,34,35 + 1,6</td><td><strong>0</strong></td><td style="font-size:11px">[9,21,22,25,33]+[1,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26015</td><td>2026-02-04</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">8,13,32,2,20,14,6,26</td><td style="font-size:11px;color:#ffd700">1,4,10,13,17 + 3,11</td><td><strong>1</strong></td><td style="font-size:11px">[2,6,8,26,32]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26016</td><td>2026-02-07</td><td>火雷噬嗑</td><td>木/火<br>体生用</td><td style="font-size:11px">22,7,13,3,4,16,31,25</td><td style="font-size:11px;color:#ffd700">8,9,12,19,24 + 1,6</td><td><strong>0</strong></td><td style="font-size:11px">[3,13,22,25,31]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26017</td><td>2026-02-09</td><td>风水涣</td><td>水/木<br>体生用</td><td style="font-size:11px">12,13,22,2,27,1,25,9</td><td style="font-size:11px;color:#ffd700">4,5,10,23,31 + 7,12</td><td><strong>0</strong></td><td style="font-size:11px">[2,9,12,22,25]+[1,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26018</td><td>2026-02-11</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">8,23,2,7,14,29,20,26</td><td style="font-size:11px;color:#ffd700">9,11,19,30,35 + 1,12</td><td><strong>0</strong></td><td style="font-size:11px">[2,7,8,20,26]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26019</td><td>2026-02-25</td><td>风水涣</td><td>水/木<br>体生用</td><td style="font-size:11px">12,13,22,2,27,1,25,9</td><td style="font-size:11px;color:#ffd700">12,13,14,16,31 + 4,12</td><td><strong>2</strong></td><td style="font-size:11px">[2,9,12,22,25]+[1,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26020</td><td>2026-02-28</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">18,8,2,29,14,6,32,5</td><td style="font-size:11px;color:#ffd700">1,10,21,23,29 + 10,12</td><td><strong>1</strong></td><td style="font-size:11px">[2,5,18,29,32]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26021</td><td>2026-03-02</td><td>泽火革</td><td>火/金<br>体克用</td><td style="font-size:11px">4,14,34,29,16,8,32,20</td><td style="font-size:11px;color:#ffd700">5,8,12,14,17 + 4,5</td><td><strong>2</strong></td><td style="font-size:11px">[4,20,29,32,34]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26022</td><td>2026-03-04</td><td>雷风恒</td><td>木/木<br>比和</td><td style="font-size:11px">13,3,7,12,1,25,4,14</td><td style="font-size:11px;color:#ffd700">5,9,10,18,26 + 5,6</td><td><strong>0</strong></td><td style="font-size:11px">[4,7,12,14,25]+[3,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26023</td><td>2026-03-07</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">23,8,2,22,14,26,35,10</td><td style="font-size:11px;color:#ffd700">9,25,26,27,28 + 1,8</td><td><strong>1</strong></td><td style="font-size:11px">[2,10,22,23,35]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26024</td><td>2026-03-09</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">8,23,18,33,32,11,14,20</td><td style="font-size:11px;color:#ffd700">2,4,8,10,21 + 9,12</td><td><strong>1</strong></td><td style="font-size:11px">[8,14,18,20,33]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26025</td><td>2026-03-11</td><td>火雷噬嗑</td><td>火/木<br>用生体</td><td style="font-size:11px">2,3,26,8,27,14,16,15</td><td style="font-size:11px;color:#ffd700">3,15,24,28,29 + 3,7</td><td><strong>2</strong></td><td style="font-size:11px">[3,15,16,26,27]+[2,7]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class=""><td>26026</td><td>2026-03-14</td><td>水山蹇</td><td>土/水<br>体克用</td><td style="font-size:11px">11,23,1,31,21,29,35,17</td><td style="font-size:11px;color:#ffd700">10,11,22,26,32 + 1,8</td><td><strong>1</strong></td><td style="font-size:11px">[1,11,17,31,35]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26027</td><td>2026-03-16</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">8,13,32,2,20,25,14,26</td><td style="font-size:11px;color:#ffd700">9,10,11,12,16 + 1,11</td><td><strong>0</strong></td><td style="font-size:11px">[2,8,14,26,32]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26028</td><td>2026-03-18</td><td>泽火革</td><td>金/火<br>用克体</td><td style="font-size:11px">8,3,33,18,2,26,14,10</td><td style="font-size:11px;color:#ffd700">15,27,29,30,34 + 1,10</td><td><strong>0</strong></td><td style="font-size:11px">[8,10,14,18,33]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26029</td><td>2026-03-21</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">8,13,32,2,20,25,14,26</td><td style="font-size:11px;color:#ffd700">3,5,17,33,35 + 5,7</td><td><strong>0</strong></td><td style="font-size:11px">[2,8,14,26,32]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26030</td><td>2026-03-23</td><td>泽火革</td><td>金/火<br>用克体</td><td style="font-size:11px">2,26,12,8,3,14,16,10</td><td style="font-size:11px;color:#ffd700">2,13,22,28,34 + 5,12</td><td><strong>1</strong></td><td style="font-size:11px">[2,8,14,16,26]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26031</td><td>2026-03-25</td><td>雷风恒</td><td>木/木<br>比和</td><td style="font-size:11px">18,12,3,2,6,4,29,30</td><td style="font-size:11px;color:#ffd700">6,8,22,29,34 + 5,7</td><td><strong>2</strong></td><td style="font-size:11px">[2,3,18,29,30]+[3,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26032</td><td>2026-03-28</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">8,23,2,7,14,29,5,26</td><td style="font-size:11px;color:#ffd700">3,4,19,26,32 + 1,12</td><td><strong>1</strong></td><td style="font-size:11px">[2,5,7,26,29]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26033</td><td>2026-03-30</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">8,23,33,28,12,26,24,10</td><td style="font-size:11px;color:#ffd700">3,5,7,9,18 + 2,10</td><td><strong>0</strong></td><td style="font-size:11px">[8,10,24,28,33]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit4"><td>26034</td><td>2026-04-01</td><td>火雷噬嗑</td><td>木/火<br>体生用</td><td style="font-size:11px">12,27,13,3,6,11,24,25</td><td style="font-size:11px;color:#ffd700">11,12,25,26,27 + 8,11</td><td><strong>4</strong></td><td style="font-size:11px">[3,12,13,24,25]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26035</td><td>2026-04-04</td><td>水山蹇</td><td>水/土<br>用克体</td><td style="font-size:11px">33,3,21,9,27,7,1,15</td><td style="font-size:11px;color:#ffd700">2,22,30,33,34 + 8,12</td><td><strong>1</strong></td><td style="font-size:11px">[1,9,15,21,33]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26036</td><td>2026-04-06</td><td>坤乾</td><td>金/土<br>用生体</td><td style="font-size:11px">5,35,29,9,17,23,11,33</td><td style="font-size:11px;color:#ffd700">4,7,16,26,32 + 5,8</td><td><strong>0</strong></td><td style="font-size:11px">[5,9,11,29,33]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26037</td><td>2026-04-08</td><td>泽火革</td><td>金/火<br>用克体</td><td style="font-size:11px">20,10,2,14,34,22,26,8</td><td style="font-size:11px;color:#ffd700">7,12,13,28,32 + 6,8</td><td><strong>0</strong></td><td style="font-size:11px">[2,8,14,20,26]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26038</td><td>2026-04-11</td><td>风水涣</td><td>水/木<br>体生用</td><td style="font-size:11px">10,22,33,12,25,9,2,21</td><td style="font-size:11px;color:#ffd700">8,17,21,33,35 + 6,7</td><td><strong>2</strong></td><td style="font-size:11px">[2,10,12,21,33]+[1,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26039</td><td>2026-04-13</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">10,30,34,14,18,22,2,6</td><td style="font-size:11px;color:#ffd700">9,11,20,26,27 + 6,9</td><td><strong>0</strong></td><td style="font-size:11px">[2,6,10,14,34]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26040</td><td>2026-04-15</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">15,14,29,5,2,27,26,3</td><td style="font-size:11px;color:#ffd700">6,12,13,21,34 + 8,9</td><td><strong>0</strong></td><td style="font-size:11px">[3,5,15,26,29]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26041</td><td>2026-04-18</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">20,25,14,29,8,13,32,26</td><td style="font-size:11px;color:#ffd700">24,25,27,29,34 + 2,6</td><td><strong>2</strong></td><td style="font-size:11px">[14,20,26,29,32]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26042</td><td>2026-04-20</td><td>泽火革</td><td>金/火<br>用克体</td><td style="font-size:11px">2,14,10,15,9,12,26,3</td><td style="font-size:11px;color:#ffd700">2,7,13,19,24 + 3,8</td><td><strong>1</strong></td><td style="font-size:11px">[2,3,10,15,26]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26043</td><td>2026-04-22</td><td>雷风恒</td><td>木/木<br>比和</td><td style="font-size:11px">30,4,29,12,5,2,18,6</td><td style="font-size:11px;color:#ffd700">8,12,14,19,22 + 11,12</td><td><strong>1</strong></td><td style="font-size:11px">[6,12,18,29,30]+[3,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26044</td><td>2026-04-25</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">14,19,20,5,2,8,7,26</td><td style="font-size:11px;color:#ffd700">3,8,22,26,29 + 7,10</td><td><strong>2</strong></td><td style="font-size:11px">[5,7,8,20,26]+[5,10]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class=""><td>26045</td><td>2026-04-27</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">10,34,24,22,20,12,26,8</td><td style="font-size:11px;color:#ffd700">1,15,21,26,33 + 4,7</td><td><strong>1</strong></td><td style="font-size:11px">[8,10,22,24,26]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26046</td><td>2026-04-29</td><td>火雷噬嗑</td><td>木/火<br>体生用</td><td style="font-size:11px">25,35,30,15,12,13,24,11</td><td style="font-size:11px;color:#ffd700">1,13,18,27,33 + 4,7</td><td><strong>1</strong></td><td style="font-size:11px">[11,15,24,25,30]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26047</td><td>2026-05-02</td><td>水山蹇</td><td>水/土<br>用克体</td><td style="font-size:11px">15,9,25,21,33,3,29,27</td><td style="font-size:11px;color:#ffd700">9,20,21,23,28 + 6,11</td><td><strong>2</strong></td><td style="font-size:11px">[15,21,25,27,29]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit4"><td>26048</td><td>2026-05-04</td><td>坤乾</td><td>金/土<br>用生体</td><td style="font-size:11px">23,33,5,35,3,29,11,17</td><td style="font-size:11px;color:#ffd700">11,17,20,23,35 + 1,10</td><td><strong>4</strong></td><td style="font-size:11px">[5,11,17,23,35]+[4,9]</td><td><span class="badge green">七等奖</span></td><td>100元</td></tr><tr class=""><td>26049</td><td>2026-05-06</td><td>泽火革</td><td>金/火<br>用克体</td><td style="font-size:11px">2,22,20,10,26,14,34,8</td><td style="font-size:11px;color:#ffd700">1,6,14,15,17 + 2,3</td><td><strong>1</strong></td><td style="font-size:11px">[2,8,10,20,34]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26050</td><td>2026-05-09</td><td>风水涣</td><td>水/木<br>体生用</td><td style="font-size:11px">22,12,27,2,33,21,10,9</td><td style="font-size:11px;color:#ffd700">6,10,14,23,33 + 8,10</td><td><strong>2</strong></td><td style="font-size:11px">[2,9,10,22,27]+[1,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26051</td><td>2026-05-11</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">22,2,18,10,30,8,6,34</td><td style="font-size:11px;color:#ffd700">13,18,28,32,33 + 2,11</td><td><strong>1</strong></td><td style="font-size:11px">[6,10,18,22,34]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26052</td><td>2026-05-13</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">2,27,15,35,29,14,26,3</td><td style="font-size:11px;color:#ffd700">2,3,20,28,33 + 2,12</td><td><strong>2</strong></td><td style="font-size:11px">[2,3,15,26,35]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26053</td><td>2026-05-16</td><td>雷风恒</td><td>木/木<br>比和</td><td style="font-size:11px">12,2,18,13,6,4,30,29</td><td style="font-size:11px;color:#ffd700">2,9,14,20,31 + 5,9</td><td><strong>1</strong></td><td style="font-size:11px">[12,13,18,29,30]+[3,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26054</td><td>2026-05-18</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">2,27,15,35,14,29,26,3</td><td style="font-size:11px;color:#ffd700">2,6,14,22,24 + 8,11</td><td><strong>2</strong></td><td style="font-size:11px">[2,3,15,26,35]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26055</td><td>2026-05-20</td><td>火雷噬嗑</td><td>木/火<br>体生用</td><td style="font-size:11px">25,15,10,35,22,13,4,31</td><td style="font-size:11px;color:#ffd700">9,10,20,33,35 + 4,11</td><td><strong>2</strong></td><td style="font-size:11px">[4,10,25,31,35]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26056</td><td>2026-05-23</td><td>水山蹇</td><td>水/土<br>用克体</td><td style="font-size:11px">27,7,2,17,13,25,1,9</td><td style="font-size:11px;color:#ffd700">6,7,18,21,30 + 1,5</td><td><strong>1</strong></td><td style="font-size:11px">[2,9,13,17,27]+[1,5]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class="hit0"><td>26057</td><td>2026-05-25</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">2,32,5,33,18,20,29,6</td><td style="font-size:11px;color:#ffd700">23,25,26,27,34 + 4,10</td><td><strong>0</strong></td><td style="font-size:11px">[2,5,6,29,33]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26058</td><td>2026-05-27</td><td>泽火革</td><td>火/金<br>体克用</td><td style="font-size:11px">20,10,4,34,14,16,32,8</td><td style="font-size:11px;color:#ffd700">7,12,13,18,34 + 1,5</td><td><strong>1</strong></td><td style="font-size:11px">[4,8,20,32,34]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26059</td><td>2026-05-30</td><td>风水涣</td><td>木/水<br>用生体</td><td style="font-size:11px">12,20,2,10,25,13,24,26</td><td style="font-size:11px;color:#ffd700">6,13,17,19,26 + 7,8</td><td><strong>2</strong></td><td style="font-size:11px">[2,10,13,24,26]+[3,8]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class=""><td>26060</td><td>2026-06-01</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">2,22,10,35,23,18,14,26</td><td style="font-size:11px;color:#ffd700">22,28,30,31,34 + 1,5</td><td><strong>1</strong></td><td style="font-size:11px">[10,14,22,23,26]+[1,5]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class=""><td>26061</td><td>2026-06-03</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">32,2,20,35,26,8,14,6</td><td style="font-size:11px;color:#ffd700">10,12,26,31,35 + 2,12</td><td><strong>2</strong></td><td style="font-size:11px">[6,14,20,32,35]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26062</td><td>2026-06-06</td><td>雷风恒</td><td>木/木<br>比和</td><td style="font-size:11px">27,12,3,15,13,25,29,1</td><td style="font-size:11px;color:#ffd700">7,15,20,24,29 + 4,10</td><td><strong>2</strong></td><td style="font-size:11px">[1,3,15,27,29]+[3,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26063</td><td>2026-06-08</td><td>水山蹇</td><td>土/水<br>体克用</td><td style="font-size:11px">11,23,1,21,31,35,29,17</td><td style="font-size:11px;color:#ffd700">3,15,20,29,31 + 1,12</td><td><strong>2</strong></td><td style="font-size:11px">[1,17,23,29,31]+[1,5]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class=""><td>26064</td><td>2026-06-10</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">20,32,2,8,25,13,14,26</td><td style="font-size:11px;color:#ffd700">3,13,15,17,21 + 2,7</td><td><strong>1</strong></td><td style="font-size:11px">[2,8,14,20,26]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit3"><td>26065</td><td>2026-06-13</td><td>火雷噬嗑</td><td>木/火<br>体生用</td><td style="font-size:11px">25,15,10,35,7,13,31,4</td><td style="font-size:11px;color:#ffd700">4,11,12,13,25 + 4,8</td><td><strong>3</strong></td><td style="font-size:11px">[4,10,25,31,35]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26066</td><td>2026-06-15</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">2,27,15,35,29,26,14,3</td><td style="font-size:11px;color:#ffd700">10,13,19,21,30 + 4,5</td><td><strong>0</strong></td><td style="font-size:11px">[2,3,14,15,35]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26067</td><td>2026-06-17</td><td>火雷噬嗑</td><td>木/火<br>体生用</td><td style="font-size:11px">25,15,10,35,7,13,31,4</td><td style="font-size:11px;color:#ffd700">6,16,18,19,28 + 7,11</td><td><strong>0</strong></td><td style="font-size:11px">[4,10,25,31,35]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26068</td><td>2026-06-20</td><td>水山蹇</td><td>水/土<br>用克体</td><td style="font-size:11px">27,7,2,17,13,25,21,9</td><td style="font-size:11px;color:#ffd700">3,11,12,21,22 + 6,10</td><td><strong>1</strong></td><td style="font-size:11px">[2,9,17,21,27]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26069</td><td>2026-06-22</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">2,5,20,17,18,33,29,6</td><td style="font-size:11px;color:#ffd700">12,19,21,24,29 + 3,10</td><td><strong>1</strong></td><td style="font-size:11px">[2,6,17,20,29]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26070</td><td>2026-06-24</td><td>泽火革</td><td>火/金<br>体克用</td><td style="font-size:11px">20,10,32,22,16,6,8,4</td><td style="font-size:11px;color:#ffd700">4,5,15,21,32 + 2,11</td><td><strong>2</strong></td><td style="font-size:11px">[4,8,20,22,32]+[2,12]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class=""><td>26071</td><td>2026-06-27</td><td>风水涣</td><td>木/水<br>用生体</td><td style="font-size:11px">12,2,20,10,13,3,24,26</td><td style="font-size:11px;color:#ffd700">5,13,22,26,32 + 2,3</td><td><strong>2</strong></td><td style="font-size:11px">[2,13,20,24,26]+[3,8]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class=""><td>26072</td><td>2026-06-29</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">2,22,10,35,23,18,14,26</td><td style="font-size:11px;color:#ffd700">1,13,26,29,30 + 9,11</td><td><strong>1</strong></td><td style="font-size:11px">[2,10,14,26,35]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26073</td><td>2026-07-01</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">32,12,20,35,26,24,6,8</td><td style="font-size:11px;color:#ffd700">4,10,22,23,33 + 2,12</td><td><strong>0</strong></td><td style="font-size:11px">[6,8,20,32,35]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26074</td><td>2026-07-04</td><td>雷风恒</td><td>木/木<br>比和</td><td style="font-size:11px">27,12,3,15,13,25,29,1</td><td style="font-size:11px;color:#ffd700">1,4,10,23,25 + 1,12</td><td><strong>2</strong></td><td style="font-size:11px">[1,3,15,27,29]+[3,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26075</td><td>2026-07-06</td><td>水山蹇</td><td>土/水<br>体克用</td><td style="font-size:11px">11,23,1,21,31,35,29,17</td><td style="font-size:11px;color:#ffd700">1,6,16,18,26 + 4,10</td><td><strong>1</strong></td><td style="font-size:11px">[1,11,17,21,29]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26076</td><td>2026-07-08</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">20,25,14,29,8,13,32,26</td><td style="font-size:11px;color:#ffd700">15,20,27,28,35 + 2,11</td><td><strong>1</strong></td><td style="font-size:11px">[14,20,26,29,32]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26077</td><td>2026-07-11</td><td>火雷噬嗑</td><td>木/火<br>体生用</td><td style="font-size:11px">25,15,10,35,13,22,4,31</td><td style="font-size:11px;color:#ffd700">4,14,19,24,27 + 6,7</td><td><strong>1</strong></td><td style="font-size:11px">[4,10,25,31,35]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26078</td><td>2026-07-13</td><td>风水涣</td><td>水/木<br>体生用</td><td style="font-size:11px">25,10,13,9,4,1,33,12</td><td style="font-size:11px;color:#ffd700">2,13,20,25,32 + 8,11</td><td><strong>2</strong></td><td style="font-size:11px">[9,12,13,25,33]+[1,8]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class="hit0"><td>26079</td><td>2026-07-15</td><td>火雷噬嗑</td><td>木/火<br>体生用</td><td style="font-size:11px">25,10,15,35,22,4,13,31</td><td style="font-size:11px;color:#ffd700">6,8,23,26,27 + 5,12</td><td><strong>0</strong></td><td style="font-size:11px">[13,15,25,31,35]+[2,12]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26080</td><td>2026-07-18</td><td>水山蹇</td><td>水/土<br>用克体</td><td style="font-size:11px">25,15,13,9,3,19,1,27</td><td style="font-size:11px;color:#ffd700">5,10,15,21,23 + 7,8</td><td><strong>1</strong></td><td style="font-size:11px">[1,9,13,25,27]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26081</td><td>2026-07-20</td><td>坤乾</td><td>土/金<br>体生用</td><td style="font-size:11px">29,14,5,20,18,2,33,6</td><td style="font-size:11px;color:#ffd700">8,16,18,24,34 + 9,12</td><td><strong>1</strong></td><td style="font-size:11px">[5,6,20,29,33]+[4,5]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26082</td><td>2026-07-22</td><td>泽火革</td><td>火/金<br>体克用</td><td style="font-size:11px">4,34,14,24,20,32,16,18</td><td style="font-size:11px;color:#ffd700">16,26,27,28,34 + 2,6</td><td><strong>2</strong></td><td style="font-size:11px">[14,16,18,20,34]+[2,4]</td><td><span class="badge green">九等奖</span></td><td>5元</td></tr><tr class=""><td>26083</td><td>2026-07-25</td><td>风水涣</td><td>木/水<br>用生体</td><td style="font-size:11px">20,10,25,15,12,24,13,26</td><td style="font-size:11px;color:#ffd700">14,15,16,23,26 + 7,9</td><td><strong>2</strong></td><td style="font-size:11px">[13,15,20,25,26]+[3,8]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class="hit0"><td>26084</td><td>2026-07-27</td><td>山地剥</td><td>土/土<br>比和</td><td style="font-size:11px">14,10,35,34,2,23,22,26</td><td style="font-size:11px;color:#ffd700">13,25,30,32,33 + 4,5</td><td><strong>0</strong></td><td style="font-size:11px">[2,10,23,34,35]+[5,10]</td><td><span class="badge gray">未中</span></td><td>-</td></tr><tr class=""><td>26085</td><td>2026-07-29</td><td>天泽履</td><td>金/金<br>比和</td><td style="font-size:11px">20,35,32,24,12,14,8,6</td><td style="font-size:11px;color:#ffd700">3,4,14,28,31 + 5,7</td><td><strong>1</strong></td><td style="font-size:11px">[6,8,20,24,32]+[4,9]</td><td><span class="badge gray">未中</span></td><td>-</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- 九、老师傅总结 -->
+<div class="section">
+<h2>九、老师傅总结与展望</h2>
+<div class="diagnosis">
+<div class="master">📜 老师傅结语</div>
+<div class="cure">✅ <strong>V81的进步：</strong>六爻用神体系方向正确，≥4命中率翻倍(2.4%)，中奖率翻倍(15.29%)。用神旺衰判断和动态集中/分散策略，比V80的"一刀切反垄断"更符合玄学逻辑。期26048的七等奖(100元)证明了"用神中+均衡策略"的有效性。</div>
+<div class="symptom">⚠ <strong>仍需改进：</strong>
+<br>1. ≥1命中率下降(72.9%)，用神判断错误时损失过大 — 需提高用神旺衰判断准确度
+<br>2. 4命中期(26034)未能转化为大奖 — 需优化5注选号策略，让4命中集中在同一注
+<br>3. 0中期数偏多(27.1%) — 用神极弱时的分散策略仍不够精准
+<br>4. 总奖金(205元)低于V79(450元) — 需在保持高命中率的同时提升大奖获取
+</div>
+<div class="cure">🔮 <strong>下步方向：</strong>
+<br>1. 引入世应定位：世爻代表自身，应爻代表目标(财)，世应生克关系影响用神强弱
+<br>2. 动爻变卦六亲：动爻变后的六亲决定吉凶最终走向
+<br>3. 用神伏藏：用神不现于卦中时，需找伏藏之爻
+<br>4. 5注选号优化：当Top8有4+命中时，强制至少1注包含全部4个命中号
+</div>
+</div>
+</div>
+
+<div class="footer">
+<p>仅供娱乐 · 彩票为独立随机事件 · 玄学预测无科学依据 · V81六爻用神体系 · 2026年85期回测</p>
+</div>
+
+</div>
+
+<script>
+// ===== 命中分布对比图 =====
+var chart1 = echarts.init(document.getElementById('chart-hitdist'));
+chart1.setOption({
+    title: { text: 'Top8命中数分布对比', left: 'center', textStyle: { color: '#e0e6f0', fontSize: 14 } },
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['V79', 'V80', 'V81'], top: 30, textStyle: { color: '#8892b0' } },
+    grid: { left: '8%', right: '5%', bottom: '10%', top: 80 },
+    xAxis: { type: 'category', data: ['0个', '1个', '2个', '3个', '4个'], axisLabel: { color: '#8892b0' } },
+    yAxis: { type: 'value', name: '期数', axisLabel: { color: '#8892b0' }, splitLine: { lineStyle: { color: '#1e2540' } } },
+    series: [
+        { name: 'V79', type: 'bar', data: [22, 37, 20, 5, 1], itemStyle: { color: '#64ffda' } },
+        { name: 'V80', type: 'bar', data: [15, 36, 30, 4, 0], itemStyle: { color: '#ff9999' } },
+        { name: 'V81', type: 'bar', data: [23, 34, 24, 2, 2], itemStyle: { color: '#ffd700' } },
+    ]
+});
+
+// ===== 对比图 =====
+var chart2 = echarts.init(document.getElementById('chart-compare'));
+chart2.setOption({
+    title: { text: 'V79/V80/V81 核心指标对比(%)', left: 'center', textStyle: { color: '#e0e6f0', fontSize: 14 } },
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['V79', 'V80', 'V81'], top: 30, textStyle: { color: '#8892b0' } },
+    grid: { left: '10%', right: '5%', bottom: '10%', top: 80 },
+    xAxis: { type: 'category', data: ['≥1命中', '≥2命中', '≥3命中', '≥4命中', '中奖率'], axisLabel: { color: '#8892b0' } },
+    yAxis: { type: 'value', name: '%', axisLabel: { color: '#8892b0' }, splitLine: { lineStyle: { color: '#1e2540' } } },
+    series: [
+        { name: 'V79', type: 'bar', data: [74.1, 24.7, 7.1, 1.2, 8.0], itemStyle: { color: '#64ffda' } },
+        { name: 'V80', type: 'bar', data: [82.4, 40.0, 4.7, 0.0, 8.0], itemStyle: { color: '#ff9999' } },
+        { name: 'V81', type: 'bar', data: [72.9, 32.9, 4.7, 2.4, 15.3], itemStyle: { color: '#ffd700' } },
+    ]
+});
+
+// 逐期数据已直接嵌入HTML，无需fetch
+</script>
+
+</body>
+</html>

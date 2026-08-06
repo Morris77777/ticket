@@ -1,0 +1,200 @@
+{
+  "period": "25151",
+  "date": [
+    2026,
+    1,
+    3
+  ],
+  "hexagram": "水泽节",
+  "upper": "坎",
+  "lower": "兑",
+  "dong_yao": 2,
+  "gong_wx": "水",
+  "relation": "用生体(得益)",
+  "liuqin_yao": {
+    "1": "父母",
+    "2": "父母",
+    "3": "兄弟",
+    "4": "兄弟",
+    "5": "兄弟",
+    "6": "兄弟"
+  },
+  "cai_yao": [],
+  "cai_wx": "火",
+  "shi_yao": 2,
+  "ying_yao": 5,
+  "shi_liuqin": "父母",
+  "ying_liuqin": "兄弟",
+  "changed_hexagram": "水雷屯",
+  "changed_upper": "坎",
+  "changed_lower": "震",
+  "changed_ti_wx": "水",
+  "changed_yong_wx": "木",
+  "yongshen_level": "衰",
+  "yongshen_wangshuai": -0.014,
+  "yongshen_cai_wx": "火",
+  "core_pool": [
+    12,
+    9,
+    10
+  ],
+  "tickets": [
+    {
+      "front": [
+        9,
+        10,
+        12,
+        28,
+        29
+      ],
+      "back": [
+        3,
+        4
+      ],
+      "strategy": "世爻2(父母)+应爻5(兄弟)特征1",
+      "core_nums": [
+        12,
+        9,
+        10
+      ],
+      "feature_nums": [
+        28,
+        29
+      ],
+      "shi_yao": 2,
+      "ying_yao": 5,
+      "shi_liuqin": "父母",
+      "ying_liuqin": "兄弟",
+      "back_pair_idx": 0
+    },
+    {
+      "front": [
+        9,
+        10,
+        12,
+        27,
+        29
+      ],
+      "back": [
+        4,
+        5
+      ],
+      "strategy": "世爻2(父母)+应爻5(兄弟)特征2",
+      "core_nums": [
+        12,
+        9,
+        10
+      ],
+      "feature_nums": [
+        27,
+        29
+      ],
+      "shi_yao": 2,
+      "ying_yao": 5,
+      "shi_liuqin": "父母",
+      "ying_liuqin": "兄弟",
+      "back_pair_idx": 1
+    },
+    {
+      "front": [
+        9,
+        10,
+        12,
+        26,
+        27
+      ],
+      "back": [
+        4,
+        6
+      ],
+      "strategy": "世爻2(父母)+应爻5(兄弟)特征3",
+      "core_nums": [
+        12,
+        9,
+        10
+      ],
+      "feature_nums": [
+        26,
+        27
+      ],
+      "shi_yao": 2,
+      "ying_yao": 5,
+      "shi_liuqin": "父母",
+      "ying_liuqin": "兄弟",
+      "back_pair_idx": 2
+    },
+    {
+      "front": [
+        9,
+        10,
+        12,
+        25,
+        26
+      ],
+      "back": [
+        4,
+        8
+      ],
+      "strategy": "世爻2(父母)+应爻5(兄弟)特征4",
+      "core_nums": [
+        12,
+        9,
+        10
+      ],
+      "feature_nums": [
+        25,
+        26
+      ],
+      "shi_yao": 2,
+      "ying_yao": 5,
+      "shi_liuqin": "父母",
+      "ying_liuqin": "兄弟",
+      "back_pair_idx": 3
+    },
+    {
+      "front": [
+        9,
+        10,
+        12,
+        25,
+        28
+      ],
+      "back": [
+        4,
+        7
+      ],
+      "strategy": "世爻2(父母)+应爻5(兄弟)特征5",
+      "core_nums": [
+        12,
+        9,
+        10
+      ],
+      "feature_nums": [
+        25,
+        28
+      ],
+      "shi_yao": 2,
+      "ying_yao": 5,
+      "shi_liuqin": "父母",
+      "ying_liuqin": "兄弟",
+      "back_pair_idx": 4
+    }
+  ],
+  "top_front": [
+    12,
+    9,
+    10,
+    11,
+    8,
+    7,
+    4,
+    3,
+    2,
+    6,
+    5,
+    1,
+    28,
+    29,
+    27
+  ]
+}

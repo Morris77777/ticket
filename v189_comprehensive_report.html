@@ -1,0 +1,3533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大乐透 V189 综合性能报告</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:#f0f2f5;color:#333;line-height:1.6}
+.container{max-width:1400px;margin:0 auto;padding:20px}
+.header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;padding:40px;border-radius:16px;margin-bottom:30px;text-align:center}
+.header h1{font-size:2.2em;margin-bottom:10px;letter-spacing:2px}
+.header h1 span{color:#e94560}
+.header .subtitle{font-size:1.1em;opacity:0.85}
+.header .meta{margin-top:15px;font-size:0.9em;opacity:0.7}
+.section{background:#fff;border-radius:12px;padding:30px;margin-bottom:25px;box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+.section h2{font-size:1.5em;color:#1a1a2e;margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid #e94560;display:inline-block}
+.section h3{font-size:1.2em;color:#0f3460;margin:20px 0 12px}
+.section h4{font-size:1.05em;color:#16213e;margin:15px 0 8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.card{background:#f8f9fa;border-radius:10px;padding:20px;border-left:4px solid #e94560}
+.card.green{border-left-color:#2ecc71}
+.card.blue{border-left-color:#3498db}
+.card.orange{border-left-color:#e67e22}
+.card.purple{border-left-color:#9b59b6}
+.card .num{font-size:2em;font-weight:700;color:#1a1a2e}
+.card .label{font-size:0.85em;color:#666;margin-top:4px}
+.kpi-row{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+.kpi-item{background:#f8f9fa;border-radius:8px;padding:12px 18px;text-align:center;min-width:100px;flex:1}
+.kpi-item .val{font-size:1.6em;font-weight:700;color:#16213e}
+.kpi-item .lbl{font-size:0.8em;color:#666;margin-top:2px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.9em}
+th{background:#16213e;color:#fff;padding:10px 12px;text-align:center;font-weight:600}
+td{padding:8px 12px;text-align:center;border-bottom:1px solid #e8e8e8}
+tr:hover{background:#f0f4ff}
+tr:nth-child(even){background:#fafbfc}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:0.8em;font-weight:600;color:#fff}
+.badge-ok{background:#2ecc71}
+.badge-fail{background:#e74c3c}
+.badge-warn{background:#f39c12}
+.badge-info{background:#3498db}
+.badge-prize{background:#e94560}
+.bar-container{display:flex;align-items:center;gap:8px;margin:4px 0}
+.bar{height:20px;border-radius:4px;transition:width 0.6s ease;min-width:2px}
+.bar-label{font-size:0.8em;min-width:50px;color:#555}
+.bar-val{font-size:0.8em;min-width:40px;color:#333;font-weight:600}
+.prediction-card{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border-radius:12px;padding:20px;margin:10px 0}
+.prediction-card .num-big{display:inline-block;background:rgba(255,255,255,0.2);border-radius:50%;width:40px;height:40px;line-height:40px;text-align:center;font-weight:700;font-size:1.2em;margin:2px}
+.prediction-card .strategy{font-size:0.8em;opacity:0.7;margin-top:6px}
+.hexagram-box{background:linear-gradient(135deg,#2c3e50,#34495e);color:#fff;border-radius:10px;padding:20px;text-align:center}
+.hexagram-box .gua-name{font-size:1.8em;font-weight:700;color:#e94560}
+.hexagram-box .detail{font-size:0.9em;opacity:0.8;margin-top:6px}
+.hexagram-box .wx{display:inline-block;background:rgba(233,69,96,0.3);border-radius:50%;width:36px;height:36px;line-height:36px;margin:4px;font-weight:700}
+.yong-shen-box{text-align:center;padding:15px}
+.yong-shen-box .ys{font-size:2em;font-weight:700;color:#e94560}
+.yong-shen-box .rel{font-size:1em;color:#555}
+.progress{height:8px;background:#e8e8e8;border-radius:4px;overflow:hidden;margin:4px 0}
+.progress-fill{height:100%;border-radius:4px;transition:width 0.6s ease}
+.heatmap{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:400px;margin:auto}
+.heatmap-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;font-weight:700;font-size:0.8em;color:#fff}
+.tooltip{position:relative;cursor:help}
+.tooltip:hover::after{content:attr(data-tip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:4px 10px;border-radius:6px;font-size:0.8em;white-space:nowrap;z-index:10}
+@media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr}.header h1{font-size:1.5em}.kpi-item{min-width:70px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+
+<div class="header">
+<h1>大乐透 <span>V189</span> 综合性能报告</h1>
+<div class="subtitle">后区驱动 · 共现聚焦 · 体用生克 · 冲奖模型</div>
+<div class="meta">回测期数: 180 期 | 总注数: 9360 注 | 生成日期: 2026-08-03</div>
+</div>
+
+
+<div class="section">
+<h2>V188 vs V189 性能对比</h2>
+<div class="grid-2">
+
+
+<div>
+<h3>V188 (最大覆盖)</h3>
+<div class="kpi-row">
+<div class="kpi-item"><div class="val">0.7135</div><div class="lbl">平均前区命中/注</div></div>
+<div class="kpi-item"><div class="val">0.3331</div><div class="lbl">平均后区命中/注</div></div>
+<div class="kpi-item"><div class="val">139</div><div class="lbl">前区3+注数</div></div>
+<div class="kpi-item"><div class="val">7</div><div class="lbl">前区4+注数</div></div>
+</div>
+<div class="kpi-row">
+<div class="kpi-item"><div class="val">144</div><div class="lbl">后区2注数</div></div>
+<div class="kpi-item"><div class="val">22</div><div class="lbl">前3+后2期数</div></div>
+</div>
+</div>
+
+
+<div>
+<h3>V189 (后区驱动·共现聚焦)</h3>
+<div class="kpi-row">
+<div class="kpi-item"><div class="val">0.7057</div><div class="lbl">平均前区命中/注</div></div>
+<div class="kpi-item"><div class="val">0.3343</div><div class="lbl">平均后区命中/注</div></div>
+<div class="kpi-item"><div class="val">156</div><div class="lbl">前区3+注数</div></div>
+<div class="kpi-item"><div class="val">19</div><div class="lbl">前区4+注数</div></div>
+</div>
+<div class="kpi-row">
+<div class="kpi-item"><div class="val">145</div><div class="lbl">后区2注数</div></div>
+<div class="kpi-item"><div class="val">26</div><div class="lbl">前3+后2期数</div></div>
+</div>
+</div>
+
+</div>
+
+<h3 style="margin-top:20px">前区命中分布对比 (注数)</h3>
+<table>
+<tr><th>前区命中数</th><th>V188 注数</th><th>V188 占比</th><th>V189 注数</th><th>V189 占比</th><th>V189 vs V188</th></tr>
+
+
+<tr>
+<td><strong>前区0个</strong></td>
+<td>4103</td>
+<td>43.84%</td>
+<td>4243</td>
+<td>45.33%</td>
+<td><span style="color:#2ecc71">+140</span></td>
+</tr>
+
+
+<tr>
+<td><strong>前区1个</strong></td>
+<td>3984</td>
+<td>42.56%</td>
+<td>3804</td>
+<td>40.64%</td>
+<td><span style="color:#e74c3c">-180</span></td>
+</tr>
+
+
+<tr>
+<td><strong>前区2个</strong></td>
+<td>1134</td>
+<td>12.12%</td>
+<td>1157</td>
+<td>12.36%</td>
+<td><span style="color:#2ecc71">+23</span></td>
+</tr>
+
+
+<tr>
+<td><strong>前区3个</strong></td>
+<td>132</td>
+<td>1.41%</td>
+<td>137</td>
+<td>1.46%</td>
+<td><span style="color:#2ecc71">+5</span></td>
+</tr>
+
+
+<tr>
+<td><strong>前区4个</strong></td>
+<td>5</td>
+<td>0.05%</td>
+<td>19</td>
+<td>0.20%</td>
+<td><span style="color:#2ecc71">+14</span></td>
+</tr>
+
+
+<tr>
+<td><strong>前区5个</strong></td>
+<td>2</td>
+<td>0.02%</td>
+<td>0</td>
+<td>0.00%</td>
+<td><span style="color:#e74c3c">-2</span></td>
+</tr>
+
+</table>
+
+<h3 style="margin-top:20px">奖项分布对比</h3>
+<table>
+<tr><th>奖项</th><th>V188 注数</th><th>V189 注数</th><th>变化</th></tr>
+
+
+<tr>
+<td><span class="badge" style="background:#e74c3c">二等奖</span></td>
+<td>2</td>
+<td>0</td>
+<td><span style="color:#e74c3c">-2</span></td>
+</tr>
+
+
+<tr>
+<td><span class="badge" style="background:#f1c40f">五等奖</span></td>
+<td>0</td>
+<td>9</td>
+<td><span style="color:#2ecc71">+9</span></td>
+</tr>
+
+
+<tr>
+<td><span class="badge" style="background:#2ecc71">六等奖</span></td>
+<td>0</td>
+<td>2</td>
+<td><span style="color:#2ecc71">+2</span></td>
+</tr>
+
+
+<tr>
+<td><span class="badge" style="background:#1abc9c">七等奖</span></td>
+<td>5</td>
+<td>10</td>
+<td><span style="color:#2ecc71">+5</span></td>
+</tr>
+
+
+<tr>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>63</td>
+<td>55</td>
+<td><span style="color:#e74c3c">-8</span></td>
+</tr>
+
+
+<tr>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>579</td>
+<td>561</td>
+<td><span style="color:#e74c3c">-18</span></td>
+</tr>
+
+</table>
+
+<div class="grid-2" style="margin-top:15px">
+<div class="card blue">
+<div class="num">156 vs 139</div>
+<div class="label">前区3+命中注数对比 (V189 vs V188) — V189提升 17 注</div>
+</div>
+<div class="card purple">
+<div class="num">19 vs 7</div>
+<div class="label">前区4+命中注数对比 (V189 vs V188) — V189提升 12 注</div>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<h2>国学分析 — 体用生克·用神系统</h2>
+
+
+<div class="grid-2">
+<div>
+<h3>卦象分布 (Top 10)</h3>
+<table>
+<tr><th>卦象</th><th>出现次数</th><th>占比</th></tr>
+
+
+<tr><td><strong>火山旅</strong></td><td>25</td><td>13.9%</td></tr>
+
+
+<tr><td><strong>风天小畜</strong></td><td>24</td><td>13.3%</td></tr>
+
+
+<tr><td><strong>泽水困</strong></td><td>23</td><td>12.8%</td></tr>
+
+
+<tr><td><strong>天风姤</strong></td><td>23</td><td>12.8%</td></tr>
+
+
+<tr><td><strong>雷地豫</strong></td><td>22</td><td>12.2%</td></tr>
+
+
+<tr><td><strong>水泽节</strong></td><td>22</td><td>12.2%</td></tr>
+
+
+<tr><td><strong>山火贲</strong></td><td>21</td><td>11.7%</td></tr>
+
+
+<tr><td><strong>地雷复</strong></td><td>20</td><td>11.1%</td></tr>
+
+</table></div>
+<div>
+<h3>用神分布</h3>
+<table><tr><th>用神五行</th><th>次数</th><th>占比</th></tr>
+<tr><td><strong>土</strong></td><td>88</td><td>48.9%</td></tr>
+<tr><td><strong>木</strong></td><td>47</td><td>26.1%</td></tr>
+<tr><td><strong>水</strong></td><td>45</td><td>25.0%</td></tr>
+</table>
+<h3 style="margin-top:15px">体用生克关系分布</h3>
+<table><tr><th>体用关系</th><th>次数</th><th>占比</th></tr>
+<tr><td><strong>生</strong></td><td>48</td><td>26.7%</td></tr>
+<tr><td><strong>克</strong></td><td>45</td><td>25.0%</td></tr>
+<tr><td><strong>被克</strong></td><td>44</td><td>24.4%</td></tr>
+<tr><td><strong>被生</strong></td><td>43</td><td>23.9%</td></tr>
+</table></div></div>
+
+<div class="grid-2" style="margin-top:20px">
+<div class="hexagram-box">
+<div class="gua-name">火山旅 → 火地晋</div>
+<div class="detail">本卦: 火山旅 | 变卦: 火地晋 | 动爻: 体用生克</div>
+<div class="detail" style="margin-top:8px">
+<span class="wx">体</span> <span class="wx">用</span> <span class="wx">变</span>
+</div>
+</div>
+<div class="yong-shen-box">
+<div class="ys">土</div>
+<div class="rel">用神: 土 | 原神: 火</div>
+<div class="rel" style="margin-top:6px">体用关系: 生</div>
+<div class="rel" style="font-size:0.85em;color:#888;margin-top:8px">
+体生用 — 体卦生扶用卦，用神得力，宜进攻
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<h2>每期详细数据 (前区命中·后区命中·奖项)</h2>
+<p style="color:#666;margin-bottom:12px;font-size:0.9em">展示 V189 回测中各期最佳命中情况</p>
+<table>
+<tr>
+<th>期号</th><th>日期</th><th>实际前区</th><th>实际后区</th>
+<th>最佳前区命中</th><th>最佳后区命中</th><th>前区3+</th><th>后区2</th>
+<th>最佳奖项</th><th>总前区命中</th><th>总后区命中</th><th>卦象</th><th>用神</th>
+</tr>
+
+
+<tr>
+<td><strong>26026</strong></td>
+<td>2026-03-14</td>
+<td style="font-size:0.85em">10 11 22 26 32</td>
+<td style="font-size:0.85em">01 08</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>19</td>
+<td>16</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26027</strong></td>
+<td>2026-03-16</td>
+<td style="font-size:0.85em">09 10 11 12 16</td>
+<td style="font-size:0.85em">01 11</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>57</td>
+<td>10</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26028</strong></td>
+<td>2026-03-18</td>
+<td style="font-size:0.85em">15 27 29 30 34</td>
+<td style="font-size:0.85em">01 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>34</td>
+<td>12</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26029</strong></td>
+<td>2026-03-21</td>
+<td style="font-size:0.85em">03 05 17 33 35</td>
+<td style="font-size:0.85em">05 07</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>16</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26030</strong></td>
+<td>2026-03-23</td>
+<td style="font-size:0.85em">02 13 22 28 34</td>
+<td style="font-size:0.85em">05 12</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>20</td>
+<td>28</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26031</strong></td>
+<td>2026-03-25</td>
+<td style="font-size:0.85em">06 08 22 29 34</td>
+<td style="font-size:0.85em">05 07</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>51</td>
+<td>22</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26032</strong></td>
+<td>2026-03-28</td>
+<td style="font-size:0.85em">03 04 19 26 32</td>
+<td style="font-size:0.85em">01 12</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>29</td>
+<td>25</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26033</strong></td>
+<td>2026-03-30</td>
+<td style="font-size:0.85em">03 05 07 09 18</td>
+<td style="font-size:0.85em">02 10</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>77</td>
+<td>8</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26034</strong></td>
+<td>2026-04-01</td>
+<td style="font-size:0.85em">11 12 25 26 27</td>
+<td style="font-size:0.85em">08 11</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>39</td>
+<td>10</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26035</strong></td>
+<td>2026-04-04</td>
+<td style="font-size:0.85em">02 22 30 33 34</td>
+<td style="font-size:0.85em">08 12</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>35</td>
+<td>18</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26036</strong></td>
+<td>2026-04-06</td>
+<td style="font-size:0.85em">04 07 16 26 32</td>
+<td style="font-size:0.85em">05 08</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>54</td>
+<td>12</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26037</strong></td>
+<td>2026-04-08</td>
+<td style="font-size:0.85em">07 12 13 28 32</td>
+<td style="font-size:0.85em">06 08</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>11</td>
+<td>12</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26038</strong></td>
+<td>2026-04-11</td>
+<td style="font-size:0.85em">08 17 21 33 35</td>
+<td style="font-size:0.85em">06 07</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>17</td>
+<td>22</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26039</strong></td>
+<td>2026-04-13</td>
+<td style="font-size:0.85em">09 11 20 26 27</td>
+<td style="font-size:0.85em">06 09</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>30</td>
+<td>16</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26040</strong></td>
+<td>2026-04-15</td>
+<td style="font-size:0.85em">06 12 13 21 34</td>
+<td style="font-size:0.85em">08 09</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>42</td>
+<td>20</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26041</strong></td>
+<td>2026-04-18</td>
+<td style="font-size:0.85em">24 25 27 29 34</td>
+<td style="font-size:0.85em">02 06</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>37</td>
+<td>23</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26042</strong></td>
+<td>2026-04-20</td>
+<td style="font-size:0.85em">02 07 13 19 24</td>
+<td style="font-size:0.85em">03 08</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>38</td>
+<td>14</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26043</strong></td>
+<td>2026-04-22</td>
+<td style="font-size:0.85em">08 12 14 19 22</td>
+<td style="font-size:0.85em">11 12</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#2ecc71">六等奖</span></td>
+<td>9</td>
+<td>26</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26044</strong></td>
+<td>2026-04-25</td>
+<td style="font-size:0.85em">03 08 22 26 29</td>
+<td style="font-size:0.85em">07 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>45</td>
+<td>8</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26045</strong></td>
+<td>2026-04-27</td>
+<td style="font-size:0.85em">01 15 21 26 33</td>
+<td style="font-size:0.85em">04 07</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>65</td>
+<td>13</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26046</strong></td>
+<td>2026-04-29</td>
+<td style="font-size:0.85em">01 13 18 27 33</td>
+<td style="font-size:0.85em">04 07</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>24</td>
+<td>23</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26047</strong></td>
+<td>2026-05-02</td>
+<td style="font-size:0.85em">09 20 21 23 28</td>
+<td style="font-size:0.85em">06 11</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>19</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26048</strong></td>
+<td>2026-05-04</td>
+<td style="font-size:0.85em">11 17 20 23 35</td>
+<td style="font-size:0.85em">01 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>34</td>
+<td>9</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26049</strong></td>
+<td>2026-05-06</td>
+<td style="font-size:0.85em">01 06 14 15 17</td>
+<td style="font-size:0.85em">02 03</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>23</td>
+<td>21</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26050</strong></td>
+<td>2026-05-09</td>
+<td style="font-size:0.85em">06 10 14 23 33</td>
+<td style="font-size:0.85em">08 10</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>29</td>
+<td>4</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26051</strong></td>
+<td>2026-05-11</td>
+<td style="font-size:0.85em">13 18 28 32 33</td>
+<td style="font-size:0.85em">02 11</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>21</td>
+<td>8</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26052</strong></td>
+<td>2026-05-13</td>
+<td style="font-size:0.85em">02 03 20 28 33</td>
+<td style="font-size:0.85em">02 12</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>31</td>
+<td>16</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26053</strong></td>
+<td>2026-05-16</td>
+<td style="font-size:0.85em">02 09 14 20 31</td>
+<td style="font-size:0.85em">05 09</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>20</td>
+<td>22</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26054</strong></td>
+<td>2026-05-18</td>
+<td style="font-size:0.85em">02 06 14 22 24</td>
+<td style="font-size:0.85em">08 11</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>38</td>
+<td>15</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26055</strong></td>
+<td>2026-05-20</td>
+<td style="font-size:0.85em">09 10 20 33 35</td>
+<td style="font-size:0.85em">04 11</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>43</td>
+<td>17</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26056</strong></td>
+<td>2026-05-23</td>
+<td style="font-size:0.85em">06 07 18 21 30</td>
+<td style="font-size:0.85em">01 05</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>20</td>
+<td>14</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26057</strong></td>
+<td>2026-05-25</td>
+<td style="font-size:0.85em">23 25 26 27 34</td>
+<td style="font-size:0.85em">04 10</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>59</td>
+<td>11</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26058</strong></td>
+<td>2026-05-27</td>
+<td style="font-size:0.85em">07 12 13 18 34</td>
+<td style="font-size:0.85em">01 05</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>21</td>
+<td>15</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26059</strong></td>
+<td>2026-05-30</td>
+<td style="font-size:0.85em">06 13 17 19 26</td>
+<td style="font-size:0.85em">07 08</td>
+<td><strong>3</strong></td>
+<td><strong>0</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>21</td>
+<td>0</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26060</strong></td>
+<td>2026-06-01</td>
+<td style="font-size:0.85em">22 28 30 31 34</td>
+<td style="font-size:0.85em">01 05</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>18</td>
+<td>23</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26061</strong></td>
+<td>2026-06-03</td>
+<td style="font-size:0.85em">10 12 26 31 35</td>
+<td style="font-size:0.85em">02 12</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>46</td>
+<td>14</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26062</strong></td>
+<td>2026-06-06</td>
+<td style="font-size:0.85em">07 15 20 24 29</td>
+<td style="font-size:0.85em">04 10</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>49</td>
+<td>8</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26063</strong></td>
+<td>2026-06-08</td>
+<td style="font-size:0.85em">03 15 20 29 31</td>
+<td style="font-size:0.85em">01 12</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>44</td>
+<td>14</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26064</strong></td>
+<td>2026-06-10</td>
+<td style="font-size:0.85em">03 13 15 17 21</td>
+<td style="font-size:0.85em">02 07</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>28</td>
+<td>22</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26065</strong></td>
+<td>2026-06-13</td>
+<td style="font-size:0.85em">04 11 12 13 25</td>
+<td style="font-size:0.85em">04 08</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>59</td>
+<td>22</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26066</strong></td>
+<td>2026-06-15</td>
+<td style="font-size:0.85em">10 13 19 21 30</td>
+<td style="font-size:0.85em">04 05</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>20</td>
+<td>27</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26067</strong></td>
+<td>2026-06-17</td>
+<td style="font-size:0.85em">06 16 18 19 28</td>
+<td style="font-size:0.85em">07 11</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>30</td>
+<td>24</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26068</strong></td>
+<td>2026-06-20</td>
+<td style="font-size:0.85em">03 11 12 21 22</td>
+<td style="font-size:0.85em">06 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>23</td>
+<td>14</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26069</strong></td>
+<td>2026-06-22</td>
+<td style="font-size:0.85em">12 19 21 24 29</td>
+<td style="font-size:0.85em">03 10</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>38</td>
+<td>14</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26070</strong></td>
+<td>2026-06-24</td>
+<td style="font-size:0.85em">04 05 15 21 32</td>
+<td style="font-size:0.85em">02 11</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>80</td>
+<td>24</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26071</strong></td>
+<td>2026-06-27</td>
+<td style="font-size:0.85em">05 13 22 26 32</td>
+<td style="font-size:0.85em">02 03</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>83</td>
+<td>27</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26072</strong></td>
+<td>2026-06-29</td>
+<td style="font-size:0.85em">01 13 26 29 30</td>
+<td style="font-size:0.85em">09 11</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>25</td>
+<td>13</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26073</strong></td>
+<td>2026-07-01</td>
+<td style="font-size:0.85em">04 10 22 23 33</td>
+<td style="font-size:0.85em">02 12</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>24</td>
+<td>16</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26074</strong></td>
+<td>2026-07-04</td>
+<td style="font-size:0.85em">01 04 10 23 25</td>
+<td style="font-size:0.85em">01 12</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>30</td>
+<td>23</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26075</strong></td>
+<td>2026-07-06</td>
+<td style="font-size:0.85em">01 06 16 18 26</td>
+<td style="font-size:0.85em">04 10</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>70</td>
+<td>25</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26076</strong></td>
+<td>2026-07-08</td>
+<td style="font-size:0.85em">15 20 27 28 35</td>
+<td style="font-size:0.85em">02 11</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>21</td>
+<td>12</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26077</strong></td>
+<td>2026-07-11</td>
+<td style="font-size:0.85em">04 14 19 24 27</td>
+<td style="font-size:0.85em">06 07</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>25</td>
+<td>23</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26078</strong></td>
+<td>2026-07-13</td>
+<td style="font-size:0.85em">02 13 20 25 32</td>
+<td style="font-size:0.85em">08 11</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>25</td>
+<td>21</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26079</strong></td>
+<td>2026-07-15</td>
+<td style="font-size:0.85em">06 08 23 26 27</td>
+<td style="font-size:0.85em">05 12</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>66</td>
+<td>16</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26080</strong></td>
+<td>2026-07-18</td>
+<td style="font-size:0.85em">05 10 15 21 23</td>
+<td style="font-size:0.85em">07 08</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>49</td>
+<td>35</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26081</strong></td>
+<td>2026-07-20</td>
+<td style="font-size:0.85em">08 16 18 24 34</td>
+<td style="font-size:0.85em">09 12</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>17</td>
+<td>25</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>26082</strong></td>
+<td>2026-07-22</td>
+<td style="font-size:0.85em">16 26 27 28 34</td>
+<td style="font-size:0.85em">02 06</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>44</td>
+<td>14</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26083</strong></td>
+<td>2026-07-25</td>
+<td style="font-size:0.85em">14 15 16 23 26</td>
+<td style="font-size:0.85em">07 09</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>13</td>
+<td>30</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>26084</strong></td>
+<td>2026-07-27</td>
+<td style="font-size:0.85em">13 25 30 32 33</td>
+<td style="font-size:0.85em">04 05</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>20</td>
+<td>8</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>26085</strong></td>
+<td>2026-07-29</td>
+<td style="font-size:0.85em">03 04 14 28 31</td>
+<td style="font-size:0.85em">05 07</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>26</td>
+<td>25</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25031</strong></td>
+<td>2025-03-24</td>
+<td style="font-size:0.85em">14 18 20 25 35</td>
+<td style="font-size:0.85em">01 07</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>18</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25032</strong></td>
+<td>2025-03-26</td>
+<td style="font-size:0.85em">12 22 25 27 28</td>
+<td style="font-size:0.85em">01 02</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>22</td>
+<td>22</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25033</strong></td>
+<td>2025-03-29</td>
+<td style="font-size:0.85em">01 02 08 10 33</td>
+<td style="font-size:0.85em">10 12</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>65</td>
+<td>11</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25034</strong></td>
+<td>2025-03-31</td>
+<td style="font-size:0.85em">04 15 22 28 33</td>
+<td style="font-size:0.85em">06 08</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>39</td>
+<td>20</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25035</strong></td>
+<td>2025-04-02</td>
+<td style="font-size:0.85em">22 25 28 29 30</td>
+<td style="font-size:0.85em">04 08</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>19</td>
+<td>24</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25036</strong></td>
+<td>2025-04-05</td>
+<td style="font-size:0.85em">04 07 13 27 30</td>
+<td style="font-size:0.85em">02 06</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>60</td>
+<td>16</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25037</strong></td>
+<td>2025-04-07</td>
+<td style="font-size:0.85em">05 20 23 27 31</td>
+<td style="font-size:0.85em">04 06</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>25</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25038</strong></td>
+<td>2025-04-09</td>
+<td style="font-size:0.85em">07 08 20 26 34</td>
+<td style="font-size:0.85em">08 09</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>34</td>
+<td>4</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25039</strong></td>
+<td>2025-04-12</td>
+<td style="font-size:0.85em">03 07 14 15 19</td>
+<td style="font-size:0.85em">06 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>28</td>
+<td>14</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25040</strong></td>
+<td>2025-04-14</td>
+<td style="font-size:0.85em">02 08 16 31 32</td>
+<td style="font-size:0.85em">04 12</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>31</td>
+<td>26</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25041</strong></td>
+<td>2025-04-16</td>
+<td style="font-size:0.85em">03 04 21 22 27</td>
+<td style="font-size:0.85em">05 11</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>64</td>
+<td>16</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25042</strong></td>
+<td>2025-04-19</td>
+<td style="font-size:0.85em">06 08 11 18 20</td>
+<td style="font-size:0.85em">05 11</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>27</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25043</strong></td>
+<td>2025-04-21</td>
+<td style="font-size:0.85em">03 16 20 21 27</td>
+<td style="font-size:0.85em">09 11</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>38</td>
+<td>17</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25044</strong></td>
+<td>2025-04-23</td>
+<td style="font-size:0.85em">15 17 21 22 26</td>
+<td style="font-size:0.85em">02 08</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>58</td>
+<td>15</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25045</strong></td>
+<td>2025-04-26</td>
+<td style="font-size:0.85em">08 11 21 23 27</td>
+<td style="font-size:0.85em">03 08</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>17</td>
+<td>15</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25046</strong></td>
+<td>2025-04-28</td>
+<td style="font-size:0.85em">04 10 15 20 34</td>
+<td style="font-size:0.85em">04 07</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>27</td>
+<td>13</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25047</strong></td>
+<td>2025-04-30</td>
+<td style="font-size:0.85em">03 10 11 12 21</td>
+<td style="font-size:0.85em">02 03</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>25</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25048</strong></td>
+<td>2025-05-03</td>
+<td style="font-size:0.85em">02 06 17 23 35</td>
+<td style="font-size:0.85em">06 11</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>43</td>
+<td>21</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25049</strong></td>
+<td>2025-05-05</td>
+<td style="font-size:0.85em">09 20 22 29 34</td>
+<td style="font-size:0.85em">03 08</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>13</td>
+<td>21</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25050</strong></td>
+<td>2025-05-07</td>
+<td style="font-size:0.85em">15 18 20 21 34</td>
+<td style="font-size:0.85em">04 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>38</td>
+<td>16</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25051</strong></td>
+<td>2025-05-10</td>
+<td style="font-size:0.85em">02 04 13 29 31</td>
+<td style="font-size:0.85em">05 12</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>41</td>
+<td>20</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25052</strong></td>
+<td>2025-05-12</td>
+<td style="font-size:0.85em">02 04 11 29 30</td>
+<td style="font-size:0.85em">02 08</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>35</td>
+<td>16</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25053</strong></td>
+<td>2025-05-14</td>
+<td style="font-size:0.85em">14 23 29 30 33</td>
+<td style="font-size:0.85em">06 12</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>33</td>
+<td>23</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25054</strong></td>
+<td>2025-05-17</td>
+<td style="font-size:0.85em">03 12 16 21 29</td>
+<td style="font-size:0.85em">01 02</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>16</td>
+<td>14</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25055</strong></td>
+<td>2025-05-19</td>
+<td style="font-size:0.85em">08 10 25 29 30</td>
+<td style="font-size:0.85em">01 02</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>18</td>
+<td>26</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25056</strong></td>
+<td>2025-05-21</td>
+<td style="font-size:0.85em">12 15 28 29 32</td>
+<td style="font-size:0.85em">08 11</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>15</td>
+<td>10</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25057</strong></td>
+<td>2025-05-24</td>
+<td style="font-size:0.85em">09 10 11 12 29</td>
+<td style="font-size:0.85em">01 10</td>
+<td><strong>4</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#f1c40f">五等奖</span></td>
+<td>95</td>
+<td>28</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25058</strong></td>
+<td>2025-05-26</td>
+<td style="font-size:0.85em">06 11 15 21 23</td>
+<td style="font-size:0.85em">01 07</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>71</td>
+<td>14</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25059</strong></td>
+<td>2025-05-28</td>
+<td style="font-size:0.85em">03 09 10 11 26</td>
+<td style="font-size:0.85em">01 02</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>73</td>
+<td>20</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25060</strong></td>
+<td>2025-05-31</td>
+<td style="font-size:0.85em">12 14 19 33 34</td>
+<td style="font-size:0.85em">01 07</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>45</td>
+<td>14</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25061</strong></td>
+<td>2025-06-02</td>
+<td style="font-size:0.85em">02 11 16 23 28</td>
+<td style="font-size:0.85em">05 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>41</td>
+<td>13</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25062</strong></td>
+<td>2025-06-04</td>
+<td style="font-size:0.85em">14 20 27 28 29</td>
+<td style="font-size:0.85em">06 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>21</td>
+<td>12</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25063</strong></td>
+<td>2025-06-07</td>
+<td style="font-size:0.85em">05 18 26 29 32</td>
+<td style="font-size:0.85em">07 10</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>41</td>
+<td>12</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25064</strong></td>
+<td>2025-06-09</td>
+<td style="font-size:0.85em">05 10 18 20 34</td>
+<td style="font-size:0.85em">01 08</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>51</td>
+<td>15</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25065</strong></td>
+<td>2025-06-11</td>
+<td style="font-size:0.85em">07 25 32 33 35</td>
+<td style="font-size:0.85em">04 09</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>17</td>
+<td>11</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25066</strong></td>
+<td>2025-06-14</td>
+<td style="font-size:0.85em">15 18 27 28 34</td>
+<td style="font-size:0.85em">03 06</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>20</td>
+<td>25</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25067</strong></td>
+<td>2025-06-16</td>
+<td style="font-size:0.85em">06 10 12 21 22</td>
+<td style="font-size:0.85em">01 06</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>37</td>
+<td>23</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25068</strong></td>
+<td>2025-06-18</td>
+<td style="font-size:0.85em">01 04 17 20 22</td>
+<td style="font-size:0.85em">04 10</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>31</td>
+<td>10</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25069</strong></td>
+<td>2025-06-21</td>
+<td style="font-size:0.85em">04 06 07 33 34</td>
+<td style="font-size:0.85em">09 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>28</td>
+<td>2</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25070</strong></td>
+<td>2025-06-23</td>
+<td style="font-size:0.85em">08 09 15 20 22</td>
+<td style="font-size:0.85em">04 12</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>61</td>
+<td>10</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25071</strong></td>
+<td>2025-06-25</td>
+<td style="font-size:0.85em">01 08 25 31 33</td>
+<td style="font-size:0.85em">05 11</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>24</td>
+<td>26</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25072</strong></td>
+<td>2025-06-28</td>
+<td style="font-size:0.85em">04 07 15 24 29</td>
+<td style="font-size:0.85em">01 04</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>24</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25073</strong></td>
+<td>2025-06-30</td>
+<td style="font-size:0.85em">01 04 17 33 34</td>
+<td style="font-size:0.85em">03 09</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>24</td>
+<td>15</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25074</strong></td>
+<td>2025-07-02</td>
+<td style="font-size:0.85em">02 11 15 18 21</td>
+<td style="font-size:0.85em">05 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>30</td>
+<td>21</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25075</strong></td>
+<td>2025-07-05</td>
+<td style="font-size:0.85em">08 12 16 19 35</td>
+<td style="font-size:0.85em">06 09</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>43</td>
+<td>14</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25076</strong></td>
+<td>2025-07-07</td>
+<td style="font-size:0.85em">11 18 22 25 29</td>
+<td style="font-size:0.85em">04 12</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>33</td>
+<td>21</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25077</strong></td>
+<td>2025-07-09</td>
+<td style="font-size:0.85em">12 14 16 19 28</td>
+<td style="font-size:0.85em">01 04</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>41</td>
+<td>10</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25078</strong></td>
+<td>2025-07-12</td>
+<td style="font-size:0.85em">07 10 15 21 24</td>
+<td style="font-size:0.85em">05 06</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>26</td>
+<td>26</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25079</strong></td>
+<td>2025-07-14</td>
+<td style="font-size:0.85em">02 14 32 34 35</td>
+<td style="font-size:0.85em">05 11</td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>16</td>
+<td>12</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25080</strong></td>
+<td>2025-07-16</td>
+<td style="font-size:0.85em">09 10 18 22 24</td>
+<td style="font-size:0.85em">03 12</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>24</td>
+<td>12</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25081</strong></td>
+<td>2025-07-19</td>
+<td style="font-size:0.85em">01 04 06 15 18</td>
+<td style="font-size:0.85em">02 03</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>64</td>
+<td>10</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25082</strong></td>
+<td>2025-07-21</td>
+<td style="font-size:0.85em">02 03 04 12 26</td>
+<td style="font-size:0.85em">01 08</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>58</td>
+<td>17</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25083</strong></td>
+<td>2025-07-23</td>
+<td style="font-size:0.85em">12 17 18 20 34</td>
+<td style="font-size:0.85em">02 05</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>23</td>
+<td>15</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25084</strong></td>
+<td>2025-07-26</td>
+<td style="font-size:0.85em">09 11 13 18 29</td>
+<td style="font-size:0.85em">04 11</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>63</td>
+<td>6</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25085</strong></td>
+<td>2025-07-28</td>
+<td style="font-size:0.85em">02 05 09 14 33</td>
+<td style="font-size:0.85em">04 09</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>36</td>
+<td>27</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25086</strong></td>
+<td>2025-07-30</td>
+<td style="font-size:0.85em">02 06 23 24 33</td>
+<td style="font-size:0.85em">01 10</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>26</td>
+<td>21</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25087</strong></td>
+<td>2025-08-02</td>
+<td style="font-size:0.85em">05 13 14 16 20</td>
+<td style="font-size:0.85em">03 08</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>54</td>
+<td>24</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25088</strong></td>
+<td>2025-08-04</td>
+<td style="font-size:0.85em">08 09 10 11 35</td>
+<td style="font-size:0.85em">05 11</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>60</td>
+<td>12</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25089</strong></td>
+<td>2025-08-06</td>
+<td style="font-size:0.85em">02 11 12 32 34</td>
+<td style="font-size:0.85em">03 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>16</td>
+<td>16</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25090</strong></td>
+<td>2025-08-09</td>
+<td style="font-size:0.85em">06 14 19 22 27</td>
+<td style="font-size:0.85em">01 04</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>33</td>
+<td>10</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25091</strong></td>
+<td>2025-08-11</td>
+<td style="font-size:0.85em">01 19 22 25 27</td>
+<td style="font-size:0.85em">03 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>24</td>
+<td>22</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25092</strong></td>
+<td>2025-08-13</td>
+<td style="font-size:0.85em">04 10 17 25 32</td>
+<td style="font-size:0.85em">05 07</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>37</td>
+<td>19</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25093</strong></td>
+<td>2025-08-16</td>
+<td style="font-size:0.85em">01 07 09 16 30</td>
+<td style="font-size:0.85em">02 05</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>24</td>
+<td>12</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25094</strong></td>
+<td>2025-08-18</td>
+<td style="font-size:0.85em">04 09 17 30 33</td>
+<td style="font-size:0.85em">05 09</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>42</td>
+<td>20</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25095</strong></td>
+<td>2025-08-20</td>
+<td style="font-size:0.85em">07 13 14 19 27</td>
+<td style="font-size:0.85em">06 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>22</td>
+<td>12</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25096</strong></td>
+<td>2025-08-23</td>
+<td style="font-size:0.85em">02 11 17 22 24</td>
+<td style="font-size:0.85em">07 09</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>15</td>
+<td>22</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25097</strong></td>
+<td>2025-08-25</td>
+<td style="font-size:0.85em">05 24 25 32 34</td>
+<td style="font-size:0.85em">01 09</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>18</td>
+<td>24</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25098</strong></td>
+<td>2025-08-27</td>
+<td style="font-size:0.85em">01 07 09 10 23</td>
+<td style="font-size:0.85em">10 12</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>48</td>
+<td>25</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25099</strong></td>
+<td>2025-08-30</td>
+<td style="font-size:0.85em">06 12 20 26 31</td>
+<td style="font-size:0.85em">02 04</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>52</td>
+<td>20</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25100</strong></td>
+<td>2025-09-01</td>
+<td style="font-size:0.85em">26 28 32 34 35</td>
+<td style="font-size:0.85em">02 07</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>18</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25101</strong></td>
+<td>2025-09-03</td>
+<td style="font-size:0.85em">05 07 19 26 32</td>
+<td style="font-size:0.85em">08 09</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>37</td>
+<td>2</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25102</strong></td>
+<td>2025-09-06</td>
+<td style="font-size:0.85em">09 10 13 26 28</td>
+<td style="font-size:0.85em">02 04</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>42</td>
+<td>20</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25103</strong></td>
+<td>2025-09-08</td>
+<td style="font-size:0.85em">05 08 19 32 34</td>
+<td style="font-size:0.85em">04 05</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>53</td>
+<td>22</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25104</strong></td>
+<td>2025-09-10</td>
+<td style="font-size:0.85em">02 06 09 22 34</td>
+<td style="font-size:0.85em">02 08</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>42</td>
+<td>14</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25105</strong></td>
+<td>2025-09-13</td>
+<td style="font-size:0.85em">15 16 25 28 34</td>
+<td style="font-size:0.85em">10 12</td>
+<td><strong>4</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#f1c40f">五等奖</span></td>
+<td>55</td>
+<td>10</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25106</strong></td>
+<td>2025-09-15</td>
+<td style="font-size:0.85em">05 06 11 26 29</td>
+<td style="font-size:0.85em">05 10</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>53</td>
+<td>22</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25107</strong></td>
+<td>2025-09-17</td>
+<td style="font-size:0.85em">05 07 08 15 33</td>
+<td style="font-size:0.85em">06 10</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>77</td>
+<td>24</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25108</strong></td>
+<td>2025-09-20</td>
+<td style="font-size:0.85em">14 18 21 24 29</td>
+<td style="font-size:0.85em">03 06</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>10</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25109</strong></td>
+<td>2025-09-22</td>
+<td style="font-size:0.85em">04 08 10 13 26</td>
+<td style="font-size:0.85em">09 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>59</td>
+<td>2</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25110</strong></td>
+<td>2025-09-24</td>
+<td style="font-size:0.85em">01 15 22 30 31</td>
+<td style="font-size:0.85em">02 08</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>14</td>
+<td>19</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25111</strong></td>
+<td>2025-09-27</td>
+<td style="font-size:0.85em">02 09 14 21 26</td>
+<td style="font-size:0.85em">02 12</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>35</td>
+<td>25</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25112</strong></td>
+<td>2025-09-29</td>
+<td style="font-size:0.85em">03 04 21 23 24</td>
+<td style="font-size:0.85em">09 12</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>32</td>
+<td>12</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25113</strong></td>
+<td>2025-10-06</td>
+<td style="font-size:0.85em">01 14 18 28 35</td>
+<td style="font-size:0.85em">02 03</td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>23</td>
+<td>12</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25114</strong></td>
+<td>2025-10-08</td>
+<td style="font-size:0.85em">03 08 09 12 16</td>
+<td style="font-size:0.85em">01 05</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>29</td>
+<td>18</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25115</strong></td>
+<td>2025-10-11</td>
+<td style="font-size:0.85em">03 12 14 21 35</td>
+<td style="font-size:0.85em">01 05</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>20</td>
+<td>19</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25116</strong></td>
+<td>2025-10-13</td>
+<td style="font-size:0.85em">02 06 16 22 29</td>
+<td style="font-size:0.85em">08 12</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>53</td>
+<td>14</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25117</strong></td>
+<td>2025-10-15</td>
+<td style="font-size:0.85em">05 10 18 21 29</td>
+<td style="font-size:0.85em">05 07</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>65</td>
+<td>15</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25118</strong></td>
+<td>2025-10-18</td>
+<td style="font-size:0.85em">02 08 09 12 21</td>
+<td style="font-size:0.85em">04 05</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>86</td>
+<td>16</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25119</strong></td>
+<td>2025-10-20</td>
+<td style="font-size:0.85em">08 15 27 29 31</td>
+<td style="font-size:0.85em">01 07</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>37</td>
+<td>13</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25120</strong></td>
+<td>2025-10-22</td>
+<td style="font-size:0.85em">11 13 22 26 35</td>
+<td style="font-size:0.85em">02 08</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>28</td>
+<td>14</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25121</strong></td>
+<td>2025-10-25</td>
+<td style="font-size:0.85em">02 03 08 13 21</td>
+<td style="font-size:0.85em">07 12</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>27</td>
+<td>15</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25122</strong></td>
+<td>2025-10-27</td>
+<td style="font-size:0.85em">02 03 06 16 17</td>
+<td style="font-size:0.85em">04 05</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>23</td>
+<td>6</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25123</strong></td>
+<td>2025-10-29</td>
+<td style="font-size:0.85em">08 13 24 25 31</td>
+<td style="font-size:0.85em">04 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>18</td>
+<td>19</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25124</strong></td>
+<td>2025-11-01</td>
+<td style="font-size:0.85em">06 09 14 26 27</td>
+<td style="font-size:0.85em">08 09</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>25</td>
+<td>13</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25125</strong></td>
+<td>2025-11-03</td>
+<td style="font-size:0.85em">10 11 13 19 35</td>
+<td style="font-size:0.85em">04 11</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>42</td>
+<td>23</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25126</strong></td>
+<td>2025-11-05</td>
+<td style="font-size:0.85em">01 08 18 27 30</td>
+<td style="font-size:0.85em">06 07</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>30</td>
+<td>16</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25127</strong></td>
+<td>2025-11-08</td>
+<td style="font-size:0.85em">04 05 19 28 29</td>
+<td style="font-size:0.85em">05 08</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>62</td>
+<td>19</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25128</strong></td>
+<td>2025-11-10</td>
+<td style="font-size:0.85em">03 06 26 30 33</td>
+<td style="font-size:0.85em">11 12</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>35</td>
+<td>24</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25129</strong></td>
+<td>2025-11-12</td>
+<td style="font-size:0.85em">03 09 14 28 35</td>
+<td style="font-size:0.85em">02 04</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>19</td>
+<td>12</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25130</strong></td>
+<td>2025-11-15</td>
+<td style="font-size:0.85em">01 13 16 27 29</td>
+<td style="font-size:0.85em">02 11</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>20</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25131</strong></td>
+<td>2025-11-17</td>
+<td style="font-size:0.85em">03 08 25 29 32</td>
+<td style="font-size:0.85em">09 12</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>37</td>
+<td>22</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25132</strong></td>
+<td>2025-11-19</td>
+<td style="font-size:0.85em">03 04 21 23 24</td>
+<td style="font-size:0.85em">09 12</td>
+<td><strong>4</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#f1c40f">五等奖</span></td>
+<td>41</td>
+<td>27</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25133</strong></td>
+<td>2025-11-22</td>
+<td style="font-size:0.85em">04 11 23 27 35</td>
+<td style="font-size:0.85em">07 11</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>18</td>
+<td>19</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25134</strong></td>
+<td>2025-11-24</td>
+<td style="font-size:0.85em">07 12 18 27 33</td>
+<td style="font-size:0.85em">09 10</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>24</td>
+<td>20</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25135</strong></td>
+<td>2025-11-26</td>
+<td style="font-size:0.85em">02 10 16 28 32</td>
+<td style="font-size:0.85em">01 07</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>46</td>
+<td>20</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25136</strong></td>
+<td>2025-11-29</td>
+<td style="font-size:0.85em">07 11 15 16 23</td>
+<td style="font-size:0.85em">09 11</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#2ecc71">六等奖</span></td>
+<td>29</td>
+<td>22</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25137</strong></td>
+<td>2025-12-01</td>
+<td style="font-size:0.85em">07 08 09 11 22</td>
+<td style="font-size:0.85em">05 11</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>39</td>
+<td>30</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25138</strong></td>
+<td>2025-12-03</td>
+<td style="font-size:0.85em">01 03 19 21 23</td>
+<td style="font-size:0.85em">07 11</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>19</td>
+<td>22</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25139</strong></td>
+<td>2025-12-06</td>
+<td style="font-size:0.85em">08 18 22 30 35</td>
+<td style="font-size:0.85em">01 04</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>15</td>
+<td>21</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25140</strong></td>
+<td>2025-12-08</td>
+<td style="font-size:0.85em">04 05 13 18 34</td>
+<td style="font-size:0.85em">02 08</td>
+<td><strong>3</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>36</td>
+<td>18</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25141</strong></td>
+<td>2025-12-10</td>
+<td style="font-size:0.85em">04 09 24 28 29</td>
+<td style="font-size:0.85em">02 10</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#999">无奖</span></td>
+<td>41</td>
+<td>10</td>
+<td>山火贲</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25142</strong></td>
+<td>2025-12-13</td>
+<td style="font-size:0.85em">09 10 14 27 29</td>
+<td style="font-size:0.85em">02 09</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>50</td>
+<td>24</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25143</strong></td>
+<td>2025-12-15</td>
+<td style="font-size:0.85em">03 04 18 24 29</td>
+<td style="font-size:0.85em">07 12</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>38</td>
+<td>16</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25144</strong></td>
+<td>2025-12-17</td>
+<td style="font-size:0.85em">02 05 13 15 28</td>
+<td style="font-size:0.85em">05 08</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>28</td>
+<td>16</td>
+<td>水泽节</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25145</strong></td>
+<td>2025-12-20</td>
+<td style="font-size:0.85em">05 07 20 22 25</td>
+<td style="font-size:0.85em">04 05</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#3498db">八等奖</span></td>
+<td>36</td>
+<td>26</td>
+<td>天风姤</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25146</strong></td>
+<td>2025-12-22</td>
+<td style="font-size:0.85em">06 11 13 16 22</td>
+<td style="font-size:0.85em">02 03</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>59</td>
+<td>23</td>
+<td>火山旅</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25147</strong></td>
+<td>2025-12-24</td>
+<td style="font-size:0.85em">06 16 21 25 33</td>
+<td style="font-size:0.85em">07 08</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>38</td>
+<td>4</td>
+<td>风天小畜</td>
+<td>木</td>
+</tr>
+
+
+<tr>
+<td><strong>25148</strong></td>
+<td>2025-12-27</td>
+<td style="font-size:0.85em">03 04 14 30 32</td>
+<td style="font-size:0.85em">08 12</td>
+<td><strong>2</strong></td>
+<td><strong>1</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>27</td>
+<td>13</td>
+<td>地雷复</td>
+<td>土</td>
+</tr>
+
+
+<tr>
+<td><strong>25149</strong></td>
+<td>2025-12-29</td>
+<td style="font-size:0.85em">24 26 30 31 32</td>
+<td style="font-size:0.85em">05 12</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>28</td>
+<td>22</td>
+<td>泽水困</td>
+<td>水</td>
+</tr>
+
+
+<tr>
+<td><strong>25150</strong></td>
+<td>2025-12-31</td>
+<td style="font-size:0.85em">13 14 15 28 31</td>
+<td style="font-size:0.85em">01 05</td>
+<td><strong>2</strong></td>
+<td><strong>2</strong></td>
+<td><span class="badge badge-fail">否</span></td>
+<td><span class="badge badge-ok">是</span></td>
+<td><span class="badge" style="background:#9b59b6">九等奖</span></td>
+<td>47</td>
+<td>23</td>
+<td>雷地豫</td>
+<td>土</td>
+</tr>
+
+</table></div>
+
+<div class="section">
+<h2>偏差分析</h2>
+<div class="grid-2">
+
+
+<div class="card green">
+<div class="num">48</div>
+<div class="label">V189 前区命中提升期数</div>
+</div>
+<div class="card orange">
+<div class="num">36</div>
+<div class="label">V189 前区命中下降期数</div>
+</div>
+<div class="card blue">
+<div class="num">96</div>
+<div class="label">持平期数</div>
+</div>
+<div class="card purple">
+<div class="num">+0.0833</div>
+<div class="label">平均前区命中偏差 (V189-V188)</div>
+</div>
+
+</div>
+
+<h3 style="margin-top:20px">前区命中偏差分布 (V189 - V188)</h3>
+<table>
+<tr><th>偏差值</th><th>期数</th><th>占比</th></tr>
+
+
+<tr>
+<td><strong style="color:#e74c3c">-2</strong></td>
+<td>2</td>
+<td>1.1%</td>
+</tr>
+
+
+<tr>
+<td><strong style="color:#e74c3c">-1</strong></td>
+<td>34</td>
+<td>18.9%</td>
+</tr>
+
+
+<tr>
+<td><strong style="color:#3498db">+0</strong></td>
+<td>96</td>
+<td>53.3%</td>
+</tr>
+
+
+<tr>
+<td><strong style="color:#2ecc71">+1</strong></td>
+<td>43</td>
+<td>23.9%</td>
+</tr>
+
+
+<tr>
+<td><strong style="color:#2ecc71">+2</strong></td>
+<td>5</td>
+<td>2.8%</td>
+</tr>
+
+</table>
+
+<h3 style="margin-top:20px">偏差趋势分析</h3>
+<div class="grid-2">
+<div class="card blue">
+<div class="num">
++17
+</div>
+<div class="label">前区3+注数变化</div>
+</div>
+<div class="card purple">
+<div class="num">
++12
+</div>
+<div class="label">前区4+注数变化</div>
+</div>
+</div>
+</div>
+
+
+<div class="section">
+<h2>下一期预测 (26086期 · 2026-08-01)</h2>
+
+
+<div class="grid-2" style="margin-bottom:20px">
+<div class="hexagram-box">
+<div class="gua-name">火山旅 → 火地晋</div>
+<div class="detail">本卦: 火山旅 | 变卦: 火地晋</div>
+</div>
+<div class="yong-shen-box">
+<div class="ys">土</div>
+<div class="rel">用神: 土 | 原神: 火</div>
+<div class="rel">体用关系: 生</div>
+</div>
+</div>
+
+<h3>推荐5注号码</h3>
+
+<div class="prediction-card">
+<div><strong>第1注</strong> | 策略: V189-A1</div>
+<div style="margin-top:8px">
+<span class="num-big">01</span> <span class="num-big">02</span> <span class="num-big">03</span> <span class="num-big">04</span> <span class="num-big">05</span> | 后区: <span class="num-big" style="background:rgba(233,69,96,0.3)">06</span> <span class="num-big" style="background:rgba(233,69,96,0.3)">07</span>
+</div>
+</div>
+
+
+<div class="prediction-card">
+<div><strong>第2注</strong> | 策略: V189-A2</div>
+<div style="margin-top:8px">
+<span class="num-big">02</span> <span class="num-big">05</span> <span class="num-big">08</span> <span class="num-big">12</span> <span class="num-big">13</span> | 后区: <span class="num-big" style="background:rgba(233,69,96,0.3)">06</span> <span class="num-big" style="background:rgba(233,69,96,0.3)">08</span>
+</div>
+</div>
+
+
+<div class="prediction-card">
+<div><strong>第3注</strong> | 策略: V189-A3</div>
+<div style="margin-top:8px">
+<span class="num-big">04</span> <span class="num-big">05</span> <span class="num-big">06</span> <span class="num-big">15</span> <span class="num-big">21</span> | 后区: <span class="num-big" style="background:rgba(233,69,96,0.3)">03</span> <span class="num-big" style="background:rgba(233,69,96,0.3)">06</span>
+</div>
+</div>
+
+
+<div class="prediction-card">
+<div><strong>第4注</strong> | 策略: V189-A4</div>
+<div style="margin-top:8px">
+<span class="num-big">03</span> <span class="num-big">04</span> <span class="num-big">05</span> <span class="num-big">10</span> <span class="num-big">17</span> | 后区: <span class="num-big" style="background:rgba(233,69,96,0.3)">03</span> <span class="num-big" style="background:rgba(233,69,96,0.3)">07</span>
+</div>
+</div>
+
+
+<div class="prediction-card">
+<div><strong>第5注</strong> | 策略: V189-A5</div>
+<div style="margin-top:8px">
+<span class="num-big">01</span> <span class="num-big">02</span> <span class="num-big">03</span> <span class="num-big">04</span> <span class="num-big">05</span> | 后区: <span class="num-big" style="background:rgba(233,69,96,0.3)">06</span> <span class="num-big" style="background:rgba(233,69,96,0.3)">08</span>
+</div>
+</div>
+
+
+</div>
+</div>
+</body>
+</html>

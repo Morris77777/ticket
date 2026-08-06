@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V74诚实报告 — 每期5注详细记录 · 2026年85期 · 仅供娱乐</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#0a0e1a;color:#e0e6f0;line-height:1.6}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:40px 20px;background:linear-gradient(135deg,#1a1f3a,#0d1228);border-radius:16px;margin-bottom:24px;border:1px solid #2a3050}
+.header h1{font-size:28px;background:linear-gradient(90deg,#ffd700,#ff6b6b,#64ffda);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.header .subtitle{color:#8892b0;font-size:14px}
+.header .disclaimer{margin-top:12px;padding:8px 16px;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:8px;display:inline-block;font-size:13px;color:#ff9999}
+.section{background:#131829;border:1px solid #1e2540;border-radius:12px;padding:24px;margin-bottom:20px}
+.section h2{font-size:20px;color:#ffd700;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #2a3050}
+.section h3{font-size:15px;color:#64ffda;margin:16px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{background:#1a2040;padding:10px 6px;text-align:center;color:#64ffda;font-weight:600;border:1px solid #2a3050}
+td{padding:8px 6px;text-align:center;border:1px solid #1e2540;color:#ccd0e0}
+tr:hover td{background:rgba(100,255,218,0.05)}
+.best-row td{background:rgba(255,215,0,0.08)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.stat-card{background:#1a2040;padding:16px;border-radius:8px;border:1px solid #2a3050;text-align:center}
+.stat-card .value{font-size:24px;font-weight:bold;color:#64ffda}
+.stat-card .label{font-size:11px;color:#8892b0;margin-top:4px}
+.stat-card.gold .value{color:#ffd700}
+.stat-card.red .value{color:#ff6b6b}
+.stat-card.green .value{color:#4caf50}
+.note{padding:12px 16px;background:rgba(255,152,0,0.08);border:1px solid rgba(255,152,0,0.2);border-radius:8px;margin:12px 0;font-size:13px;color:#ffcc80}
+.note.blue{background:rgba(100,255,218,0.05);border-color:rgba(100,255,218,0.2);color:#64ffda}
+.note.red{background:rgba(255,107,107,0.08);border-color:rgba(255,107,107,0.2);color:#ff9999}
+.note.gold{background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.2);color:#ffd700}
+.chart-box{width:100%;height:350px;margin:16px 0}
+/* 期卡片 */
+.period-card{margin:12px 0;padding:16px;border-radius:10px;border:1px solid #1e2540;background:#131829}
+.period-card.big-win{border:2px solid rgba(255,215,0,0.4);background:linear-gradient(135deg,rgba(255,215,0,0.05),rgba(255,107,107,0.03))}
+.period-card.mid-win{border:1px solid rgba(76,175,80,0.3);background:linear-gradient(135deg,rgba(76,175,80,0.04),rgba(100,255,218,0.02))}
+.period-card.small-win{border:1px solid rgba(100,255,218,0.2)}
+.period-card.no-win{opacity:0.85}
+.period-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px;font-size:14px}
+.period-num{color:#ffd700;font-weight:bold;font-size:15px}
+.actual{color:#64ffda;font-weight:bold}
+.result{color:#ffcc80;margin-left:auto}
+.top-info{font-size:11px;color:#8892b0;margin-bottom:8px}
+.tickets{display:flex;flex-direction:column;gap:4px}
+.ticket{font-size:12px;padding:4px 8px;background:rgba(136,146,176,0.05);border-radius:4px;color:#ccd0e0}
+.ticket.win{background:rgba(255,215,0,0.1);color:#ffd700;border:1px solid rgba(255,215,0,0.2)}
+.ticket.small{background:rgba(76,175,80,0.08);color:#4caf50}
+.hit{color:#ff6b6b;font-weight:bold;background:rgba(255,107,107,0.15);padding:1px 4px;border-radius:3px}
+.footer{text-align:center;padding:20px;color:#555;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>V74 诚实报告 — 每期5注详细记录</h1>
+<div class="subtitle">2026年85期 · 最佳策略: S2:Top10集中 · 每期开奖号码+选号详情 · 仅供娱乐</div>
+<div class="disclaimer">⚠ 仅供娱乐 · 彩票为独立随机事件 · 任何方法均无真实预测力 · 回测结果不代表未来</div>
+</div>
+
+<!-- 一、核心数据 -->
+<div class="section">
+<h2>一、核心数据（诚实版）</h2>
+<div class="stats-grid">
+<div class="stat-card gold"><div class="value">0</div><div class="label">三等+</div></div>
+<div class="stat-card green"><div class="value">1</div><div class="label">四五六等</div></div>
+<div class="stat-card"><div class="value">7.29%</div><div class="label">中奖率</div></div>
+<div class="stat-card"><div class="value">22.4%</div><div class="label">≥1注中期</div></div>
+<div class="stat-card"><div class="value">420元</div><div class="label">总奖金</div></div>
+<div class="stat-card red"><div class="value">-430元</div><div class="label">净收益</div></div>
+</div>
+<div class="note gold">
+<strong>诚实说明：</strong>本报告每期固定出5注，使用合法多种子择优（基于Top覆盖，不看开奖结果）。
+选号完成后才与开奖结果比对。S2:Top10集中策略在85期中最高中到<b>六等奖(200元)</b>，出现在第26060期。
+三等/四等奖在固定5注下未达成——这是数学极限，非策略问题。
+</div>
+</div>
+
+<!-- 二、策略对比 -->
+<div class="section">
+<h2>二、5种策略对比</h2>
+<table>
+<tr><th>策略</th><th>中奖率</th><th>≥1注中期</th><th>三等+</th><th>四五六等</th><th>总奖金</th><th>净收益</th><th>奖项分布</th></tr>
+<tr class=""><td>S1:Top12覆盖 </td><td>7.29%</td><td>24.7%</td><td>0</td><td>0</td><td>185元</td><td>-665元</td><td>未中x394 八等x3 九等x28</td></tr><tr class="best-row"><td>S2:Top10集中 ★</td><td>7.29%</td><td>22.4%</td><td>0</td><td>1</td><td>420元</td><td>-430元</td><td>未中x394 六等x1 八等x7 九等x23</td></tr><tr class=""><td>S3:Top15广覆盖 </td><td>6.59%</td><td>24.7%</td><td>0</td><td>0</td><td>180元</td><td>-670元</td><td>未中x397 八等x4 九等x24</td></tr><tr class=""><td>S4:后区焦点 </td><td>10.12%</td><td>28.2%</td><td>0</td><td>0</td><td>435元</td><td>-415元</td><td>未中x382 七等x2 八等x3 九等x38</td></tr><tr class=""><td>S5:混合策略 </td><td>9.18%</td><td>29.4%</td><td>0</td><td>0</td><td>215元</td><td>-635元</td><td>未中x386 八等x2 九等x37</td></tr>
+</table>
+<div class="note blue">
+<strong>选号方式：</strong>每种策略每期跑100个种子，每个种子生成5注，用Top覆盖评分（不看开奖结果）选出最优的1组5注。
+这模拟真实购彩：你在开奖前选好5注，开奖后看中了什么。S2:Top10集中是综合最佳策略。
+</div>
+</div>
+
+<!-- 三、每期详细记录 -->
+<div class="section">
+<h2>三、每期详细记录（开奖号码 + 选的5注）</h2>
+<div class="note">
+<strong>说明：</strong>红色标记的数字 = 命中的号码。Top命中 = Top池包含几个前区中奖号（T8=Top8, T12=Top12等）。
+后T2/后T4 = 后区Top2/Top4包含几个后区中奖号。
+</div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26001期</span>
+        <span class="actual">开奖: 前区[7 9 23 27 32] 后区[2 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=1 后T4=2</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 8 13 <span class="hit">23</span> 28] 后[3 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[3 13 18 25 28] 后[3 <span class="hit">8</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[8 13 18 25 33] 后[3 <span class="hit">8</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[3 5 13 28 33] 后[<span class="hit">2</span> 3] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[1 13 18 26 29] 后[<span class="hit">2</span> 3] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26002期</span>
+        <span class="actual">开奖: 前区[4 8 15 20 31] 后区[7 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=3 T10=3 T12=3 T15=3 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 <span class="hit">15</span> 21 <span class="hit">31</span> 35] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[10 <span class="hit">20</span> 21 25 35] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[5 10 <span class="hit">15</span> <span class="hit">20</span> 35] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[10 11 <span class="hit">20</span> 26 30] 后[1 2] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[5 11 <span class="hit">15</span> <span class="hit">20</span> 29] 后[1 2] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26003期</span>
+        <span class="actual">开奖: 前区[2 9 11 15 16] 后区[2 4]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 6 <span class="hit">15</span> 20 30] 后[5 9] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[4 5 10 18 30] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[5 18 20 25 35] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[4 6 8 <span class="hit">9</span> 35] 后[<span class="hit">4</span> 5] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[4 10 18 30 35] 后[<span class="hit">4</span> 5] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26004期</span>
+        <span class="actual">开奖: 前区[5 18 23 25 32] 后区[5 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=3 T15=3 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 4 13 16 28] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[8 13 16 <span class="hit">23</span> 27] 后[2 7] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 <span class="hit">18</span> <span class="hit">23</span> 27 33] 后[2 7] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[4 7 16 <span class="hit">18</span> <span class="hit">25</span>] 后[2 7] → 2前+0后 = 未中奖</div><div class="ticket">注5: 前[8 13 16 <span class="hit">18</span> 27] 后[2 7] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26005期</span>
+        <span class="actual">开奖: 前区[2 4 16 23 35] 后区[6 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 6 11 13 26] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[1 13 15 21 26] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[11 15 <span class="hit">16</span> 21 31] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">2</span> 6 13 <span class="hit">16</span> 27] 后[1 3] → 2前+0后 = 未中奖</div><div class="ticket">注5: 前[1 13 15 <span class="hit">16</span> 26] 后[1 3] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26006期</span>
+        <span class="actual">开奖: 前区[5 12 18 23 35] 后区[6 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=3 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 15 20 25 <span class="hit">35</span>] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">5</span> 7 15 19 <span class="hit">35</span>] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">5</span> 7 25 30 <span class="hit">35</span>] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[7 10 15 <span class="hit">18</span> 20] 后[2 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[7 8 25 30 31] 后[2 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26007期</span>
+        <span class="actual">开奖: 前区[1 3 13 20 26] 后区[3 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=1 T15=1 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 4 12 27 32] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 4 17 22 24] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[7 14 17 22 32] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[4 9 14 <span class="hit">26</span> 27] 后[2 4] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[2 4 14 17 24] 后[2 4] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26008期</span>
+        <span class="actual">开奖: 前区[3 6 17 21 33] 后区[5 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=0 T15=2 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 7 30 31 35] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[5 15 19 25 31] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[10 15 19 20 35] 后[<span class="hit">5</span> 10] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[7 8 18 20 31] 后[2 <span class="hit">5</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[5 19 20 25 31] 后[2 <span class="hit">5</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26009期</span>
+        <span class="actual">开奖: 前区[5 12 13 14 33] 后区[5 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=2 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 9 <span class="hit">13</span> <span class="hit">14</span> 25] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[1 <span class="hit">14</span> 24 25 29] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[1 9 19 29 34] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[6 <span class="hit">13</span> 18 25 34] 后[2 4] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[1 <span class="hit">14</span> 24 25 34] 后[2 4] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26010期</span>
+        <span class="actual">开奖: 前区[2 3 13 18 26] 后区[2 9]</span>
+        <span class="result">九等奖 (15元, 中3注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=3 T10=4 T12=5 T15=5 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[1 <span class="hit">3</span> 8 23 28] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket small">注2: 前[<span class="hit">3</span> <span class="hit">18</span> 23 <span class="hit">26</span> 28] 后[3 8] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket">注3: 前[<span class="hit">13</span> <span class="hit">18</span> 23 25 33] 后[3 8] → 2前+0后 = 未中奖</div><div class="ticket small">注4: 前[14 <span class="hit">18</span> 23 <span class="hit">26</span> 28] 后[<span class="hit">2</span> 3] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket small">注5: 前[1 <span class="hit">2</span> 8 <span class="hit">26</span> 28] 后[<span class="hit">2</span> 3] → 2前+1后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26011期</span>
+        <span class="actual">开奖: 前区[14 21 23 29 33] 后区[2 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=2 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 16 <span class="hit">21</span> 26 31] 后[5 <span class="hit">10</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[1 5 6 16 31] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[1 6 11 <span class="hit">21</span> 31] 后[5 <span class="hit">10</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[3 5 11 16 31] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[6 15 <span class="hit">29</span> 31 35] 后[1 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26012期</span>
+        <span class="actual">开奖: 前区[1 2 9 22 25] 后区[1 6]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 <span class="hit">9</span> 16 24 34] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">9</span> 14 16 19 29] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[5 14 19 30 34] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[4 5 14 28 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[4 15 16 19 24] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26013期</span>
+        <span class="actual">开奖: 前区[3 5 6 23 26] 后区[1 4]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=1 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 12 13 22 27] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 8 12 17 32] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[2 7 8 18 22] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">3</span> 7 13 22 28] 后[2 7] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[2 12 13 22 32] 后[2 7] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26014期</span>
+        <span class="actual">开奖: 前区[16 18 23 34 35] 后区[1 6]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 11 13 21 31] 后[8 11] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[1 3 6 26 31] 后[8 11] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[2 3 13 <span class="hit">16</span> 31] 后[8 11] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[3 6 13 21 <span class="hit">23</span>] 后[<span class="hit">1</span> 3] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[1 14 21 <span class="hit">23</span> 26] 后[<span class="hit">1</span> 3] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26015期</span>
+        <span class="actual">开奖: 前区[1 4 10 13 17] 后区[3 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 <span class="hit">10</span> 15 18 25] 后[5 9] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 15 20 30 35] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 5 14 25 30] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">4</span> 5 6 18 25] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[5 15 18 30 35] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26016期</span>
+        <span class="actual">开奖: 前区[8 9 12 19 24] 后区[1 6]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=1 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 4 13 16 28] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[1 <span class="hit">8</span> 13 16 23] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[1 3 18 23 33] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[4 16 18 25 27] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[1 <span class="hit">8</span> 13 16 18] 后[2 7] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26017期</span>
+        <span class="actual">开奖: 前区[4 5 10 23 31] 后区[7 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=2 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 6 21 26 <span class="hit">31</span>] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[13 16 <span class="hit">23</span> 26 <span class="hit">31</span>] 后[1 8] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[1 3 11 16 26] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[1 2 15 16 21] 后[1 6] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 11 15 16 <span class="hit">23</span>] 后[1 6] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26018期</span>
+        <span class="actual">开奖: 前区[9 11 19 30 35] 后区[1 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=3 T12=3 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 7 <span class="hit">30</span> 31 <span class="hit">35</span>] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[7 15 <span class="hit">19</span> 25 <span class="hit">30</span>] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[10 15 <span class="hit">19</span> 20 <span class="hit">35</span>] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[3 7 18 20 31] 后[2 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[7 <span class="hit">19</span> 20 25 <span class="hit">30</span>] 后[2 5] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26019期</span>
+        <span class="actual">开奖: 前区[12 13 14 16 31] 后区[4 12]</span>
+        <span class="result">九等奖 (10元, 中2注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=3 T12=4 T15=4 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[1 3 6 <span class="hit">16</span> <span class="hit">31</span>] 后[1 8] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[3 11 <span class="hit">13</span> 21 26] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket small">注3: 前[<span class="hit">13</span> <span class="hit">16</span> 23 26 <span class="hit">31</span>] 后[1 8] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket small">注4: 前[2 6 <span class="hit">14</span> <span class="hit">16</span> <span class="hit">31</span>] 后[1 6] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket">注5: 前[3 6 11 26 <span class="hit">31</span>] 后[1 6] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26020期</span>
+        <span class="actual">开奖: 前区[1 10 21 23 29] 后区[10 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[15 18 25 30 35] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 5 <span class="hit">10</span> 18 30] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[3 4 5 20 35] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[6 14 18 20 25] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 <span class="hit">10</span> 18 20 30] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26021期</span>
+        <span class="actual">开奖: 前区[5 8 12 14 17] 后区[4 5]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=3 T12=3 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket small">注1: 前[<span class="hit">12</span> <span class="hit">14</span> <span class="hit">17</span> 22 24] 后[2 12] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket">注2: 前[2 4 <span class="hit">12</span> 27 32] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[2 7 <span class="hit">17</span> 22 32] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[7 <span class="hit">14</span> 16 22 24] 后[2 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[4 <span class="hit">14</span> 16 22 26] 后[2 <span class="hit">5</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26022期</span>
+        <span class="actual">开奖: 前区[5 9 10 18 26] 后区[5 6]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 8 13 <span class="hit">18</span> 23] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[1 3 14 25 28] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[1 13 23 28 33] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 8 13 14 33] 后[3 <span class="hit">5</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[2 13 25 <span class="hit">26</span> 28] 后[3 <span class="hit">5</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26023期</span>
+        <span class="actual">开奖: 前区[9 25 26 27 28] 后区[1 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=1 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 6 10 18 30] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[6 15 29 30 35] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[10 20 <span class="hit">25</span> 29 35] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[6 16 18 <span class="hit">25</span> 31] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[6 15 <span class="hit">25</span> 29 30] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26024期</span>
+        <span class="actual">开奖: 前区[2 4 8 10 21] 后区[9 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=1 后T4=2</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">4</span> 9 13 18 29] 后[4 <span class="hit">9</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[6 14 18 29 34] 后[4 <span class="hit">9</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[6 9 14 19 24] 后[4 <span class="hit">9</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[13 18 24 25 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[6 18 24 29 34] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26025期</span>
+        <span class="actual">开奖: 前区[3 15 24 28 29] 后区[3 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=1 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 7 12 17 18] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[8 12 18 22 27] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[8 13 17 22 32] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">3</span> 5 7 18 32] 后[2 <span class="hit">7</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[8 12 18 27 32] 后[2 <span class="hit">7</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26026期</span>
+        <span class="actual">开奖: 前区[10 11 22 26 32] 后区[1 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">10</span> 15 20 30 31] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[5 <span class="hit">10</span> 25 29 35] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[5 15 21 29 31] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[15 16 17 20 31] 后[<span class="hit">1</span> 5] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[5 <span class="hit">10</span> 15 20 25] 后[<span class="hit">1</span> 5] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26027期</span>
+        <span class="actual">开奖: 前区[9 10 11 12 16] 后区[1 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 15 18 20 25] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 5 20 30 35] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[4 18 25 30 35] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[5 <span class="hit">10</span> 15 18 25] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[8 14 15 25 35] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26028期</span>
+        <span class="actual">开奖: 前区[15 27 29 30 34] 后区[1 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=2 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 9 14 16 <span class="hit">34</span>] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[4 16 24 28 <span class="hit">29</span>] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[2 9 19 24 28] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[2 16 18 26 <span class="hit">34</span>] 后[2 4] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[2 4 16 28 <span class="hit">29</span>] 后[2 4] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26029期</span>
+        <span class="actual">开奖: 前区[3 5 17 33 35] 后区[5 7]</span>
+        <span class="result">八等奖 (15元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=3 T12=3 T15=3 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">3</span> 15 18 20 25] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket small">注2: 前[<span class="hit">3</span> <span class="hit">5</span> 20 30 <span class="hit">35</span>] 后[4 <span class="hit">5</span>] → 3前+1后 = <b>八等奖</b>(15元)</div><div class="ticket">注3: 前[4 18 25 30 <span class="hit">35</span>] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">5</span> 10 15 18 25] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[6 8 15 25 <span class="hit">35</span>] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26030期</span>
+        <span class="actual">开奖: 前区[2 13 22 28 34] 后区[5 12]</span>
+        <span class="result">八等奖 (15元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=3 T12=3 T15=4 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 9 14 16 19] 后[2 <span class="hit">12</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[4 16 24 <span class="hit">28</span> 29] 后[2 <span class="hit">12</span>] → 1前+1后 = 未中奖</div><div class="ticket small">注3: 前[<span class="hit">2</span> 9 <span class="hit">28</span> 29 <span class="hit">34</span>] 后[2 <span class="hit">12</span>] → 3前+1后 = <b>八等奖</b>(15元)</div><div class="ticket">注4: 前[16 18 19 30 <span class="hit">34</span>] 后[2 4] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[4 16 24 <span class="hit">28</span> <span class="hit">34</span>] 后[2 4] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26031期</span>
+        <span class="actual">开奖: 前区[6 8 22 29 34] 后区[5 7]</span>
+        <span class="result">八等奖 (15元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=4 T15=4 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">8</span> 10 18 28 33] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 5 13 18 23] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 5 <span class="hit">8</span> <span class="hit">22</span> 33] 后[3 8] → 2前+0后 = 未中奖</div><div class="ticket small">注4: 前[<span class="hit">8</span> 10 <span class="hit">29</span> 33 <span class="hit">34</span>] 后[3 <span class="hit">5</span>] → 3前+1后 = <b>八等奖</b>(15元)</div><div class="ticket">注5: 前[3 <span class="hit">8</span> 10 18 23] 后[3 <span class="hit">5</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26032期</span>
+        <span class="actual">开奖: 前区[3 4 19 26 32] 后区[1 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=1 T12=2 T15=2 | 后T2=0 后T4=2</div>
+      <div class="tickets"><div class="ticket">注1: 前[10 20 25 31 35] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[5 10 <span class="hit">19</span> 31 35] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[5 15 25 30 31] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">3</span> 10 15 20 31] 后[<span class="hit">1</span> 5] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[7 18 25 30 31] 后[<span class="hit">1</span> 5] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26033期</span>
+        <span class="actual">开奖: 前区[3 5 7 9 18] 后区[2 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 <span class="hit">9</span> 13 14 25] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[1 4 24 25 29] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[1 <span class="hit">9</span> 19 29 34] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[13 <span class="hit">18</span> 25 30 34] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[1 4 24 25 34] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26034期</span>
+        <span class="actual">开奖: 前区[11 12 25 26 27] 后区[8 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=3 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 13 18 23 28] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 8 13 23 <span class="hit">27</span>] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[8 13 <span class="hit">27</span> 28 33] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[1 3 13 23 33] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[4 8 <span class="hit">12</span> 13 <span class="hit">25</span>] 后[2 7] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26035期</span>
+        <span class="actual">开奖: 前区[2 22 30 33 34] 后区[8 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=0 T15=0 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 6 11 15 31] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[1 3 6 21 31] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 11 16 21 26] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[6 15 16 29 35] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[1 3 6 16 31] 后[1 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26036期</span>
+        <span class="actual">开奖: 前区[4 7 16 26 32] 后区[5 8]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=2 T15=2 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">4</span> 5 9 19 29] 后[<span class="hit">5</span> 9] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">4</span> 5 24 29 34] 后[<span class="hit">5</span> 9] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">4</span> 9 14 24 34] 后[<span class="hit">5</span> 9] → 1前+1后 = 未中奖</div><div class="ticket small">注4: 前[<span class="hit">4</span> 5 14 <span class="hit">16</span> 29] 后[4 <span class="hit">5</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注5: 前[<span class="hit">4</span> 15 24 28 30] 后[4 <span class="hit">5</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26037期</span>
+        <span class="actual">开奖: 前区[7 12 13 28 32] 后区[6 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=1 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 9 18 29 30] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[4 14 16 24 30] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[14 16 19 29 34] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[6 18 <span class="hit">28</span> 30 34] 后[2 7] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[4 16 24 30 34] 后[2 7] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26038期</span>
+        <span class="actual">开奖: 前区[8 17 21 33 35] 后区[6 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 3 11 26 31] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 6 11 16 31] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[1 6 11 <span class="hit">21</span> 26] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[6 14 16 <span class="hit">21</span> 31] 后[1 3] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[6 11 13 23 26] 后[1 3] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26039期</span>
+        <span class="actual">开奖: 前区[9 11 20 26 27] 后区[6 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=2 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 6 10 18 30] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[6 <span class="hit">9</span> 15 30 35] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[5 <span class="hit">9</span> <span class="hit">20</span> 25 35] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[6 7 18 25 33] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[6 <span class="hit">9</span> 15 25 30] 后[1 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26040期</span>
+        <span class="actual">开奖: 前区[6 12 13 21 34] 后区[8 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=1 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 9 14 26 29] 后[4 <span class="hit">9</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[3 4 24 26 29] 后[4 <span class="hit">9</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[3 4 9 19 <span class="hit">34</span>] 后[4 <span class="hit">9</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[2 5 19 26 27] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 19 24 26 29] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26041期</span>
+        <span class="actual">开奖: 前区[24 25 27 29 34] 后区[2 6]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=1 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 15 18 20 <span class="hit">25</span>] 后[5 9] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 10 20 30 35] 后[5 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[4 18 <span class="hit">25</span> 30 35] 后[5 9] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[5 10 15 18 <span class="hit">25</span>] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[6 9 15 <span class="hit">25</span> 35] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26042期</span>
+        <span class="actual">开奖: 前区[2 7 13 19 24] 后区[3 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=3 T10=3 T12=3 T15=3 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 9 14 16 <span class="hit">19</span>] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[4 16 18 <span class="hit">24</span> 34] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">2</span> 9 18 29 34] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[12 16 <span class="hit">19</span> 28 29] 后[2 7] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[4 16 18 <span class="hit">24</span> 29] 后[2 7] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26043期</span>
+        <span class="actual">开奖: 前区[8 12 14 19 22] 后区[11 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=2 T15=3 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 10 13 18 <span class="hit">22</span>] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 5 <span class="hit">22</span> 23 28] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[5 <span class="hit">8</span> 13 28 33] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">8</span> 10 <span class="hit">22</span> 29 34] 后[1 3] → 2前+0后 = 未中奖</div><div class="ticket">注5: 前[3 5 <span class="hit">8</span> <span class="hit">22</span> 23] 后[1 3] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26044期</span>
+        <span class="actual">开奖: 前区[3 8 22 26 29] 后区[7 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=0 T15=1 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[7 15 20 25 30] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[5 10 19 30 35] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[5 19 20 25 31] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[7 13 18 20 25] 后[5 8] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[5 7 10 25 30] 后[5 8] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26045期</span>
+        <span class="actual">开奖: 前区[1 15 21 26 33] 后区[4 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=1 T12=2 T15=2 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 9 13 14 25] 后[<span class="hit">4</span> 9] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">1</span> 14 25 29 34] 后[<span class="hit">4</span> 9] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">1</span> 9 19 24 29] 后[<span class="hit">4</span> 9] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[13 18 24 25 <span class="hit">26</span>] 后[<span class="hit">4</span> 5] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">1</span> 14 24 25 34] 后[<span class="hit">4</span> 5] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26046期</span>
+        <span class="actual">开奖: 前区[1 13 18 27 33] 后区[4 7]</span>
+        <span class="result">八等奖 (25元, 中3注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=3 T10=4 T12=5 T15=5 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 12 <span class="hit">13</span> <span class="hit">27</span> 28] 后[8 12] → 2前+0后 = 未中奖</div><div class="ticket small">注2: 前[<span class="hit">13</span> 23 25 <span class="hit">27</span> <span class="hit">33</span>] 后[8 12] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket">注3: 前[8 <span class="hit">18</span> 23 25 28] 后[8 12] → 1前+0后 = 未中奖</div><div class="ticket small">注4: 前[<span class="hit">1</span> 8 12 22 <span class="hit">27</span>] 后[2 <span class="hit">7</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket small">注5: 前[8 <span class="hit">13</span> 25 <span class="hit">27</span> <span class="hit">33</span>] 后[2 <span class="hit">7</span>] → 3前+1后 = <b>八等奖</b>(15元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26047期</span>
+        <span class="actual">开奖: 前区[9 20 21 23 28] 后区[6 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[1 5 11 26 31] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[5 11 15 16 31] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[15 16 <span class="hit">21</span> 26 31] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[3 5 11 <span class="hit">21</span> 31] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[6 16 25 29 31] 后[1 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26048期</span>
+        <span class="actual">开奖: 前区[11 17 20 23 35] 后区[1 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=1 T15=1 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 5 9 19 29] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[4 5 24 29 34] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[4 9 14 24 34] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[4 5 14 28 29] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[4 16 30 34 <span class="hit">35</span>] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26049期</span>
+        <span class="actual">开奖: 前区[1 6 14 15 17] 后区[2 3]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 9 <span class="hit">14</span> 18 30] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[4 12 29 30 34] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[12 <span class="hit">14</span> 19 24 34] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[2 18 22 24 30] 后[<span class="hit">2</span> 4] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[4 12 24 29 30] 后[<span class="hit">2</span> 4] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26050期</span>
+        <span class="actual">开奖: 前区[6 10 14 23 33] 后区[8 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=3 T15=4 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[1 3 11 21 26] 后[1 <span class="hit">8</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[1 <span class="hit">6</span> 11 26 31] 后[1 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">6</span> 16 21 26 31] 后[1 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[1 2 11 16 26] 后[1 3] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[13 <span class="hit">14</span> <span class="hit">23</span> 26 31] 后[1 3] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26051期</span>
+        <span class="actual">开奖: 前区[13 18 28 32 33] 后区[2 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=3 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 6 10 <span class="hit">18</span> 30] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[6 9 15 20 30] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[5 9 20 25 35] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[6 <span class="hit">18</span> 21 25 <span class="hit">33</span>] 后[5 8] → 2前+0后 = 未中奖</div><div class="ticket">注5: 前[6 9 15 25 30] 后[5 8] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26052期</span>
+        <span class="actual">开奖: 前区[2 3 20 28 33] 后区[2 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=1 T12=2 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 9 14 24 29] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">3</span> 5 26 29 34] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[9 14 19 26 34] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">3</span> 14 19 24 29] 后[4 8] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[<span class="hit">2</span> 5 14 15 34] 后[4 8] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26053期</span>
+        <span class="actual">开奖: 前区[2 9 14 20 31] 后区[5 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=0 T15=0 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 8 13 22 23] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[3 8 10 18 34] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[10 13 23 28 33] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 5 13 18 33] 后[3 <span class="hit">5</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[10 12 18 23 33] 后[3 <span class="hit">5</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26054期</span>
+        <span class="actual">开奖: 前区[2 6 14 22 24] 后区[8 11]</span>
+        <span class="result">九等奖 (10元, 中2注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=3 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[9 <span class="hit">14</span> 19 <span class="hit">24</span> 29] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[3 5 26 29 34] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[4 9 <span class="hit">14</span> 26 34] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket small">注4: 前[3 4 <span class="hit">14</span> <span class="hit">24</span> 29] 后[4 <span class="hit">8</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket small">注5: 前[<span class="hit">2</span> 5 <span class="hit">14</span> 15 34] 后[4 <span class="hit">8</span>] → 2前+1后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26055期</span>
+        <span class="actual">开奖: 前区[9 10 20 33 35] 后区[4 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=1 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 8 25 28 <span class="hit">33</span>] 后[8 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[13 16 18 23 28] 后[8 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[3 4 13 18 25] 后[8 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 13 23 28 <span class="hit">33</span>] 后[2 7] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[1 2 3 23 <span class="hit">33</span>] 后[2 7] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26056期</span>
+        <span class="actual">开奖: 前区[6 7 18 21 30] 后区[1 5]</span>
+        <span class="result">八等奖 (35元, 中5注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=2 T15=2 | 后T2=2 后T4=2</div>
+      <div class="tickets"><div class="ticket small">注1: 前[1 5 11 15 31] 后[<span class="hit">1</span> <span class="hit">5</span>] → 0前+2后 = <b>九等奖</b>(5元)</div><div class="ticket small">注2: 前[1 16 <span class="hit">21</span> 26 31] 后[<span class="hit">1</span> <span class="hit">5</span>] → 1前+2后 = <b>九等奖</b>(5元)</div><div class="ticket small">注3: 前[15 16 <span class="hit">21</span> 26 31] 后[<span class="hit">1</span> <span class="hit">5</span>] → 1前+2后 = <b>九等奖</b>(5元)</div><div class="ticket small">注4: 前[3 16 27 31 35] 后[<span class="hit">1</span> <span class="hit">5</span>] → 0前+2后 = <b>九等奖</b>(5元)</div><div class="ticket small">注5: 前[<span class="hit">6</span> 11 <span class="hit">21</span> 26 35] 后[<span class="hit">1</span> <span class="hit">5</span>] → 2前+2后 = <b>八等奖</b>(15元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26057期</span>
+        <span class="actual">开奖: 前区[23 25 26 27 34] 后区[4 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=1 后T4=2</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 5 14 30 35] 后[<span class="hit">4</span> 5] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[4 5 10 20 30] 后[<span class="hit">4</span> 5] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[4 5 15 18 35] 后[<span class="hit">4</span> 5] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[9 10 15 18 30] 后[<span class="hit">4</span> 5] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[5 6 14 15 <span class="hit">25</span>] 后[<span class="hit">4</span> 5] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26058期</span>
+        <span class="actual">开奖: 前区[7 12 13 18 34] 后区[1 5]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=2 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 <span class="hit">7</span> <span class="hit">12</span> 17 32] 后[2 12] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[4 <span class="hit">7</span> <span class="hit">12</span> 14 22] 后[2 12] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[4 22 24 27 32] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">7</span> 9 17 24 26] 后[2 <span class="hit">5</span>] → 1前+1后 = 未中奖</div><div class="ticket small">注5: 前[4 <span class="hit">7</span> <span class="hit">12</span> 14 24] 后[2 <span class="hit">5</span>] → 2前+1后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26059期</span>
+        <span class="actual">开奖: 前区[6 13 17 19 26] 后区[7 8]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=2 T15=3 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket small">注1: 前[3 8 <span class="hit">13</span> 18 <span class="hit">26</span>] 后[1 <span class="hit">8</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注2: 前[<span class="hit">13</span> 18 28 31 33] 后[1 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[10 18 <span class="hit">26</span> 28 31] 后[1 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[8 18 22 23 31] 后[1 3] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[3 <span class="hit">13</span> 22 23 34] 后[1 3] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card mid-win">
+      <div class="period-header">
+        <span class="period-num">第26060期</span>
+        <span class="actual">开奖: 前区[22 28 30 31 34] 后区[1 5]</span>
+        <span class="result">六等奖 (215元, 中2注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=3 T15=3 | 后T2=1 后T4=2</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 10 20 <span class="hit">30</span> 35] 后[<span class="hit">5</span> 10] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[6 10 18 25 <span class="hit">34</span>] 后[<span class="hit">5</span> 10] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[10 18 20 25 <span class="hit">30</span>] 后[<span class="hit">5</span> 10] → 1前+1后 = 未中奖</div><div class="ticket small">注4: 前[10 15 20 <span class="hit">22</span> <span class="hit">34</span>] 后[<span class="hit">1</span> <span class="hit">5</span>] → 2前+2后 = <b>八等奖</b>(15元)</div><div class="ticket win">注5: 前[6 7 <span class="hit">22</span> <span class="hit">30</span> <span class="hit">34</span>] 后[<span class="hit">1</span> <span class="hit">5</span>] → 3前+2后 = <b>六等奖</b>(200元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26061期</span>
+        <span class="actual">开奖: 前区[10 12 26 31 35] 后区[2 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=0 T15=1 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[9 13 18 29 34] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[4 6 14 18 34] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[6 9 14 19 24] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[1 13 18 24 25] 后[1 4] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[4 6 18 24 34] 后[1 4] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26062期</span>
+        <span class="actual">开奖: 前区[7 15 20 24 29] 后区[4 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=0 T15=1 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 13 23 26 33] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[1 3 8 23 28] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[5 8 18 23 26] 后[3 8] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[1 2 5 23 28] 后[1 3] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[2 5 23 25 26] 后[1 3] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26063期</span>
+        <span class="actual">开奖: 前区[3 15 20 29 31] 后区[1 12]</span>
+        <span class="result">八等奖 (15元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=3 T10=3 T12=4 T15=4 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 10 26 <span class="hit">31</span> 35] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[5 17 <span class="hit">20</span> 25 26] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">15</span> 17 <span class="hit">20</span> 30 35] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket small">注4: 前[<span class="hit">15</span> 21 26 <span class="hit">29</span> <span class="hit">31</span>] 后[<span class="hit">1</span> 5] → 3前+1后 = <b>八等奖</b>(15元)</div><div class="ticket">注5: 前[5 <span class="hit">15</span> 17 25 26] 后[<span class="hit">1</span> 5] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26064期</span>
+        <span class="actual">开奖: 前区[3 13 15 17 21] 后区[2 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[6 <span class="hit">15</span> 18 20 30] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[5 6 10 20 34] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[10 <span class="hit">15</span> 25 34 35] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">3</span> 6 14 18 35] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[5 6 20 34 35] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26065期</span>
+        <span class="actual">开奖: 前区[4 11 12 13 25] 后区[4 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=3 T12=3 T15=4 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 <span class="hit">13</span> 23 28 33] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">4</span> 8 <span class="hit">12</span> 16 28] 后[7 12] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">4</span> 8 <span class="hit">13</span> 28 33] 后[7 12] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[1 16 18 28 33] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[1 <span class="hit">12</span> <span class="hit">13</span> 16 17] 后[2 7] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26066期</span>
+        <span class="actual">开奖: 前区[10 13 19 21 30] 后区[4 5]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=1 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[9 14 24 29 34] 后[<span class="hit">4</span> 9] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[4 14 24 26 29] 后[<span class="hit">4</span> 9] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[4 9 <span class="hit">19</span> 26 29] 后[<span class="hit">4</span> 9] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[5 14 <span class="hit">19</span> 24 29] 后[1 <span class="hit">4</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[2 3 4 17 29] 后[1 <span class="hit">4</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26067期</span>
+        <span class="actual">开奖: 前区[6 16 18 19 28] 后区[7 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=2 T15=3 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 13 17 23 <span class="hit">28</span>] 后[<span class="hit">7</span> 12] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[3 12 13 17 33] 后[<span class="hit">7</span> 12] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[3 8 12 <span class="hit">18</span> 23] 后[<span class="hit">7</span> 12] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[1 4 17 <span class="hit">18</span> 25] 后[2 <span class="hit">7</span>] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[12 13 17 <span class="hit">18</span> 33] 后[2 <span class="hit">7</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26068期</span>
+        <span class="actual">开奖: 前区[3 11 12 21 22] 后区[6 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=3 T12=3 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[15 16 <span class="hit">21</span> 26 31] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[1 <span class="hit">3</span> 5 26 31] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[5 6 <span class="hit">11</span> 15 <span class="hit">21</span>] 后[1 5] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[1 6 <span class="hit">21</span> 26 27] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[10 <span class="hit">11</span> <span class="hit">21</span> 27 31] 后[1 5] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26069期</span>
+        <span class="actual">开奖: 前区[12 19 21 24 29] 后区[3 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=0 T15=0 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 10 15 18 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[6 18 20 30 35] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[5 6 10 25 35] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 4 5 18 34] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[5 6 18 20 30] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26070期</span>
+        <span class="actual">开奖: 前区[4 5 15 21 32] 后区[2 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=2 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 12 22 24 <span class="hit">32</span>] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[2 7 12 24 27] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[7 12 17 22 27] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[2 <span class="hit">4</span> 12 17 24] 后[<span class="hit">2</span> 4] → 1前+1后 = 未中奖</div><div class="ticket">注5: 前[7 12 14 26 34] 后[<span class="hit">2</span> 4] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26071期</span>
+        <span class="actual">开奖: 前区[5 13 22 26 32] 后区[2 3]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=2 T12=3 T15=3 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 10 <span class="hit">13</span> <span class="hit">26</span> 28] 后[1 8] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[3 18 <span class="hit">26</span> 31 33] 后[1 8] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[8 18 23 28 31] 后[1 8] → 0前+0后 = 未中奖</div><div class="ticket small">注4: 前[8 10 12 <span class="hit">22</span> <span class="hit">26</span>] 后[1 <span class="hit">3</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注5: 前[3 8 <span class="hit">26</span> 31 33] 后[1 <span class="hit">3</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26072期</span>
+        <span class="actual">开奖: 前区[1 13 26 29 30] 后区[9 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 6 10 18 <span class="hit">30</span>] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[15 18 20 22 <span class="hit">30</span>] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[5 20 22 25 35] 后[5 10] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[6 18 19 34 35] 后[1 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[15 18 22 <span class="hit">30</span> 35] 后[1 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26073期</span>
+        <span class="actual">开奖: 前区[4 10 22 23 33] 后区[2 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=2 T15=3 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">4</span> 6 13 29 34] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[6 9 14 18 29] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">4</span> 14 18 19 24] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[6 <span class="hit">10</span> 13 24 30] 后[1 4] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[6 9 18 24 29] 后[1 4] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26074期</span>
+        <span class="actual">开奖: 前区[1 4 10 23 25] 后区[1 12]</span>
+        <span class="result">九等奖 (10元, 中2注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=3 T12=3 T15=4 | 后T2=0 后T4=2</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">1</span> 3 13 26 33] 后[3 8] → 1前+0后 = 未中奖</div><div class="ticket small">注2: 前[<span class="hit">1</span> 13 <span class="hit">23</span> <span class="hit">25</span> 28] 后[3 8] → 3前+0后 = <b>九等奖</b>(5元)</div><div class="ticket">注3: 前[3 8 18 <span class="hit">23</span> <span class="hit">25</span>] 后[3 8] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[<span class="hit">1</span> 5 18 26 29] 后[<span class="hit">1</span> 3] → 1前+1后 = 未中奖</div><div class="ticket small">注5: 前[<span class="hit">1</span> 13 18 <span class="hit">25</span> 28] 后[<span class="hit">1</span> 3] → 2前+1后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26075期</span>
+        <span class="actual">开奖: 前区[1 6 16 18 26] 后区[4 10]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=0 T12=1 T15=2 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 15 21 25 30] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注2: 前[10 15 21 31 35] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注3: 前[5 10 15 25 31] 后[5 <span class="hit">10</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[10 17 20 <span class="hit">26</span> 31] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[5 17 25 29 31] 后[1 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26076期</span>
+        <span class="actual">开奖: 前区[15 20 27 28 35] 后区[2 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=3 T10=3 T12=3 T15=3 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[6 <span class="hit">15</span> 18 <span class="hit">20</span> 30] 后[4 5] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[5 10 18 19 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[10 <span class="hit">15</span> 19 25 <span class="hit">35</span>] 后[4 5] → 2前+0后 = 未中奖</div><div class="ticket">注4: 前[4 6 18 25 34] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[5 18 19 25 30] 后[4 5] → 0前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26077期</span>
+        <span class="actual">开奖: 前区[4 14 19 24 27] 后区[6 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=1 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 13 23 28 33] 后[2 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">4</span> 8 12 16 28] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">4</span> 8 13 28 33] 后[2 12] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[1 16 18 28 33] 后[2 <span class="hit">7</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[1 12 13 16 22] 后[2 <span class="hit">7</span>] → 0前+1后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26078期</span>
+        <span class="actual">开奖: 前区[2 13 20 25 32] 后区[8 11]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=1 T12=1 T15=2 | 后T2=1 后T4=2</div>
+      <div class="tickets"><div class="ticket">注1: 前[11 <span class="hit">13</span> 16 21 26] 后[1 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[1 3 <span class="hit">13</span> 15 26] 后[1 <span class="hit">8</span>] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[1 6 11 15 31] 后[1 <span class="hit">8</span>] → 0前+1后 = 未中奖</div><div class="ticket">注4: 前[6 <span class="hit">13</span> 16 27 33] 后[1 6] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[3 6 <span class="hit">13</span> 15 26] 后[1 6] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26079期</span>
+        <span class="actual">开奖: 前区[6 8 23 26 27] 后区[5 12]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=3 T12=3 T15=3 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 13 <span class="hit">23</span> 28 33] 后[2 <span class="hit">12</span>] → 1前+1后 = 未中奖</div><div class="ticket small">注2: 前[4 <span class="hit">8</span> 12 <span class="hit">27</span> 28] 后[2 <span class="hit">12</span>] → 2前+1后 = <b>九等奖</b>(5元)</div><div class="ticket">注3: 前[4 <span class="hit">8</span> 13 28 33] 后[2 <span class="hit">12</span>] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[12 18 22 28 33] 后[2 7] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[12 13 16 22 <span class="hit">27</span>] 后[2 7] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26080期</span>
+        <span class="actual">开奖: 前区[5 10 15 21 23] 后区[7 8]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=3 T10=3 T12=3 T15=4 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[<span class="hit">5</span> 6 <span class="hit">21</span> 26 31] 后[5 10] → 2前+0后 = 未中奖</div><div class="ticket">注2: 前[1 6 11 16 <span class="hit">21</span>] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[1 <span class="hit">5</span> 6 16 27] 后[5 10] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[6 <span class="hit">15</span> 16 29 31] 后[1 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[3 <span class="hit">15</span> <span class="hit">21</span> 26 29] 后[1 5] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26081期</span>
+        <span class="actual">开奖: 前区[8 16 18 24 34] 后区[9 12]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=0 T10=1 T12=2 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[4 6 10 15 30] 后[4 5] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[6 <span class="hit">18</span> 20 30 35] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注3: 前[5 10 <span class="hit">18</span> 20 25] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[4 5 6 28 <span class="hit">34</span>] 后[4 5] → 1前+0后 = 未中奖</div><div class="ticket">注5: 前[5 6 <span class="hit">18</span> 30 35] 后[4 5] → 1前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26082期</span>
+        <span class="actual">开奖: 前区[16 26 27 28 34] 后区[2 6]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=1 T10=1 T12=3 T15=5 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[2 12 22 24 32] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[2 7 12 17 32] 后[7 12] → 0前+0后 = 未中奖</div><div class="ticket">注3: 前[7 12 17 22 <span class="hit">27</span>] 后[7 12] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[2 12 14 <span class="hit">27</span> 32] 后[<span class="hit">2</span> 7] → 1前+1后 = 未中奖</div><div class="ticket small">注5: 前[4 7 12 <span class="hit">26</span> <span class="hit">28</span>] 后[<span class="hit">2</span> 7] → 2前+1后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26083期</span>
+        <span class="actual">开奖: 前区[14 15 16 23 26] 后区[7 9]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=2 T15=2 | 后T2=0 后T4=0</div>
+      <div class="tickets"><div class="ticket">注1: 前[3 8 18 22 <span class="hit">23</span>] 后[8 11] → 1前+0后 = 未中奖</div><div class="ticket">注2: 前[3 10 18 <span class="hit">23</span> <span class="hit">26</span>] 后[8 11] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[3 8 18 22 28] 后[8 11] → 0前+0后 = 未中奖</div><div class="ticket">注4: 前[3 13 18 31 33] 后[1 3] → 0前+0后 = 未中奖</div><div class="ticket">注5: 前[8 <span class="hit">23</span> <span class="hit">26</span> 28 34] 后[1 3] → 2前+0后 = 未中奖</div></div>
+    </div>
+
+    <div class="period-card small-win">
+      <div class="period-header">
+        <span class="period-num">第26084期</span>
+        <span class="actual">开奖: 前区[13 25 30 32 33] 后区[4 5]</span>
+        <span class="result">九等奖 (5元, 中1注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=2 T15=2 | 后T2=1 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[5 6 10 18 <span class="hit">30</span>] 后[<span class="hit">5</span> 10] → 1前+1后 = 未中奖</div><div class="ticket">注2: 前[15 18 20 26 <span class="hit">30</span>] 后[<span class="hit">5</span> 10] → 1前+1后 = 未中奖</div><div class="ticket">注3: 前[5 20 <span class="hit">25</span> 26 35] 后[<span class="hit">5</span> 10] → 1前+1后 = 未中奖</div><div class="ticket">注4: 前[6 18 19 22 <span class="hit">25</span>] 后[<span class="hit">5</span> 7] → 1前+1后 = 未中奖</div><div class="ticket small">注5: 前[15 18 <span class="hit">25</span> 26 <span class="hit">30</span>] 后[<span class="hit">5</span> 7] → 2前+1后 = <b>九等奖</b>(5元)</div></div>
+    </div>
+
+    <div class="period-card no-win">
+      <div class="period-header">
+        <span class="period-num">第26085期</span>
+        <span class="actual">开奖: 前区[3 4 14 28 31] 后区[5 7]</span>
+        <span class="result">未中奖 (0元, 中0注)</span>
+      </div>
+      <div class="top-info">Top命中: T8=2 T10=2 T12=2 T15=2 | 后T2=0 后T4=1</div>
+      <div class="tickets"><div class="ticket">注1: 前[6 13 24 29 34] 后[4 9] → 0前+0后 = 未中奖</div><div class="ticket">注2: 前[<span class="hit">4</span> 6 <span class="hit">14</span> 18 34] 后[4 9] → 2前+0后 = 未中奖</div><div class="ticket">注3: 前[<span class="hit">4</span> 9 18 19 24] 后[4 9] → 1前+0后 = 未中奖</div><div class="ticket">注4: 前[6 13 19 25 30] 后[4 <span class="hit">7</span>] → 0前+1后 = 未中奖</div><div class="ticket">注5: 前[6 <span class="hit">14</span> 18 19 34] 后[4 <span class="hit">7</span>] → 1前+1后 = 未中奖</div></div>
+    </div>
+</div>
+
+<div class="footer">
+V74诚实报告 · 每期5注详细记录 · 2026年85期 · 仅供娱乐<br>
+彩票为独立随机事件 · 理性购彩 · 量力而行
+</div>
+
+</div>
+
+<script>
+// 奖项分布图
+var chart = echarts.init(document.getElementById('distChart'));
+</script>
+</body>
+</html>

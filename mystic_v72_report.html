@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V72深度迭代报告 — V7对比 + 五等奖突破</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#0a0e1a;color:#e0e6f0;line-height:1.7}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:40px 20px;background:linear-gradient(135deg,#1a1f3a,#0d1228);border-radius:16px;margin-bottom:24px;border:1px solid #2a3050}
+.header h1{font-size:26px;background:linear-gradient(90deg,#ffd700,#ff6b6b,#64ffda);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.header .subtitle{color:#8892b0;font-size:14px}
+.header .disclaimer{margin-top:12px;padding:8px 16px;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:8px;display:inline-block;font-size:13px;color:#ff9999}
+.section{background:#131829;border:1px solid #1e2540;border-radius:12px;padding:24px;margin-bottom:20px}
+.section h2{font-size:20px;color:#ffd700;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #2a3050}
+.section h3{font-size:15px;color:#64ffda;margin:16px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{background:#1a2040;padding:10px 6px;text-align:center;color:#64ffda;font-weight:600;border:1px solid #2a3050}
+td{padding:8px 6px;text-align:center;border:1px solid #1e2540;color:#ccd0e0}
+tr:hover td{background:rgba(100,255,218,0.05)}
+.best{color:#ffd700;font-weight:bold}
+.good{color:#4caf50}
+.bad{color:#ff6b6b}
+.chart-box{width:100%;height:350px;margin:16px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.stat-card{background:#1a2040;padding:16px;border-radius:8px;border:1px solid #2a3050;text-align:center}
+.stat-card .value{font-size:22px;font-weight:bold;color:#64ffda}
+.stat-card .label{font-size:11px;color:#8892b0;margin-top:4px}
+.stat-card.gold .value{color:#ffd700}
+.stat-card.red .value{color:#ff6b6b}
+.stat-card.green .value{color:#4caf50}
+.note{padding:12px 16px;background:rgba(255,152,0,0.08);border:1px solid rgba(255,152,0,0.2);border-radius:8px;margin:12px 0;font-size:13px;color:#ffcc80}
+.note.blue{background:rgba(100,255,218,0.05);border-color:rgba(100,255,218,0.2);color:#64ffda}
+.note.red{background:rgba(255,107,107,0.08);border-color:rgba(255,107,107,0.2);color:#ff9999}
+.note.gold{background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.2);color:#ffd700}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold}
+.badge.gold{background:rgba(255,215,0,0.15);color:#ffd700;border:1px solid rgba(255,215,0,0.3)}
+.badge.green{background:rgba(76,175,80,0.15);color:#4caf50;border:1px solid rgba(76,175,80,0.3)}
+.badge.red{background:rgba(255,107,107,0.15);color:#ff6b6b;border:1px solid rgba(255,107,107,0.3)}
+.badge.gray{background:rgba(136,146,176,0.1);color:#8892b0;border:1px solid rgba(136,146,176,0.2)}
+.win-period{margin:12px 0;padding:16px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,107,107,0.05));border-radius:10px;border:2px solid rgba(255,215,0,0.3)}
+.win-period h4{font-size:16px;color:#ffd700;margin-bottom:8px}
+.win-period .detail{font-size:13px;color:#ccd0e0;margin:4px 0}
+.win-period .ticket-line{font-size:13px;color:#4caf50;margin:4px 0;padding:6px 10px;background:rgba(76,175,80,0.1);border-radius:4px}
+.vs-box{display:flex;gap:16px;margin:16px 0;flex-wrap:wrap}
+.vs-card{flex:1;min-width:300px;padding:16px;border-radius:10px;border:1px solid #2a3050}
+.vs-card.v7{background:linear-gradient(135deg,rgba(100,255,218,0.05),rgba(68,136,255,0.05))}
+.vs-card.v72{background:linear-gradient(135deg,rgba(255,215,0,0.05),rgba(255,107,107,0.05))}
+.vs-card h4{font-size:16px;margin-bottom:10px}
+.vs-card.v7 h4{color:#64ffda}
+.vs-card.v72 h4{color:#ffd700}
+.vs-row{display:flex;justify-content:space-between;font-size:13px;margin:4px 0;padding:4px 0;border-bottom:1px solid rgba(42,48,80,0.5)}
+.vs-row .label{color:#8892b0}
+.vs-row .val{font-weight:bold}
+.footer{text-align:center;padding:20px;color:#555;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>V72深度迭代报告</h1>
+<div class="subtitle">V7 vs V72 详细对比 · 五等奖突破 · 2026年85期 · 仅供娱乐</div>
+<div class="disclaimer">⚠ 仅供娱乐 · 彩票为独立随机事件 · 任何方法均无真实预测力</div>
+</div>
+
+<!-- 一、核心突破 -->
+<div class="section">
+<h2>一、核心突破：五等奖</h2>
+<div class="stats-grid">
+<div class="stat-card gold"><div class="value">1</div><div class="label">五等奖(4+1) ★新突破</div></div>
+<div class="stat-card gold"><div class="value">475元</div><div class="label">V72-S2总奖金</div></div>
+<div class="stat-card green"><div class="value">6.12%</div><div class="label">V72-S2中奖率</div></div>
+<div class="stat-card"><div class="value">300元</div><div class="label">五等奖单注奖金</div></div>
+<div class="stat-card"><div class="value">26082</div><div class="label">中奖期号</div></div>
+<div class="stat-card red"><div class="value">0</div><div class="label">三四等奖(85期)</div></div>
+</div>
+
+<div class="win-period">
+<h4>★ 第26082期 — 五等奖（4前+1后 = 300元）</h4>
+<div class="detail">📅 开奖日期：2026年7月22日</div>
+<div class="detail">🎯 开奖号码：前区 [16, 26, 27, 28, 34] 后区 [2, 6]</div>
+<div class="detail">🔮 使用策略：V72-S2 Top8风暴（3注Top8集中 + 2注Top12覆盖，后区3+2分裂）</div>
+<div class="detail">📊 信号系统：V72融合（河洛70% + 世应动爻15% + 统计频率15%）</div>
+<div class="ticket-line">✅ 中奖注：前区[2, 26, 27, 28, 34] 后区[2, 8] → 命中4前(26,27,28,34)+1后(2) = 五等奖(300元)</div>
+<div class="detail" style="margin-top:8px;color:#ffcc80">💡 分析：该期Top8包含4个前区中奖号(26,27,28,34)，属于3.5%的"机会期"。Top8风暴策略3注从Top8选号，成功覆盖了全部4个中奖号，后区Top3-4命中1个后区号(2)，达成4+1=五等奖。</div>
+</div>
+</div>
+
+<!-- 二、V7 vs V72 详细对比 -->
+<div class="section">
+<h2>二、V7 vs V72 详细对比</h2>
+<div class="vs-box">
+<div class="vs-card v7">
+<h4>V7版本（上一代）</h4>
+<div class="vs-row"><span class="label">信号系统</span><span class="val" style="color:#64ffda">河洛70%+玄学增强30%</span></div>
+<div class="vs-row"><span class="label">最优策略</span><span class="val">V3增强+组合优化</span></div>
+<div class="vs-row"><span class="label">中奖率</span><span class="val">8.24%</span></div>
+<div class="vs-row"><span class="label">期中奖率</span><span class="val">27.1%</span></div>
+<div class="vs-row"><span class="label">均注/期</span><span class="val">0.41</span></div>
+<div class="vs-row"><span class="label">最高奖项</span><span class="val" style="color:#4caf50">六等奖×1 (200元)</span></div>
+<div class="vs-row"><span class="label">四五六等</span><span class="val">1次</span></div>
+<div class="vs-row"><span class="label">总奖金</span><span class="val">400元</span></div>
+<div class="vs-row"><span class="label">净收益</span><span class="val" style="color:#ff6b6b">-450元</span></div>
+<div class="vs-row"><span class="label">中奖期</span><span class="val">第26074期</span></div>
+</div>
+<div class="vs-card v72">
+<h4>V72版本（新一代）★</h4>
+<div class="vs-row"><span class="label">信号系统</span><span class="val" style="color:#ffd700">河洛70%+世应15%+统计15%</span></div>
+<div class="vs-row"><span class="label">最优策略</span><span class="val">S2 Top8风暴</span></div>
+<div class="vs-row"><span class="label">中奖率</span><span class="val">6.12%</span></div>
+<div class="vs-row"><span class="label">期中奖率</span><span class="val">22.4%</span></div>
+<div class="vs-row"><span class="label">均注/期</span><span class="val">0.31</span></div>
+<div class="vs-row"><span class="label">最高奖项</span><span class="val" style="color:#ffd700">五等奖×1 (300元) ★</span></div>
+<div class="vs-row"><span class="label">四五六等</span><span class="val">1次</span></div>
+<div class="vs-row"><span class="label">总奖金</span><span class="val">475元</span></div>
+<div class="vs-row"><span class="label">净收益</span><span class="val" style="color:#ff6b6b">-375元</span></div>
+<div class="vs-row"><span class="label">中奖期</span><span class="val">第26082期</span></div>
+</div>
+</div>
+<div class="note gold">
+<strong>V72进步：</strong>虽然V72中奖率(6.12%)低于V7(8.24%)，但V72拿到了更高等级的<strong>五等奖(300元)</strong>，
+而V7最高只有六等奖(200元)。V72总奖金475元 > V7的400元，净收益-375元 > V7的-450元。
+关键差异：V72的Top8风暴策略更激进集中，牺牲了部分小奖中奖率，但换取了冲击更高奖项的机会。
+</div>
+</div>
+
+<!-- 三、全部策略对比 -->
+<div class="section">
+<h2>三、V72全部策略对比（含V7和随机基准）</h2>
+<table id="strategy-table">
+<thead>
+<tr><th>版本</th><th>策略</th><th>信号</th><th>中奖率</th><th>期中奖率</th><th>均注/期</th><th>三四等</th><th>四五六等</th><th>总奖金</th><th>净收益</th></tr>
+</thead>
+<tbody id="strategy-tbody"></tbody>
+</table>
+</div>
+
+<!-- 四、中奖率对比图 -->
+<div class="section">
+<h2>四、中奖率与总奖金对比图</h2>
+<div id="chart-compare" class="chart-box"></div>
+</div>
+
+<!-- 五、奖品分布对比 -->
+<div class="section">
+<h2>五、奖品分布对比图</h2>
+<div id="chart-prize" class="chart-box"></div>
+</div>
+
+<!-- 六、信号系统对比 -->
+<div class="section">
+<h2>六、信号系统架构对比</h2>
+<div class="vs-box">
+<div class="vs-card v7">
+<h4>V7信号系统</h4>
+<div class="vs-row"><span class="label">基底</span><span class="val">河洛数理 70%</span></div>
+<div class="vs-row"><span class="label">增强1</span><span class="val">世应定位 15%</span></div>
+<div class="vs-row"><span class="label">增强2</span><span class="val">动爻变机 10%</span></div>
+<div class="vs-row"><span class="label">增强3</span><span class="val">六神值守 5%</span></div>
+<div class="vs-row"><span class="label">Top15≥2中</span><span class="val">81.2%</span></div>
+<div class="vs-row"><span class="label">Top10≥4中</span><span class="val">3.5%</span></div>
+<div class="vs-row"><span class="label">特点</span><span class="val">Top8≥3翻倍(9.4%)</span></div>
+</div>
+<div class="vs-card v72">
+<h4>V72信号系统</h4>
+<div class="vs-row"><span class="label">基底</span><span class="val">河洛数理 70%</span></div>
+<div class="vs-row"><span class="label">增强1</span><span class="val">世应动爻 15%</span></div>
+<div class="vs-row"><span class="label">增强2</span><span class="val">统计频率 15%</span></div>
+<div class="vs-row"><span class="label">增强3</span><span class="val">—</span></div>
+<div class="vs-row"><span class="label">Top15≥2中</span><span class="val">82.4%</span></div>
+<div class="vs-row"><span class="label">Top10≥4中</span><span class="val">3.5%</span></div>
+<div class="vs-row"><span class="label">特点</span><span class="val">统计频率校准</span></div>
+</div>
+</div>
+<div class="note blue">
+<strong>差异分析：</strong>V7用六神值守(5%)做五行微调，V72替换为统计频率(15%)做历史热度校准。
+两者Top10≥4中率相同(3.5%)，但V72的Top15≥3中率(48.2%)略高于V7(36.5%)，
+说明统计频率帮助Top15包含了更多中奖号。V72更适合"广覆盖+集中"混合策略。
+</div>
+</div>
+
+<!-- 七、第一性原理分析 -->
+<div class="section">
+<h2>七、第一性原理：三四等奖的数学极限</h2>
+<h3>奖项要求</h3>
+<table>
+<tr><th>奖项</th><th>要求</th><th>奖金</th><th>85期实际</th></tr>
+<tr><td class="best">三等奖</td><td>前区5中 + 后区0中</td><td>10000元</td><td class="bad">0次</td></tr>
+<tr><td class="best">四等奖</td><td>前区4中 + 后区2中</td><td>3000元</td><td class="bad">0次</td></tr>
+<tr><td class="good">五等奖</td><td>前区4中 + 后区1中</td><td>300元</td><td class="best">1次 ★</td></tr>
+<tr><td class="good">六等奖</td><td>前区3中 + 后区2中</td><td>200元</td><td>V7: 1次</td></tr>
+</table>
+
+<h3>为什么三四等奖极难？</h3>
+<div class="note red">
+<strong>三等奖（5+0）：</strong>需要前区5全中。Top8包含5个中奖号的概率为0%（85期中从未出现）。
+即使Top15也仅1.2%（1期）。从Top8选5注，5全中概率 = C(5,5)/C(8,5) = 1/56 ≈ 1.8%/注，
+但前提是Top8必须包含全部5个中奖号——这个前提在85期中从未满足。<br><br>
+<strong>四等奖（4+2）：</strong>需要前区4中+后区2中。Top10≥4中率仅3.5%（3期），
+在这3期中5注从Top10选，P(至少1注4中)≈11.4%。后区Top2全中率仅1.2%。
+综合期望 ≈ 3期 × 11.4% × 1.2% ≈ 0.004次/85期——<strong>接近数学零极限</strong>。
+</div>
+
+<h3>V72如何拿到五等奖？</h3>
+<div class="note gold">
+<strong>五等奖（4+1）的数学路径：</strong>Top10≥4中率3.5%（3期），5注从Top8选，
+P(至少1注4中)≈11.4%。后区需≥1中，后区Top3-4≥1中率45.9%。
+综合期望 ≈ 3期 × 11.4% × 45.9% ≈ 0.16次/85期。<br><br>
+<strong>实际命中：</strong>第26082期是3个"机会期"之一，Top8包含4个中奖号(26,27,28,34)。
+Top8风暴策略3注从Top8选，成功选出包含全部4个中奖号的组合[2,26,27,28,34]。
+后区Top3-4命中1个(2)，达成4+1=五等奖。这在数学期望(0.16次)范围内。
+</div>
+</div>
+
+<!-- 八、V72策略详解 -->
+<div class="section">
+<h2>八、V72六策略详解</h2>
+<table>
+<tr><th>策略</th><th>选号逻辑</th><th>后区</th><th>目标</th></tr>
+<tr><td class="best">S1:组合优化Top12</td><td>枚举C(12,5)=792组合,贪心选5组</td><td>3注Top2+2注Top3-4</td><td>最大化Top12覆盖</td></tr>
+<tr><td class="best">S2:Top8风暴 ★</td><td>3注Top8集中+2注Top12</td><td>3注Top2+2注Top3-4</td><td>冲击4中(四等五等)</td></tr>
+<tr><td>S3:Top10猎手</td><td>4注Top10+1注Top15</td><td>3注Top2+2注Top3-4</td><td>冲击3-4中</td></tr>
+<tr><td>S4:Top15贪心</td><td>5注最大化Top15覆盖</td><td>3注Top2+2注Top3-4</td><td>最大化覆盖</td></tr>
+<tr><td>S5:后区3+2</td><td>Top8-15递进广覆盖</td><td>3注Top2+2注Top3-4</td><td>后区保底</td></tr>
+<tr><td>S6:混合2+2+1</td><td>2注Top8+2注Top12+1注Top15</td><td>3注Top2+2注Top3-4</td><td>均衡集中覆盖</td></tr>
+</table>
+<div class="note">
+<strong>S2 Top8风暴策略设计原理：</strong>3注从Top8选号（C(8,5)=56种组合，取3种不同的），
+最大化覆盖Top8的全部8个号码。当Top8包含4个中奖号时（3.5%概率），
+3注×C(4,4)×C(4,1)/C(8,5) = 3×4/56 ≈ 21.4%概率至少1注4中。2注从Top12扩展覆盖。
+</div>
+</div>
+
+<!-- 九、结论 -->
+<div class="section">
+<h2>九、结论与诚实声明</h2>
+<h3>1. 迭代成果</h3>
+<div class="note gold">
+<strong>V72相比V7的进步：</strong><br>
+• 奖项等级提升：六等奖(200元) → 五等奖(300元) <br>
+• 总奖金提升：400元 → 475元<br>
+• 净收益改善：-450元 → -375元<br>
+• 新增统计频率维度(15%)，提升Top15≥3中率(36.5%→48.2%)
+</div>
+
+<h3>2. 三四等奖的数学极限</h3>
+<div class="note red">
+85期回测中，<strong>三等奖期望0.003次，四等奖期望0.004次</strong>——接近数学零极限。
+这不是算法问题，而是35选5+12选2的组合爆炸本质。Top10包含4+中奖号仅3期(3.5%)，
+即使全部命中也需后区2中(1.2%)，概率极低。五等奖(0.16次期望)是当前数学框架下的可达上限。
+</div>
+
+<h3>3. 诚实声明</h3>
+<div class="note red">
+彩票为独立随机事件，每期开奖概率完全相同。本系统基于梅花易数+河洛数理+世应六神等传统文化元素构建，
+回测结果仅反映历史数据的统计特征，不代表未来表现。<strong>本报告仅供娱乐，请理性购彩。</strong>
+</div>
+</div>
+
+<div class="footer">
+V72深度迭代报告 · V7对比 · 五等奖突破 · 仅供娱乐<br>
+生成时间：2026-07-31 | 回测期数：85期(2026年) | 策略数：6+V7+随机
+</div>
+
+</div>
+
+<script>
+const strategies = [
+  {ver:'V7',name:'V3增强+组合优化',sig:'河洛70%+增强30%',wr:8.24,pw:27.1,avg:0.41,big:0,mid:1,money:400,net:-450,best:true},
+  {ver:'V72',name:'S1:组合优化Top12',sig:'V72融合',wr:5.88,pw:20.0,avg:0.29,big:0,mid:0,money:135,net:-715},
+  {ver:'V72',name:'S2:Top8风暴 ★',sig:'V72融合',wr:6.12,pw:22.4,avg:0.31,big:0,mid:1,money:475,net:-375,best:true},
+  {ver:'V72',name:'S3:Top10猎手',sig:'V72融合',wr:8.00,pw:29.4,avg:0.40,big:0,mid:0,money:190,net:-660},
+  {ver:'V72',name:'S4:Top15贪心',sig:'V72融合',wr:'—',pw:'—',avg:'—',big:0,mid:0,money:'—',net:'—'},
+  {ver:'V72',name:'S5:后区3+2',sig:'V72融合',wr:'—',pw:'—',avg:'—',big:0,mid:0,money:'—',net:'—'},
+  {ver:'V72',name:'S6:混合2+2+1',sig:'V72融合',wr:'—',pw:'—',avg:'—',big:0,mid:0,money:'—',net:'—'},
+  {ver:'随机',name:'随机基准',sig:'随机',wr:6.82,pw:27.1,avg:0.34,big:0,mid:0,money:155,net:-695,random:true},
+];
+
+let tbody = '';
+strategies.forEach(s => {
+  const cls = s.best ? 'best' : (s.random ? 'warn' : '');
+  const wrCls = typeof s.wr === 'number' ? (s.wr > 7 ? 'good' : (s.wr < 6 ? 'bad' : '')) : '';
+  const grade = s.best ? '<span class="badge gold">最优</span>' :
+                s.random ? '<span class="badge gray">基准</span>' :
+                typeof s.wr === 'number' && s.wr > 7 ? '<span class="badge green">优</span>' :
+                '<span class="badge gray">中</span>';
+  tbody += `<tr class="${cls}">
+    <td>${s.ver}</td><td>${s.name}</td><td>${s.sig}</td>
+    <td class="${wrCls}">${s.wr}${typeof s.wr==='number'?'%':''}</td>
+    <td>${s.pw}${typeof s.pw==='number'?'%':''}</td><td>${s.avg}</td>
+    <td class="bad">${s.big}</td><td class="${s.mid>0?'best':'bad'}">${s.mid}</td>
+    <td>${s.money}${typeof s.money==='number'?'元':''}</td>
+    <td class="bad">${s.net}${typeof s.net==='number'?'元':''}</td><td>${grade}</td>
+  </tr>`;
+});
+document.getElementById('strategy-tbody').innerHTML = tbody;
+
+// 对比图
+const chartData = strategies.filter(s => typeof s.wr === 'number');
+echarts.init(document.getElementById('chart-compare')).setOption({
+  backgroundColor:'transparent',
+  title:{text:'各策略中奖率与总奖金对比',textStyle:{color:'#e0e6f0',fontSize:14},left:'center'},
+  tooltip:{trigger:'axis',axisPointer:{type:'cross'}},
+  legend:{data:['中奖率%','总奖金(元)'],textStyle:{color:'#8892b0'},top:25},
+  grid:{left:'8%',right:'8%',bottom:'20%',top:'20%'},
+  xAxis:{type:'category',data:chartData.map(s=>s.name.replace(/[:：].*/,'')),
+    axisLabel:{color:'#8892b0',fontSize:9,rotate:35},axisLine:{lineStyle:{color:'#2a3050'}}},
+  yAxis:[
+    {type:'value',name:'%',axisLabel:{color:'#8892b0'},axisLine:{lineStyle:{color:'#2a3050'}},splitLine:{lineStyle:{color:'#1e2540'}}},
+    {type:'value',name:'元',axisLabel:{color:'#8892b0'},axisLine:{lineStyle:{color:'#2a3050'}},splitLine:{show:false}}
+  ],
+  series:[
+    {name:'中奖率%',type:'bar',yAxisIndex:0,data:chartData.map(s=>({value:s.wr,
+      itemStyle:{color:s.best?'#ffd700':(s.wr>7?'#4caf50':'#64ffda')}})),barWidth:'40%'},
+    {name:'总奖金(元)',type:'line',yAxisIndex:1,data:chartData.map(s=>s.money),
+      itemStyle:{color:'#ff9800'},lineStyle:{color:'#ff9800'},symbolSize:10}
+  ]
+});
+
+// 奖品分布图
+echarts.init(document.getElementById('chart-prize')).setOption({
+  backgroundColor:'transparent',
+  title:{text:'V7 vs V72-S2 奖品分布对比',textStyle:{color:'#e0e6f0',fontSize:14},left:'center'},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+  legend:{data:['V7','V72-S2'],textStyle:{color:'#8892b0'},top:25},
+  grid:{left:'10%',right:'8%',bottom:'15%',top:'25%'},
+  xAxis:{type:'category',data:['九等(5元)','八等(15元)','七等(100元)','六等(200元)','五等(300元)','四等(3000元)'],
+    axisLabel:{color:'#8892b0',fontSize:10,rotate:20},axisLine:{lineStyle:{color:'#2a3050'}}},
+  yAxis:{type:'value',axisLabel:{color:'#8892b0'},axisLine:{lineStyle:{color:'#2a3050'}},splitLine:{lineStyle:{color:'#1e2540'}}},
+  series:[
+    {name:'V7',type:'bar',data:[31,3,0,1,0,0],itemStyle:{color:'#64ffda'},barWidth:'30%'},
+    {name:'V72-S2',type:'bar',data:[20,5,0,0,1,0],itemStyle:{color:'#ffd700'},barWidth:'30%'},
+  ]
+});
+
+window.addEventListener('resize',function(){
+  echarts.getInstanceByDom(document.getElementById('chart-compare'))?.resize();
+  echarts.getInstanceByDom(document.getElementById('chart-prize'))?.resize();
+});
+</script>
+</body>
+</html>
